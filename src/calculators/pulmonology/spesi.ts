@@ -25,17 +25,17 @@ export interface SPESIResult {
 
 export function calculateSPESI(input: SPESIInput): SPESIResult {
   if (!input || typeof input !== 'object') throw new Error('Заполните все четыре числовых и два клинических параметра.')
-  if (!Number.isInteger(input.age) || input.age < 18 || input.age > 120) {
-    throw new Error('Возраст должен быть целым числом от 18 до 120 лет.')
+  if (!Number.isInteger(input.age) || input.age < 18) {
+    throw new Error('Возраст должен быть целым числом не менее 18 лет.')
   }
   if (typeof input.historyOfCancer !== 'boolean' || typeof input.chronicCardiopulmonaryDisease !== 'boolean') {
     throw new Error('Оцените анамнез рака и хроническое кардиопульмональное заболевание.')
   }
-  if (!Number.isInteger(input.heartRate) || input.heartRate < 20 || input.heartRate > 300) {
-    throw new Error('ЧСС должна быть целым числом от 20 до 300 в минуту.')
+  if (!Number.isInteger(input.heartRate) || input.heartRate < 0) {
+    throw new Error('ЧСС должна быть целым неотрицательным числом в минуту.')
   }
-  if (!Number.isInteger(input.systolicBP) || input.systolicBP < 0 || input.systolicBP > 300) {
-    throw new Error('Систолическое АД должно быть целым числом от 0 до 300 мм рт. ст.')
+  if (!Number.isInteger(input.systolicBP) || input.systolicBP < 0) {
+    throw new Error('Систолическое АД должно быть целым неотрицательным числом в мм рт. ст.')
   }
   if (!Number.isFinite(input.oxygenSaturation) || input.oxygenSaturation < 0 || input.oxygenSaturation > 100) {
     throw new Error('SpO₂ должна находиться в диапазоне 0–100%.')
