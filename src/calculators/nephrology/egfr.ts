@@ -15,14 +15,14 @@ export interface EGFRResult {
 }
 
 export function calculateEGFR2021(input: EGFRInput): EGFRResult {
-  if (!Number.isInteger(input.ageYears) || input.ageYears < 18 || input.ageYears > 120) {
-    throw new Error('Возраст должен быть целым числом от 18 до 120 лет.')
+  if (!Number.isInteger(input.ageYears) || input.ageYears < 18) {
+    throw new Error('Возраст должен быть целым числом не менее 18 лет.')
   }
   if (input.sex !== 'female' && input.sex !== 'male') {
     throw new Error('Выберите пол для расчёта по формуле CKD-EPI 2021.')
   }
-  if (!Number.isFinite(input.creatinineUmolL) || input.creatinineUmolL < 10 || input.creatinineUmolL > 2000) {
-    throw new Error('Креатинин должен быть числом от 10 до 2000 мкмоль/л.')
+  if (!Number.isFinite(input.creatinineUmolL) || input.creatinineUmolL <= 0) {
+    throw new Error('Креатинин должен быть конечным числом больше 0 мкмоль/л.')
   }
 
   const creatinineMgDl = input.creatinineUmolL / 88.4
