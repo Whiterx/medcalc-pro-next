@@ -32,6 +32,10 @@ export function calculateNIHSS(input: NIHSSInput): NIHSSResult {
       total += value
     }
   }
+  // По NIHSS (КР РФ, приложение Г1; NINDS): при коме (1a=3)
+  // пункты 8 и 9 автоматически оцениваются соответственно в 2 и 3 балла.
+  if (input.loc1a === 3 && input.sensory !== 2) throw new Error('При коме (1a = 3) пункт 8 «Чувствительность» должен быть оценён в 2 балла по NIHSS.')
+  if (input.loc1a === 3 && input.language !== 3) throw new Error('При коме (1a = 3) пункт 9 «Язык» должен быть оценён в 3 балла по NIHSS.')
   const isComplete = untestableItems.length === 0
   const severity = isComplete ? classifyNIHSS(total) : { severity:'incomplete' as const, severityLabel:'Есть неоцениваемые пункты — интерпретация общей тяжести ограничена' }
   return { total, untestableItems, isComplete, scoredItems:keys.length-untestableItems.length, ...severity }
