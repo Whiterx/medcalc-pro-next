@@ -63,7 +63,7 @@ export default function CockcroftGaultCalculator() {
             <label className="calc-field"><span>Креатинин, мкмоль/л</span><input type="number" min="0.01" step="any" required value={values.serumCreatinineUmolL} onChange={(event) => updateField('serumCreatinineUmolL', event.target.value)} placeholder="Креатинин" /></label>
             <label className="calc-field"><span>Половой коэффициент</span><select required value={values.sex} onChange={(event) => updateField('sex', event.target.value as '' | 'male' | 'female')}><option value="">Выберите</option><option value="male">Мужской — ×1,0</option><option value="female">Женский — ×0,85</option></select></label>
           </div>
-          <p className="field-hint">Укажите массу, которую предписывает использовать конкретная инструкция/протокол. При ожирении выбор фактической, идеальной или скорректированной массы зависит от препарата; калькулятор не выбирает её автоматически.</p>
+          <p className="field-hint">Укажите массу, которую предписывает использовать конкретная инструкция/протокол. При ожирении выбор фактической, идеальной или скорректированной массы зависит от препарата; калькулятор не выбирает её автоматически. Исходная выборка формулы включала пациентов 18–92 лет; применение за пределами этого возраста является экстраполяцией.</p>
           {error && <p className="form-error" role="alert">{error}</p>}
           <div className="calculator-actions">
             <button className="primary-button" type="submit">Рассчитать CrCl</button>
