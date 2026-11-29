@@ -1,23 +1,24 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowLeft, BookOpen, RotateCcw, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { calculateABCD2, type ABCD2ClinicalFeature, type ABCD2Duration, type ABCD2Result } from './abcd2'
+import { calculateABCD2, isABCD2BloodPressureElevated, type ABCD2ClinicalFeature, type ABCD2Duration, type ABCD2Result } from './abcd2'
 import { ABCD2_REFERENCE } from './abcd2.reference'
 
 export default function ABCD2Calculator() {
   const [age, setAge] = useState('')
-  const [bp, setBp] = useState('')
+  const [bpSystolic, setBpSystolic] = useState('')
+  const [bpDiastolic, setBpDiastolic] = useState('')
   const [clinical, setClinical] = useState<ABCD2ClinicalFeature | ''>('')
   const [duration, setDuration] = useState<ABCD2Duration | ''>('')
   const [diabetes, setDiabetes] = useState('')
   const [result, setResult] = useState<ABCD2Result | null>(null)
   const [error, setError] = useState('')
-  function reset() { setAge(''); setBp(''); setClinical(''); setDuration(''); setDiabetes(''); setResult(null); setError('') }
+  function reset() { setAge(''); setBpSystolic(''); setBpDiastolic(''); setClinical(''); setDuration(''); setDiabetes(''); setResult(null); setError('') }
   function calculate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!age || !bp || !clinical || !duration || !diabetes) { setError('Заполните все пять компонентов шкалы.'); setResult(null); return }
+    if (!age || bpSystolic === '' || bpDiastolic === '' || !clinical || !duration || !diabetes) { setError('Заполните все пять компонентов шкалы.'); setResult(null); return }
     try {
-      setResult(calculateABCD2({ age60OrOlder: age === 'yes', bloodPressureAbove140Or90: bp === 'yes', clinicalFeature: clinical as ABCD2ClinicalFeature, symptomDuration: duration as ABCD2Duration, diabetes: diabetes === 'yes' }))
+      setResult(calculateABCD2({ age60OrOlder: age === 'yes', bloodPressureAbove140Or90: isABCD2BloodPressureElevated(Number(bpSystolic), Number(bpDiastolic)), clinicalFeature: clinical as ABCD2ClinicalFeature, symptomDuration: duration as ABCD2Duration, diabetes: diabetes === 'yes' }))
       setError('')
     } catch (e) { setResult(null); setError(e instanceof Error ? e.message : 'Проверьте введённые данные.') }
   }
@@ -40,7 +41,7 @@ export default function ABCD2Calculator() {
           <p className="privacy-note"><ShieldCheck size={14}/> Данные не отправляются на сервер и не сохраняются.</p>
         </form>
         <aside className="calculator-aside">
-          <div className="info-panel"><div className="info-icon"><BookOpen size={18}/></div><h3>Компоненты и баллы</h3><p><b>Возраст:</b> ≥60 лет — 1 (классическая шкала; в приложении Г17 КР РФ формулировка «после 60 лет»).</p><p><b>АД:</b> САД >140 или ДАД >90 мм рт. ст. — 1; ровно 140/90 — 0.</p><p><b>Клиника:</b> односторонняя слабость — 2; нарушение речи без слабости — 1; иные симптомы — 0.</p><p><b>Длительность:</b> ≥60 мин — 2; 10–59 мин — 1; &lt;10 мин — 0.</p><p><b>Диабет:</b> наличие сахарного диабета — 1.</p></div>
+          <div className="info-panel"><div className="info-icon"><BookOpen size={18}/></div><h3>Компоненты и баллы</h3><p><b>Возраст:</b> ≥60 лет — 1 (классическая шкала; в приложении Г17 КР РФ формулировка «после 60 лет»).</p><p><b>АД:</b> САД &gt;140 или ДАД &gt;90 мм рт. ст. — 1; ровно 140/90 — 0.</p><p><b>Клиника:</b> односторонняя слабость — 2; нарушение речи без слабости — 1; иные симптомы — 0.</p><p><b>Длительность:</b> ≥60 мин — 2; 10–59 мин — 1; &lt;10 мин — 0.</p><p><b>Диабет:</b> наличие сахарного диабета — 1.</p></div>
           <div className="threshold-panel"><h3>Критически важное ограничение</h3><p>ABCD² не является самостоятельным инструментом диагностики, сортировки или выбора лечения. Не используйте её отдельно для определения срочности направления и не откладывайте обследование из-за низкого балла.</p><p>NICE рекомендует при подозрении на ТИА немедленную специализированную оценку, целевой срок — в пределах 24 часов от начала симптомов. КР РФ используют ABCD² >3 как один из критериев ранней ДАТТ в определённой клинической ситуации, но не как самостоятельное показание.</p><p>Шкала не учитывает некоторые опасные признаки и механизмы, включая симптомы задней циркуляции, фибрилляцию предсердий и стеноз крупных артерий.</p></div>
         </aside>
       </div>
