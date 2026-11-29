@@ -63,21 +63,21 @@ export default function GlasgowBlatchfordCalculator() {
         <form className="calculator-panel" onSubmit={handleCalculate}>
           <div className="panel-heading"><div><span className="panel-kicker">ЛАБОРАТОРНЫЕ И ВИТАЛЬНЫЕ ПОКАЗАТЕЛИ</span><h2>Параметры при поступлении</h2></div><span className="points-label">0–23 балла</span></div>
           <div className="form-row">
-            <label className="calc-field"><span>Мочевина, ммоль/л</span><input type="number" min="0.01" max="200" step="any" required value={values.ureaMmolL} onChange={(event) => updateField('ureaMmolL', event.target.value)} placeholder="Введите мочевину" /></label>
-            <label className="calc-field"><span>Гемоглобин, г/л</span><input type="number" min="0.1" max="300" step="any" required value={values.hemoglobinGL} onChange={(event) => updateField('hemoglobinGL', event.target.value)} placeholder="Введите Hb" /></label>
+            <label className="calc-field"><span>Мочевина, ммоль/л</span><input type="number" min="0.01" step="any" required value={values.ureaMmolL} onChange={(event) => updateField('ureaMmolL', event.target.value)} placeholder="Введите мочевину" /></label>
+            <label className="calc-field"><span>Гемоглобин, г/л</span><input type="number" min="0.1" step="any" required value={values.hemoglobinGL} onChange={(event) => updateField('hemoglobinGL', event.target.value)} placeholder="Введите Hb" /></label>
           </div>
           <div className="form-row">
             <label className="calc-field"><span>Пол (для порогов Hb)</span><select required value={values.hemoglobinSex} onChange={(event) => updateField('hemoglobinSex', event.target.value as '' | 'male' | 'female')}><option value="">Выберите</option><option value="male">Мужской</option><option value="female">Женский</option></select></label>
-            <label className="calc-field"><span>Систолическое АД, мм рт. ст.</span><input type="number" min="40" max="300" step="1" required value={values.systolicBP} onChange={(event) => updateField('systolicBP', event.target.value)} placeholder="Введите САД" /></label>
+            <label className="calc-field"><span>Систолическое АД, мм рт. ст.</span><input type="number" min="0.01" step="any" required value={values.systolicBP} onChange={(event) => updateField('systolicBP', event.target.value)} placeholder="Введите САД" /></label>
           </div>
-          <label className="calc-field field-full"><span>Частота пульса, в минуту</span><input type="number" min="20" max="300" step="1" required value={values.pulseBpm} onChange={(event) => updateField('pulseBpm', event.target.value)} placeholder="Введите ЧСС" /></label>
+          <label className="calc-field field-full"><span>Частота пульса, в минуту</span><input type="number" min="0.01" step="any" required value={values.pulseBpm} onChange={(event) => updateField('pulseBpm', event.target.value)} placeholder="Введите ЧСС" /></label>
           <div className="news2-section">
-            <div className="panel-heading panel-subheading"><div><span className="panel-kicker">КЛИНИЧЕСКИЕ ПРИЗНАКИ</span><h2>Дополнительные параметры</h2></div></div>
+            <div className="panel-heading panel-subheading"><div><span className="panel-kicker">КЛИНИЧЕСКИЕ ПРИЗНАКИ</span><h2>Дополнительные параметры</h2></div></div><p className="field-hint">Отмечайте только подтверждённые признаки. Снятый флажок означает, что признак оценён и отсутствует. Если статус неизвестен, уточните анамнез и клинические данные до расчёта.</p>
             {([
               ['melena', 'Мелена', 1],
               ['syncope', 'Синкопе при поступлении', 2],
-              ['hepaticDisease', 'Заболевание печени', 2],
-              ['heartFailure', 'Сердечная недостаточность', 2],
+              ['hepaticDisease', 'Заболевание печени (анамнестические или клинические/лабораторные данные)', 2],
+              ['heartFailure', 'Сердечная недостаточность (анамнез или клинические/эхокардиографические данные)', 2],
             ] as const).map(([key, label, points]) => (
               <label className="form-check" key={key}>
                 <input type="checkbox" className="form-check__input" checked={values[key]} onChange={(event) => updateField(key, event.target.checked)} />
@@ -95,7 +95,7 @@ export default function GlasgowBlatchfordCalculator() {
         </form>
         <aside className="calculator-aside">
           <div className="info-panel"><div className="info-icon"><BookOpen size={18} /></div><h3>Предэндоскопическая шкала</h3><p>GBS использует данные первичной оценки до эндоскопии. Для гемоглобина применяются разные пороги в зависимости от пола.</p></div>
-          <div className="threshold-panel"><h3>Порог очень низкого риска</h3><p><b>0–1 балл:</b> очень низкий риск по ACG 2021; у подходящих пациентов может рассматриваться амбулаторное ведение после клинической оценки.</p><p><b>≥2 баллов:</b> выше порога очень низкого риска; это не самостоятельная категория высокого риска.</p></div>
+          <div className="threshold-panel"><h3>Порог очень низкого риска</h3><p><b>0–1 балл:</b> очень низкий риск по ACG 2021; у тщательно отобранных пациентов может рассматриваться амбулаторное ведение с организованным наблюдением. Это не автоматическая выписка.</p><p><b>≥2 баллов:</b> пациент не относится к группе очень низкого риска по ACG; дальнейшая тактика определяется клинической оценкой и рекомендациями.</p><p>В КР РФ 2024 (приложение Г4) указано, что значения &gt;6 ассоциированы с более чем двукратным повышением риска необходимости эндоскопического, эндоваскулярного или хирургического вмешательства. Этот порог не заменяет оценку состояния пациента.</p></div>
         </aside>
       </div>
       {result && (
@@ -115,7 +115,7 @@ export default function GlasgowBlatchfordCalculator() {
         <a href={GLASGOW_BLATCHFORD_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
         <small>{GLASGOW_BLATCHFORD_REFERENCE.guideline} · <a href={GLASGOW_BLATCHFORD_REFERENCE.guidelineUrl} target="_blank" rel="noreferrer">Рекомендации ACG ↗</a> Проверено: {GLASGOW_BLATCHFORD_REFERENCE.accessed}.</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент для оценки острого кровотечения из верхних отделов ЖКТ до эндоскопии. Не заменяет клиническое решение.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача при оценке острого кровотечения из верхних отделов ЖКТ до эндоскопии. Не заменяет оценку гемодинамики, эндоскопию и клиническое решение.</p>
     </main>
   )
 }
