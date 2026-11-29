@@ -13,6 +13,7 @@ describe('calculateABCD2', () => {
     expect(isABCD2BloodPressureElevated(141, 90)).toBe(true)
     expect(isABCD2BloodPressureElevated(141, 91)).toBe(true)
     expect(() => isABCD2BloodPressureElevated(Number.NaN, 80)).toThrow()
+    expect(() => isABCD2BloodPressureElevated(0, 80)).toThrow()
   })
   it('scores clinical features mutually exclusively', () => {
     expect(calculateABCD2({ ...base, clinicalFeature: 'speech' }).total).toBe(1)
