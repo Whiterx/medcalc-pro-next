@@ -1,39 +1,48 @@
 import { describe, expect, it } from 'vitest'
 import { calculateFIB4, classifyFIB4 } from './fib4'
+const russian = 'russian' as const
+const international = 'international' as const
 
 describe('calculateFIB4', () => {
   it('calculates the published example (45 × 110) / (99 × √100) = 5', () => {
-    const result = calculateFIB4({ ageYears: 45, astUL: 110, altUL: 100, platelets10e9L: 99 })
+    const result = calculateFIB4({ ageYears: 45, astUL: 110, altUL: 100, platelets10e9L: 99, thresholdProfile: russian })
     expect(result.value).toBeCloseTo(5, 10)
     expect(result.category).toBe('high')
+    expect(result.upperRiskCutoff).toBe(3.25)
   })
 
-  it('uses the age-adjusted lower-risk threshold from age 65', () => {
-    expect(classifyFIB4(1.99, 65).category).toBe('low')
-    expect(classifyFIB4(2.0, 65).category).toBe('intermediate')
-    expect(classifyFIB4(1.99, 64).category).toBe('intermediate')
+  it('uses Russian guideline cutoffs 1.3 and 3.25 without an age-adjusted threshold', () => {
+    expect(classifyFIB4(1.299, 65, russian).category).toBe('low')
+    expect(classifyFIB4(1.3, 65, russian).category).toBe('intermediate')
+    expect(classifyFIB4(3.25, 50, russian).category).toBe('intermediate')
+    expect(classifyFIB4(3.251, 50, russian).category).toBe('high')
   })
 
-  it.each([
-    [1.299, 'low'],
-    [1.3, 'intermediate'],
-    [2.67, 'intermediate'],
-    [2.671, 'high'],
-  ] as const)('classifies age 35–64 score %s correctly', (value, expected) => {
-    expect(classifyFIB4(value, 50).category).toBe(expected)
+  it('uses international cutoffs and age-adjusted lower threshold from age 65', () => {
+    expect(classifyFIB4(1.299, 64, international).category).toBe('low')
+    expect(classifyFIB4(1.3, 64, international).category).toBe('intermediate')
+    expect(classifyFIB4(1.99, 65, international).category).toBe('low')
+    expect(classifyFIB4(2.0, 65, international).category).toBe('intermediate')
+    expect(classifyFIB4(2.67, 50, international).category).toBe('intermediate')
+    expect(classifyFIB4(2.671, 50, international).category).toBe('high')
   })
 
-  it('does not apply standard cutoffs below age 35', () => {
-    expect(classifyFIB4(0.5, 34).category).toBe('limited-accuracy')
-    expect(classifyFIB4(9, 18).category).toBe('limited-accuracy')
+  it('does not apply standard cutoffs below age 35 in either profile', () => {
+    expect(classifyFIB4(0.5, 34, russian).category).toBe('limited-accuracy')
+    expect(classifyFIB4(9, 18, international).category).toBe('limited-accuracy')
   })
 
-  it('validates age, enzymes and platelet count', () => {
-    expect(() => calculateFIB4({ ageYears: 17, astUL: 20, altUL: 20, platelets10e9L: 200 })).toThrow()
-    expect(() => calculateFIB4({ ageYears: 35.5, astUL: 20, altUL: 20, platelets10e9L: 200 })).toThrow()
-    expect(() => calculateFIB4({ ageYears: 50, astUL: 0, altUL: 20, platelets10e9L: 200 })).toThrow()
-    expect(() => calculateFIB4({ ageYears: 50, astUL: 20, altUL: 0, platelets10e9L: 200 })).toThrow()
-    expect(() => calculateFIB4({ ageYears: 50, astUL: 20, altUL: 20, platelets10e9L: 0 })).toThrow()
-    expect(() => calculateFIB4({ ageYears: 50, astUL: Number.NaN, altUL: 20, platelets10e9L: 200 })).toThrow()
+  it('accepts valid positive inputs above former arbitrary upper limits', () => {
+    expect(calculateFIB4({ ageYears: 121, astUL: 1101, altUL: 1001, platelets10e9L: 2001, thresholdProfile: russian }).value).toBeGreaterThan(0)
+  })
+
+  it('validates age, enzymes, platelets and threshold profile', () => {
+    expect(() => calculateFIB4({ ageYears: 17, astUL: 20, altUL: 20, platelets10e9L: 200, thresholdProfile: russian })).toThrow()
+    expect(() => calculateFIB4({ ageYears: 35.5, astUL: 20, altUL: 20, platelets10e9L: 200, thresholdProfile: russian })).toThrow()
+    expect(() => calculateFIB4({ ageYears: 50, astUL: 0, altUL: 20, platelets10e9L: 200, thresholdProfile: russian })).toThrow()
+    expect(() => calculateFIB4({ ageYears: 50, astUL: 20, altUL: 0, platelets10e9L: 200, thresholdProfile: russian })).toThrow()
+    expect(() => calculateFIB4({ ageYears: 50, astUL: 20, altUL: 20, platelets10e9L: 0, thresholdProfile: russian })).toThrow()
+    expect(() => calculateFIB4({ ageYears: 50, astUL: Number.NaN, altUL: 20, platelets10e9L: 200, thresholdProfile: russian })).toThrow()
+    expect(() => calculateFIB4({ ageYears: 50, astUL: 20, altUL: 20, platelets10e9L: 200, thresholdProfile: 'unknown' as typeof russian })).toThrow()
   })
 })
