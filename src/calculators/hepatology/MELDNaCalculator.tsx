@@ -76,7 +76,7 @@ export default function MELDNaCalculator() {
           <div className="news2-section">
             <div className="panel-heading panel-subheading"><div><span className="panel-kicker">ПАРАМЕТР 2</span><h2>Креатинин сыворотки</h2></div></div>
             <div className="form-row">
-              <label className="calc-field"><span>Значение</span><input type="number" min="0.01" max={values.creatinineUnit === "mg/dL" ? 40 : 3536} step="any" required value={values.creatinine} onChange={(event) => updateField('creatinine', event.target.value)} placeholder="Введите креатинин" /></label>
+              <label className="calc-field"><span>Значение</span><input type="number" min={values.creatinineUnit === "mg/dL" ? 0.01 : 0.884} max={values.creatinineUnit === "mg/dL" ? 40 : 3536} step="any" required value={values.creatinine} onChange={(event) => updateField('creatinine', event.target.value)} placeholder="Введите креатинин" /></label>
               <label className="calc-field"><span>Единицы</span><select value={values.creatinineUnit} onChange={(event) => updateField('creatinineUnit', event.target.value as MELDNaCreatinineUnit)}><option value="µmol/L">мкмоль/л</option><option value="mg/dL">мг/дл</option></select></label>
             </div>
             {inputUnit(values.creatinineUnit === 'mg/dL' ? 'мг/дл' : 'мкмоль/л')}
