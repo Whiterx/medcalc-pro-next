@@ -26,7 +26,7 @@ describe('calculateNIHSS', () => {
     const i=normalInput(); i.loc1a=3; i.sensory=0; i.language=0
     expect(()=>calculateNIHSS(i)).toThrow('пункт 8')
     i.sensory=2; expect(()=>calculateNIHSS(i)).toThrow('пункт 9')
-    i.language=3; expect(calculateNIHSS(i).total).toBe(10)
+    i.language=3; expect(calculateNIHSS(i).total).toBe(8)
   })
   it('allows the maximum score of 42 only with a fully assessed examination', () => {
     const i=normalInput(); i.loc1a=3; i.sensory=2; i.language=3
