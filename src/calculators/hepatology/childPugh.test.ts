@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { calculateChildPugh, classifyChildPugh, type ChildPughInput } from './childPugh'
-const base: ChildPughInput = { bilirubin: 1, albumin: 1, inr: 1, ascites: 1, encephalopathy: 1 }
+const base: ChildPughInput = { bilirubin: 1, albumin: 1, coagulationMethod: 'inr', coagulation: 1, ascites: 1, encephalopathy: 1 }
 describe('calculateChildPugh', () => {
   it('calculates minimum score and class A', () => {
     const result = calculateChildPugh(base)
@@ -20,18 +20,30 @@ describe('calculateChildPugh', () => {
     expect(classifyChildPugh(15).classification).toBe('C')
   })
   it('calculates maximum score', () => {
-    expect(calculateChildPugh({ bilirubin: 3, albumin: 3, inr: 3, ascites: 3, encephalopathy: 3 }).score).toBe(15)
+    expect(calculateChildPugh({ bilirubin: 3, albumin: 3, coagulationMethod: 'inr', coagulation: 3, ascites: 3, encephalopathy: 3 }).score).toBe(15)
   })
-  it('adds each parameter independently', () => {
-    const keys = ['bilirubin', 'albumin', 'inr', 'ascites', 'encephalopathy'] as const
+  it('adds each score component independently', () => {
+    const keys = ['bilirubin', 'albumin', 'coagulation', 'ascites', 'encephalopathy'] as const
     for (const key of keys) expect(calculateChildPugh({ ...base, [key]: 3 }).score).toBe(7)
+  })
+  it('supports the INR variant', () => {
+    const result = calculateChildPugh({ ...base, coagulationMethod: 'inr', coagulation: 2 })
+    expect(result.criteria.find((item) => item.key === 'coagulation')?.label).toBe('МНО (INR)')
+    expect(result.criteria.find((item) => item.key === 'coagulation')?.interpretation).toContain('1,7–2,3')
+  })
+  it('supports the Russian guideline prothrombin-time prolongation variant', () => {
+    const result = calculateChildPugh({ ...base, coagulationMethod: 'ptProlongation', coagulation: 3 })
+    expect(result.criteria.find((item) => item.key === 'coagulation')?.label).toBe('Удлинение протромбинового времени')
+    expect(result.criteria.find((item) => item.key === 'coagulation')?.interpretation).toContain('>6 с')
   })
   it('rejects missing, null, non-integer and out-of-range values', () => {
     expect(() => calculateChildPugh({ ...base, bilirubin: undefined })).toThrow()
     expect(() => calculateChildPugh({ ...base, albumin: null })).toThrow()
-    expect(() => calculateChildPugh({ ...base, inr: 2.5 })).toThrow()
+    expect(() => calculateChildPugh({ ...base, coagulation: 2.5 })).toThrow()
     expect(() => calculateChildPugh({ ...base, ascites: 0 })).toThrow()
     expect(() => calculateChildPugh({ ...base, encephalopathy: 4 })).toThrow()
+    expect(() => calculateChildPugh({ ...base, coagulationMethod: 'unknown' })).toThrow()
+    expect(() => calculateChildPugh({ ...base, coagulation: undefined })).toThrow()
   })
   it('rejects totals outside the possible score range', () => {
     expect(() => classifyChildPugh(4)).toThrow()
