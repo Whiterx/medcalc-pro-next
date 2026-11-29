@@ -32,6 +32,11 @@ describe('calculateRTS', () => {
     expect(calculateRTS({ gcs: 15, systolicBP: 90, respiratoryRate: rr }).components[2].codedValue).toBe(code)
   })
 
+  it('accepts values above arbitrary input caps because the top categories are open-ended', () => {
+    expect(calculateRTS({ gcs: 15, systolicBP: 301, respiratoryRate: 101 }).score).toBeCloseTo(7.8408, 8)
+    expect(calculateRTS({ gcs: 15, systolicBP: 1000, respiratoryRate: 200 }).codedSum).toBe(12)
+  })
+
   it('calculates the weighted RTS, not the unweighted triage RTS', () => {
     const result = calculateRTS({ gcs: 10, systolicBP: 80, respiratoryRate: 32 })
     expect(result.codedSum).toBe(3 + 3 + 3)
@@ -42,7 +47,8 @@ describe('calculateRTS', () => {
   it('rejects missing, non-integer and out-of-range values', () => {
     expect(() => calculateRTS({ gcs: 0, systolicBP: 90, respiratoryRate: 10 })).toThrow()
     expect(() => calculateRTS({ gcs: 15, systolicBP: -1, respiratoryRate: 10 })).toThrow()
-    expect(() => calculateRTS({ gcs: 15, systolicBP: 90, respiratoryRate: 101 })).toThrow()
+    expect(() => calculateRTS({ gcs: 15, systolicBP: 90, respiratoryRate: -1 })).toThrow()
+    expect(() => calculateRTS({ gcs: 15, systolicBP: 90, respiratoryRate: -1 })).toThrow()
     expect(() => calculateRTS({ gcs: 15.5, systolicBP: 90, respiratoryRate: 10 })).toThrow()
   })
 })
