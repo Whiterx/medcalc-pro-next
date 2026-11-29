@@ -181,7 +181,7 @@ export default function GOLDABECalculator() {
           <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className={`risk-tag ${!result.spirometricObstruction ? 'risk-moderate' : result.group === 'E' ? 'risk-high' : result.group === 'B' ? 'risk-moderate' : 'risk-low'}`}>{!result.spirometricObstruction ? 'Обструкция не подтверждена' : `Группа ${result.group}`}</span></div>
           {result.spirometricObstruction && <div className="score-display"><strong>GOLD {result.grade}</strong><span>степень ограничения воздушного потока</span></div>}
           {!result.spirometricObstruction && <p className="clinical-warning">{result.explanation}</p>}
-          {result.spirometricObstruction && <p className="result-summary">{result.explanation}</p>}
+          {result.spirometricObstruction && <p className="result-summary">Профиль порогов: <b>{result.exacerbationProfile === "gold2027" ? "GOLD 2027" : "КР РФ 2024"}</b>. {result.explanation}</p>}
           <div className="result-breakdown">
             {result.components.map((component) => <p key={component.label}>{component.label}: <b>{component.value}</b> <span>— {component.interpretation}</span></p>)}
           </div>
