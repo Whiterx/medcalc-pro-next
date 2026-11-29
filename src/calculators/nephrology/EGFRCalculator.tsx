@@ -64,11 +64,11 @@ export default function EGFRCalculator() {
           <div className="field-grid">
             <label className="calc-field">
               <span>Креатинин сыворотки <small>мкмоль/л</small></span>
-              <input type="number" min="10" max="2000" step="0.1" inputMode="decimal" placeholder="Введите значение" value={values.creatinineUmolL} onChange={(event) => updateField('creatinineUmolL', event.target.value)} />
+              <input type="number" min="0.01" step="any" inputMode="decimal" placeholder="Введите значение" value={values.creatinineUmolL} onChange={(event) => updateField('creatinineUmolL', event.target.value)} />
             </label>
             <label className="calc-field">
               <span>Возраст <small>полных лет</small></span>
-              <input type="number" min="18" max="120" step="1" inputMode="numeric" placeholder="От 18 лет" value={values.ageYears} onChange={(event) => updateField('ageYears', event.target.value)} />
+              <input type="number" min="18" step="1" inputMode="numeric" placeholder="От 18 лет" value={values.ageYears} onChange={(event) => updateField('ageYears', event.target.value)} />
             </label>
           </div>
           <label className="calc-field">
@@ -79,7 +79,7 @@ export default function EGFRCalculator() {
               <option value="male">Мужской</option>
             </select>
           </label>
-          <p className="field-hint">Используйте результат лабораторного анализа креатинина. Формула предназначена для взрослых от 18 лет; для возраста 18–25 лет может быть полезно сопоставление с педиатрической формулой CKiD U25.</p>
+          <p className="field-hint">Используйте стандартизированный лабораторный креатинин. Формула предназначена для взрослых от 18 лет; для возраста 18–25 лет в отдельных ситуациях может быть полезно сопоставление с CKiD U25. Важно: КР РФ по ХБП ID 469_3 (2024) в приложении Г приводят CKD-EPI 2009 с расовым коэффициентом; этот калькулятор реализует более новую CKD-EPI 2021 без расового коэффициента и не является точной копией формулы приложения.</p>
           {error && <p className="form-error" role="alert">{error}</p>}
 
           <div className="calculator-actions">
@@ -121,9 +121,9 @@ export default function EGFRCalculator() {
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{EGFR_REFERENCE.title}</h2><p>{EGFR_REFERENCE.guideline} · {EGFR_REFERENCE.section}</p></div>
         <a href={EGFR_REFERENCE.url} target="_blank" rel="noreferrer">Открыть NIDDK ↗</a>
-        <small>Публикация: {EGFR_REFERENCE.published}. Проверено: {EGFR_REFERENCE.accessed}. {EGFR_REFERENCE.notes[2]}</small>
+        <small>{EGFR_REFERENCE.russianGuideline} · <a href={EGFR_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ ↗</a> · <a href={EGFR_REFERENCE.url} target="_blank" rel="noreferrer">NIDDK ↗</a> · <a href={EGFR_REFERENCE.secondaryUrl} target="_blank" rel="noreferrer">NKF ↗</a> Публикация: {EGFR_REFERENCE.published}. Проверено: {EGFR_REFERENCE.accessed}. {EGFR_REFERENCE.notes[2]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет лабораторную оценку и клиническое решение специалиста.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача. Не заменяет лабораторную оценку, диагностику ХБП и клиническое решение специалиста.</p>
     </main>
   )
 }
