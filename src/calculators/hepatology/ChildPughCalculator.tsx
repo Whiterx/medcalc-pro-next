@@ -4,13 +4,12 @@ import { Link } from 'react-router-dom'
 import { calculateChildPugh, type ChildPughInput, type ChildPughResult } from './childPugh'
 import { CHILD_PUGH_REFERENCE } from './childPugh.reference'
 
-type FieldKey = keyof ChildPughInput
-const initialValues = { bilirubin: '', albumin: '', inr: '', ascites: '', encephalopathy: '' }
+type FieldKey = 'bilirubin' | 'albumin' | 'ascites' | 'encephalopathy'
+const initialValues = { bilirubin: '', albumin: '', coagulationMethod: '', coagulation: '', ascites: '', encephalopathy: '' }
 const fields: { key: FieldKey; title: string; options: { value: string; label: string }[]; hint: string }[] = [
   { key: 'bilirubin', title: 'Общий билирубин', hint: 'Стандартные пороги для цирроза; при холестатических заболеваниях печени пороги могут отличаться.', options: [{ value: '1', label: '<34 мкмоль/л — 1 балл' }, { value: '2', label: '34–50 мкмоль/л — 2 балла' }, { value: '3', label: '>50 мкмоль/л — 3 балла' }] },
   { key: 'albumin', title: 'Альбумин сыворотки', hint: 'Используйте концентрацию альбумина в г/л.', options: [{ value: '1', label: '>35 г/л — 1 балл' }, { value: '2', label: '28–35 г/л — 2 балла' }, { value: '3', label: '<28 г/л — 3 балла' }] },
-  { key: 'inr', title: 'МНО (INR)', hint: 'Оценка по МНО; альтернативный вариант с удлинением протромбинового времени здесь не используется.', options: [{ value: '1', label: '<1,7 — 1 балл' }, { value: '2', label: '1,7–2,3 — 2 балла' }, { value: '3', label: '>2,3 — 3 балла' }] },
-  { key: 'ascites', title: 'Асцит', hint: 'Оцените выраженность и ответ на стандартную терапию.', options: [{ value: '1', label: 'Отсутствует — 1 балл' }, { value: '2', label: 'Небольшой / контролируемый диуретиками — 2 балла' }, { value: '3', label: 'Умеренный или выраженный, плохо контролируемый — 3 балла' }] },
+  { key: 'ascites', title: 'Асцит', hint: 'Оцените выраженность асцита клинически.', options: [{ value: '1', label: 'Отсутствует — 1 балл' }, { value: '2', label: 'Небольшой — 2 балла' }, { value: '3', label: 'Умеренный или большой — 3 балла' }] },
   { key: 'encephalopathy', title: 'Печёночная энцефалопатия', hint: 'Оценка по клинической степени West Haven.', options: [{ value: '1', label: 'Отсутствует — 1 балл' }, { value: '2', label: 'I–II степень — 2 балла' }, { value: '3', label: 'III–IV степень — 3 балла' }] },
 ]
 export default function ChildPughCalculator() {
@@ -22,21 +21,32 @@ export default function ChildPughCalculator() {
     setResult(null)
     setError('')
   }
+  function updateCoagulationMethod(value: string) {
+    setValues((current) => ({ ...current, coagulationMethod: value, coagulation: '' }))
+    setResult(null)
+    setError('')
+  }
   function reset() {
     setValues(initialValues)
     setResult(null)
     setError('')
   }
+  const coagulationOptions = values.coagulationMethod === 'ptProlongation'
+    ? [{ value: '1', label: 'Удлинение ПВ 1–3 с — 1 балл' }, { value: '2', label: 'Удлинение ПВ 4–6 с — 2 балла' }, { value: '3', label: 'Удлинение ПВ >6 с — 3 балла' }]
+    : values.coagulationMethod === 'inr'
+      ? [{ value: '1', label: 'МНО <1,7 — 1 балл' }, { value: '2', label: 'МНО 1,7–2,3 — 2 балла' }, { value: '3', label: 'МНО >2,3 — 3 балла' }]
+      : []
   function handleCalculate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (Object.values(values).some((value) => value === '')) {
-      setError('Выберите значение для каждого из пяти компонентов Child–Pugh.')
+      setError('Выберите все пять компонентов и метод оценки коагуляции.')
       setResult(null)
       return
     }
     try {
       const input: ChildPughInput = {
-        bilirubin: Number(values.bilirubin), albumin: Number(values.albumin), inr: Number(values.inr),
+        bilirubin: Number(values.bilirubin), albumin: Number(values.albumin),
+        coagulationMethod: values.coagulationMethod, coagulation: Number(values.coagulation),
         ascites: Number(values.ascites), encephalopathy: Number(values.encephalopathy),
       }
       setResult(calculateChildPugh(input))
@@ -73,6 +83,25 @@ export default function ChildPughCalculator() {
               </label>
             </div>
           ))}
+          <div className="news2-section">
+            <div className="panel-heading panel-subheading"><div><span className="panel-kicker">ПАРАМЕТР 5</span><h2>Коагуляция</h2></div></div>
+            <label className="calc-field field-full">
+              <span>Метод оценки</span>
+              <select required value={values.coagulationMethod} onChange={(event) => updateCoagulationMethod(event.target.value)}>
+                <option value="">Выберите метод</option>
+                <option value="ptProlongation">Удлинение протромбинового времени (сек) — вариант КР РФ 2025</option>
+                <option value="inr">МНО (INR) — распространённый модифицированный вариант</option>
+              </select>
+            </label>
+            <label className="calc-field field-full">
+              <span>{values.coagulationMethod === 'ptProlongation' ? 'Удлинение ПВ — выберите категорию' : 'МНО — выберите категорию'}</span>
+              <select required disabled={!values.coagulationMethod} value={values.coagulation} onChange={(event) => { setValues((current) => ({ ...current, coagulation: event.target.value })); setResult(null); setError('') }}>
+                <option value="">Выберите значение</option>
+                {coagulationOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </label>
+            <p className="field-hint">{values.coagulationMethod === 'ptProlongation' ? 'Укажите удлинение протромбинового времени относительно контрольного значения, в секундах.' : values.coagulationMethod === 'inr' ? 'Пороговые значения МНО относятся к распространённой INR-модификации Child–Pugh. Не смешивайте их с порогами удлинения ПВ.' : 'КР РФ 2025 приводит удлинение протромбинового времени; выберите метод, соответствующий доступному лабораторному показателю.'}</p>
+          </div>
           {error && <p className="form-error" role="alert">{error}</p>}
           <div className="calculator-actions">
             <button className="primary-button" type="submit">Рассчитать Child–Pugh</button>
@@ -81,7 +110,7 @@ export default function ChildPughCalculator() {
           <p className="privacy-note"><ShieldCheck size={14} /> Данные не отправляются на сервер и не сохраняются.</p>
         </form>
         <aside className="calculator-aside">
-          <div className="info-panel"><div className="info-icon"><BookOpen size={18} /></div><h3>Пять компонентов</h3><p>Билирубин, альбумин и МНО дополняются клинической оценкой асцита и печёночной энцефалопатии. Последние два компонента требуют профессиональной клинической оценки.</p></div>
+          <div className="info-panel"><div className="info-icon"><BookOpen size={18} /></div><h3>Пять компонентов</h3><p>Билирубин, альбумин и показатель коагуляции дополняются клинической оценкой асцита и печёночной энцефалопатии. Последние два компонента требуют профессиональной клинической оценки.</p></div>
           <div className="threshold-panel"><h3>Классы Child–Pugh</h3><p><b>A — 5–6 баллов:</b> класс A.</p><p><b>B — 7–9 баллов:</b> класс B.</p><p><b>C — 10–15 баллов:</b> класс C.</p><p>Класс не является самостоятельной рекомендацией по лечению или операции.</p></div>
         </aside>
       </div>
@@ -98,11 +127,11 @@ export default function ChildPughCalculator() {
         </section>
       )}
       <section className="reference-panel">
-        <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{CHILD_PUGH_REFERENCE.title}</h2><p>{CHILD_PUGH_REFERENCE.originalSource}</p></div>
-        <a href={CHILD_PUGH_REFERENCE.url} target="_blank" rel="noreferrer">Открыть таблицу критериев ↗</a>
+        <div><span className="panel-kicker">ИСТОЧНИКИ И МЕТОДИКА</span><h2>{CHILD_PUGH_REFERENCE.title}</h2><p>{CHILD_PUGH_REFERENCE.originalSource}</p></div>
+        <a href={CHILD_PUGH_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2025 ↗</a>
         <small>{CHILD_PUGH_REFERENCE.supportingSource} · <a href={CHILD_PUGH_REFERENCE.supportingUrl} target="_blank" rel="noreferrer">Методика расчёта ↗</a> Проверено: {CHILD_PUGH_REFERENCE.accessed}. {CHILD_PUGH_REFERENCE.notes[2]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент для взрослых с циррозом печени. Не заменяет клиническую оценку и локальные протоколы.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача для классификации Child–Pugh у взрослых с циррозом печени. Не заменяет клиническую оценку и локальные протоколы.</p>
     </main>
   )
 }
