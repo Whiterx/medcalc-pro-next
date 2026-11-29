@@ -8,7 +8,7 @@ const huntHessOptions = [
   'I — Бессимптомное течение или лёгкая головная боль, небольшая ригидность затылочных мышц',
   'II — Умеренная/сильная головная боль, менингизм; нет дефицита, кроме возможного поражения черепных нервов',
   'III — Сонливость, спутанность сознания или лёгкий очаговый дефицит',
-  'IV — Сопор или умеренный/тяжёлый гемипарез',
+  'IV — Сопор, умеренный/тяжёлый гемипарез, возможные ранние признаки децеребрации и вегетативные нарушения',
   'V — Глубокая кома, децеребрационная поза или крайне тяжёлое состояние',
 ]
 
@@ -40,7 +40,7 @@ export default function HuntHessWFNSCalculator() {
             <label className="calc-field"><span>Выраженный очаговый моторный дефицит</span><small>Для WFNS: учитывайте значимый очаговый дефицит; афазия обычно рассматривается как эквивалент.</small><select required value={motor} onChange={e=>{setMotor(e.target.value as MotorDeficit|'');setResult(null);setError('')}}><option value="">Выберите</option><option value="absent">Отсутствует</option><option value="present">Присутствует</option></select></label>
           </div>
           <div className="field-grid">
-            <label className="calc-field modifier-checkbox"><span><input type="checkbox" checked={seriousSystemicDisease} onChange={e=>{setSeriousSystemicDisease(e.target.checked);setResult(null);setError('')}}/> Серьёзное системное заболевание</span><small>Отмечайте только если заболевание клинически признано серьёзным и значимым для оценки по Hunt–Hess.</small></label>
+            <label className="calc-field modifier-checkbox"><span><input type="checkbox" checked={seriousSystemicDisease} onChange={e=>{setSeriousSystemicDisease(e.target.checked);setResult(null);setError('')}}/> Серьёзное системное заболевание</span><small>Примеры из оригинальной методики: тяжёлые сопутствующие системные заболевания (например, гипертензия, диабет, выраженный атеросклероз, хроническое заболевание лёгких); оценка — клиническая.</small></label>
             <label className="calc-field modifier-checkbox"><span><input type="checkbox" checked={angiographicVasospasm} onChange={e=>{setAngiographicVasospasm(e.target.checked);setResult(null);setError('')}}/> Ангиографический вазоспазм</span><small>Отмечайте при подтверждённом ангиографией вазоспазме.</small></label>
           </div>
           <p className="field-hint">По КР РФ 523_3 наличие одного или обоих модификаторов переводит Hunt–Hess на одну менее благоприятную степень. Два признака не суммируются; итоговая степень не превышает V. WFNS рассчитывается независимо и не изменяется этими модификаторами.</p>
