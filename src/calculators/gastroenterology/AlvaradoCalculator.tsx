@@ -81,7 +81,7 @@ export default function AlvaradoCalculator() {
         </form>
         <aside className="calculator-aside">
           <div className="info-panel"><div className="info-icon"><BookOpen size={18} /></div><h3>Шкала MANTRELS</h3><p>Два критерия дают по 2 балла: болезненность в правой подвздошной области и лейкоцитоз. Остальные шесть критериев дают по 1 баллу.</p></div>
-          <div className="threshold-panel"><h3>Интерпретация</h3><p><b>0–4:</b> низкая вероятность; порог ниже 5 обладает высокой чувствительностью для исключения аппендицита в соответствующем клиническом контексте.</p><p><b>5–6:</b> промежуточная вероятность; требуется дальнейшая оценка.</p><p><b>7–10:</b> повышенная вероятность, но шкала не обладает достаточной специфичностью для подтверждения диагноза.</p></div>
+          <div className="threshold-panel"><h3>Интерпретация</h3><p><b>0–4:</b> низкая вероятность; порог &lt;5 обладает высокой чувствительностью и может помогать исключать аппендицит, но не отменяет повторную оценку при сохраняющихся симптомах.</p><p><b>5–6:</b> промежуточная вероятность; требуется дальнейшая клиническая оценка и, по показаниям, визуализация.</p><p><b>7–10:</b> повышенная вероятность; балл сам по себе недостаточно специфичен, чтобы подтверждать диагноз или быть единственным основанием для операции.</p><p>КР Минздрава РФ для взрослых (ID 325_2) рекомендуют оценивать вероятность аппендицита по AIR, RIPASA и AAS. Alvarado здесь представлен отдельно как оригинальная шкала MANTRELS и не заменяет рекомендованные инструменты.</p></div>
         </aside>
       </div>
       {result && (
@@ -93,7 +93,7 @@ export default function AlvaradoCalculator() {
           <div className="criteria-list">{result.criteria.map((item) => (
             <div className="criterion-row" key={item.key}><span className="criterion-point">{item.points}</span><span><b>{item.label}</b><small>{item.interpretation}</small></span><span className="criterion-status">{item.points} б.</span></div>
           ))}</div>
-          <p className="clinical-warning"><ShieldAlert size={14} /> Alvarado не подтверждает диагноз и не заменяет осмотр, повторную оценку, лабораторные исследования и визуализацию. При сохраняющейся/усиливающейся боли низкий балл не должен прекращать обследование. Особая осторожность нужна при беременности, в пожилом возрасте и при ВИЧ.</p>
+          <p className="clinical-warning"><ShieldAlert size={14} /> Alvarado не подтверждает диагноз и не заменяет осмотр, повторную оценку, лабораторные исследования и визуализацию. При сохраняющейся/усиливающейся боли низкий балл не должен прекращать обследование. Шкала может завышать вероятность у женщин; калибровка у детей неоднородна. Особая осторожность нужна при беременности, в пожилом возрасте и при иммуносупрессии.</p>
         </section>
       )}
       <section className="reference-panel">
@@ -101,7 +101,7 @@ export default function AlvaradoCalculator() {
         <a href={ALVARADO_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
         <small>{ALVARADO_REFERENCE.guideline} · <a href={ALVARADO_REFERENCE.guidelineUrl} target="_blank" rel="noreferrer">Рекомендации WSES 2020 ↗</a> Проверено: {ALVARADO_REFERENCE.accessed}.</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент для пациентов с подозрением на острый аппендицит. Не предназначен для самостоятельной диагностики или выбора лечения.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача при оценке вероятности острого аппендицита. Не предназначен для самостоятельной диагностики или выбора лечения.</p>
     </main>
   )
 }
