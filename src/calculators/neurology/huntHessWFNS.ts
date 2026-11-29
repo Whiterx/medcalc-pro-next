@@ -31,7 +31,7 @@ export function calculateHuntHessWFNS(input: HuntHessWFNSInput): HuntHessWFNSRes
     throw new Error('Укажите сумму GCS от 3 до 15 баллов.')
   }
   if (input.motorDeficit !== 'present' && input.motorDeficit !== 'absent') {
-    throw new Error('Укажите наличие или отсутствие выраженного очагового моторного дефицита.')
+    throw new Error('Укажите наличие или отсутствие грубого очагового неврологического дефицита (афазия, гемипарез/гемиплегия).')
   }
   if (input.seriousSystemicDisease !== undefined && typeof input.seriousSystemicDisease !== 'boolean') throw new Error('Проверьте признак серьёзного системного заболевания.')
   if (input.angiographicVasospasm !== undefined && typeof input.angiographicVasospasm !== 'boolean') throw new Error('Проверьте признак ангиографического вазоспазма.')
@@ -60,9 +60,9 @@ export function calculateHuntHessWFNS(input: HuntHessWFNSInput): HuntHessWFNSRes
   }
   if (classifiable && wfnsGrade !== null) {
     wfnsLabel = ['I', 'II', 'III', 'IV', 'V'][wfnsGrade - 1]
-    wfnsDescription = wfnsGrade === 1 ? 'GCS 15, выраженного очагового моторного дефицита нет.'
-      : wfnsGrade === 2 ? 'GCS 13–14, выраженного очагового моторного дефицита нет.'
-      : wfnsGrade === 3 ? 'GCS 13–14, выраженный очаговый моторный дефицит присутствует.'
+    wfnsDescription = wfnsGrade === 1 ? 'GCS 15, грубого очагового неврологического дефицита (афазии, гемипареза/гемиплегии) нет.'
+      : wfnsGrade === 2 ? 'GCS 13–14, грубого очагового неврологического дефицита (афазии, гемипареза/гемиплегии) нет.'
+      : wfnsGrade === 3 ? 'GCS 13–14, грубый очаговый неврологический дефицит (афазия, гемипарез/гемиплегия) присутствует.'
       : wfnsGrade === 4 ? 'GCS 7–12, моторный дефицит может присутствовать или отсутствовать.'
       : 'GCS 3–6, моторный дефицит может присутствовать или отсутствовать.'
   }
