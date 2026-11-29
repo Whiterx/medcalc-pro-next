@@ -81,13 +81,13 @@ export default function CockcroftGaultCalculator() {
           <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className="risk-tag risk-moderate">Cockcroft–Gault</span></div>
           <div className="score-display"><strong>{result.creatinineClearance.toFixed(1)}</strong><span>мл/мин · CrCl</span></div>
           <div className="result-summary"><b>Креатинин: {result.serumCreatinineMgDl.toFixed(2)} мг/дл</b><p>{result.formula}</p></div>
-          <p className="clinical-warning"><ShieldAlert size={14} /> Не интерпретируйте CrCl как eGFR или стадию ХБП. При ОПП/нестабильном креатинине, ожирении, низкой мышечной массе или необычном размере тела расчёт может быть неточным. Не меняйте дозу препарата без проверки его инструкции и клинического контекста.</p>
+          <p className="clinical-warning"><ShieldAlert size={14} /> Не интерпретируйте CrCl как eGFR или стадию ХБП. При ОПП/нестабильном креатинине, ожирении, низкой мышечной массе или необычном размере тела расчёт может быть неточным. Современные рекомендации NKF предлагают для большинства решений о дозировании переходить к race-free eGFR с поправкой на площадь поверхности тела; Cockcroft–Gault сохраняйте, если его прямо требует инструкция препарата. Не меняйте дозу без проверки инструкции и клинического контекста.</p>
         </section>
       )}
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{COCKCROFT_GAULT_REFERENCE.title}</h2><p>{COCKCROFT_GAULT_REFERENCE.originalSource}</p></div>
         <a href={COCKCROFT_GAULT_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
-        <small>{COCKCROFT_GAULT_REFERENCE.supportingSource} · <a href={COCKCROFT_GAULT_REFERENCE.supportingUrl} target="_blank" rel="noreferrer">Рекомендации NIDDK ↗</a> Проверено: {COCKCROFT_GAULT_REFERENCE.accessed}.</small>
+        <small>{COCKCROFT_GAULT_REFERENCE.supportingSource} · <a href={COCKCROFT_GAULT_REFERENCE.supportingUrl} target="_blank" rel="noreferrer">NIDDK ↗</a> · {COCKCROFT_GAULT_REFERENCE.currentConsensusSource} · <a href={COCKCROFT_GAULT_REFERENCE.currentConsensusUrl} target="_blank" rel="noreferrer">Позиция NKF ↗</a> Проверено: {COCKCROFT_GAULT_REFERENCE.accessed}.</small>
       </section>
       <p className="calculator-disclaimer">Инструмент поддержки врача для расчёта CrCl у взрослых. Не заменяет выбор метода оценки функции почек и проверку дозы по инструкции конкретного препарата.</p>
     </main>
