@@ -37,7 +37,7 @@ export function calculateH2FPEF(input: H2FPEFInput): H2FPEFResult {
   if (!Number.isFinite(input.bmi) || input.bmi <= 0) {
     throw new Error('ИМТ должен быть конечным числом больше 0 кг/м².')
   }
-  if (!Number.isInteger(input.antihypertensiveCount) || input.antihypertensiveCount < 0 || false) {
+  if (!Number.isInteger(input.antihypertensiveCount) || input.antihypertensiveCount < 0) {
     throw new Error('Количество антигипертензивных препаратов должно быть целым числом 0 или больше.')
   }
   if (input.atrialFibrillation !== 'none' && input.atrialFibrillation !== 'paroxysmal' && input.atrialFibrillation !== 'persistent' && input.atrialFibrillation !== 'permanent') {
