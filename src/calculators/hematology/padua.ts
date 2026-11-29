@@ -50,7 +50,7 @@ export function calculatePadua(input: PaduaInput): PaduaResult {
     { key: 'acuteMIOrIschemicStroke', label: 'Острый инфаркт миокарда или ишемический инсульт', present: input.acuteMIOrIschemicStroke, points: input.acuteMIOrIschemicStroke ? 1 : 0, interpretation: 'Текущий острый эпизод инфаркта миокарда или ишемического инсульта.' },
     { key: 'acuteInfectionOrRheumatologicDisease', label: 'Острая инфекция и/или ревматологическое заболевание', present: input.acuteInfectionOrRheumatologicDisease, points: input.acuteInfectionOrRheumatologicDisease ? 1 : 0, interpretation: 'Острая инфекция или активное ревматологическое заболевание.' },
     { key: 'obesityBMI30OrMore', label: 'Ожирение (ИМТ ≥30 кг/м²)', present: input.obesityBMI30OrMore, points: input.obesityBMI30OrMore ? 1 : 0, interpretation: 'Индекс массы тела 30 кг/м² или выше.' },
-    { key: 'ongoingHormonalTreatment', label: 'Продолжающаяся гормональная терапия', present: input.ongoingHormonalTreatment, points: input.ongoingHormonalTreatment ? 1 : 0, interpretation: 'Текущая гормональная терапия, учитываемая как фактор риска в Padua.' },
+    { key: 'ongoingHormonalTreatment', label: 'Гормональная заместительная терапия или приём пероральных контрацептивов', present: input.ongoingHormonalTreatment, points: input.ongoingHormonalTreatment ? 1 : 0, interpretation: 'Продолжающаяся гормональная заместительная терапия или приём пероральных контрацептивов.' },
   ]
   const score = criteria.reduce((sum, item) => sum + item.points, 0)
   const highRisk = score >= 4
