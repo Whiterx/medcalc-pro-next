@@ -62,7 +62,7 @@ export default function ISSCalculator() {
       <div className="calculator-layout">
         <form className="calculator-panel" onSubmit={handleCalculate}>
           <div className="panel-heading"><div><span className="panel-kicker">ШЕСТЬ РЕГИОНОВ</span><h2>Максимальный AIS в каждом регионе</h2></div><span className="points-label">0–75 баллов</span></div>
-          <p className="field-hint">Введите уже присвоенный максимальный AIS-код для каждого региона. При нескольких повреждениях в одном регионе укажите только наибольший код.</p>
+          <p className="field-hint">Введите уже присвоенный максимальный AIS-код для каждого региона. При нескольких повреждениях в одном регионе укажите только наибольший код. Все коды должны быть присвоены по одной и той же редакции AIS.</p>
           {fields.map((field, index) => (
             <div className="news2-section" key={field.key}>
               <label className="calc-field field-full">
@@ -83,7 +83,7 @@ export default function ISSCalculator() {
         </form>
         <aside className="calculator-aside">
           <div className="info-panel"><div className="info-icon"><BookOpen size={18} /></div><h3>Формула ISS</h3><p>Сумма квадратов трёх наибольших региональных AIS-кодов. При AIS 6 в любом регионе итоговый ISS = 75.</p></div>
-          <div className="threshold-panel"><h3>Важно о кодировании AIS</h3><p>Калькулятор не присваивает AIS-коды и не содержит словарь AIS. Используйте только коды из разрешённого источника, присвоенные квалифицированным специалистом.</p></div>
+          <div className="threshold-panel"><h3>Важно о кодировании AIS</h3><p>Калькулятор не присваивает AIS-коды и не содержит словарь AIS. Используйте только коды из разрешённого источника, присвоенные квалифицированным специалистом. Все региональные значения должны относиться к одной редакции AIS (например, AIS 2005 Update 2008 или AIS 2015); не смешивайте редакции.</p></div>
         </aside>
       </div>
       {result && (
@@ -103,7 +103,7 @@ export default function ISSCalculator() {
         <a href={ISS_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
         <small>{ISS_REFERENCE.supportingSource} · <a href={ISS_REFERENCE.supportingUrl} target="_blank" rel="noreferrer">Условия использования AIS ↗</a> Проверено: {ISS_REFERENCE.accessed}.</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный калькулятор ISS. Не присваивает AIS-коды и не заменяет квалифицированное кодирование травм.</p>
+      <p className="calculator-disclaimer">Вспомогательный калькулятор ISS для работы с уже присвоенными AIS-кодами. Не присваивает AIS-коды и не заменяет квалифицированное кодирование травм.</p>
     </main>
   )
 }
