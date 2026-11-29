@@ -48,11 +48,11 @@ export function calculateRTS(input: RTSInput): RTSResult {
   if (!Number.isInteger(input.gcs) || input.gcs < 3 || input.gcs > 15) {
     throw new Error('ШКГ должна быть целым числом от 3 до 15.')
   }
-  if (!Number.isInteger(input.systolicBP) || input.systolicBP < 0 || input.systolicBP > 300) {
-    throw new Error('Систолическое АД должно быть целым числом от 0 до 300 мм рт. ст.')
+  if (!Number.isInteger(input.systolicBP) || input.systolicBP < 0) {
+    throw new Error('Систолическое АД должно быть неотрицательным целым числом.')
   }
-  if (!Number.isInteger(input.respiratoryRate) || input.respiratoryRate < 0 || input.respiratoryRate > 100) {
-    throw new Error('Частота дыхания должна быть целым числом от 0 до 100 в минуту.')
+  if (!Number.isInteger(input.respiratoryRate) || input.respiratoryRate < 0) {
+    throw new Error('Частота дыхания должна быть неотрицательным целым числом.')
   }
 
   const components: RTSComponent[] = [
