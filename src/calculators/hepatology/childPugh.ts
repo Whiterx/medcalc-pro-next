@@ -1,11 +1,13 @@
+export type ChildPughCoagulationMethod = 'inr' | 'ptProlongation'
+export type ChildPughKey = 'bilirubin' | 'albumin' | 'coagulation' | 'ascites' | 'encephalopathy'
 export interface ChildPughInput {
   bilirubin: unknown
   albumin: unknown
-  inr: unknown
+  coagulationMethod: unknown
+  coagulation: unknown
   ascites: unknown
   encephalopathy: unknown
 }
-export type ChildPughKey = keyof ChildPughInput
 export type ChildPughClass = 'A' | 'B' | 'C'
 export interface ChildPughCriterion {
   key: ChildPughKey
@@ -29,13 +31,19 @@ export function classifyChildPugh(score: number): Pick<ChildPughResult, 'classif
 }
 export function calculateChildPugh(input: ChildPughInput): ChildPughResult {
   if (!input || typeof input !== 'object') throw new Error('Заполните все пять компонентов Child–Pugh.')
-  const keys: ChildPughKey[] = ['bilirubin', 'albumin', 'inr', 'ascites', 'encephalopathy']
+  if (input.coagulationMethod !== 'inr' && input.coagulationMethod !== 'ptProlongation') {
+    throw new Error('Выберите метод оценки коагуляции: МНО или удлинение протромбинового времени.')
+  }
+  const keys: ChildPughKey[] = ['bilirubin', 'albumin', 'coagulation', 'ascites', 'encephalopathy']
   if (keys.some((key) => ![1, 2, 3].includes(input[key] as number))) throw new Error('Для каждого из пяти компонентов выберите оценку от 1 до 3 баллов.')
+  const coagulationInterpretation = input.coagulationMethod === 'inr'
+    ? '<1,7 = 1; 1,7–2,3 = 2; >2,3 = 3.'
+    : 'Удлинение ПВ 1–3 с = 1; 4–6 с = 2; >6 с = 3.'
   const criteria: ChildPughCriterion[] = [
     { key: 'bilirubin', label: 'Общий билирубин', points: input.bilirubin as 1 | 2 | 3, interpretation: '<34 мкмоль/л = 1; 34–50 мкмоль/л = 2; >50 мкмоль/л = 3.' },
     { key: 'albumin', label: 'Альбумин сыворотки', points: input.albumin as 1 | 2 | 3, interpretation: '>35 г/л = 1; 28–35 г/л = 2; <28 г/л = 3.' },
-    { key: 'inr', label: 'МНО (INR)', points: input.inr as 1 | 2 | 3, interpretation: '<1,7 = 1; 1,7–2,3 = 2; >2,3 = 3.' },
-    { key: 'ascites', label: 'Асцит', points: input.ascites as 1 | 2 | 3, interpretation: 'Нет = 1; небольшой или контролируемый терапией = 2; умеренный/выраженный, плохо контролируемый = 3.' },
+    { key: 'coagulation', label: input.coagulationMethod === 'inr' ? 'МНО (INR)' : 'Удлинение протромбинового времени', points: input.coagulation as 1 | 2 | 3, interpretation: coagulationInterpretation },
+    { key: 'ascites', label: 'Асцит', points: input.ascites as 1 | 2 | 3, interpretation: 'Нет = 1; небольшой = 2; умеренный/большой = 3.' },
     { key: 'encephalopathy', label: 'Печёночная энцефалопатия', points: input.encephalopathy as 1 | 2 | 3, interpretation: 'Нет = 1; степень I–II = 2; степень III–IV = 3.' },
   ]
   const score = criteria.reduce((sum, item) => sum + item.points, 0)
