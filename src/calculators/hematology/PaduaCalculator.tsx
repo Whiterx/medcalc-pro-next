@@ -21,7 +21,7 @@ const fields: { key: keyof PaduaInput; label: string; points: number; detail: st
   { key: 'acuteMIOrIschemicStroke', label: 'Острый инфаркт миокарда или ишемический инсульт', points: 1, detail: 'Текущий острый эпизод.' },
   { key: 'acuteInfectionOrRheumatologicDisease', label: 'Острая инфекция и/или ревматологическое заболевание', points: 1, detail: 'Острая инфекция или активное ревматологическое заболевание.' },
   { key: 'obesityBMI30OrMore', label: 'Ожирение (ИМТ ≥30 кг/м²)', points: 1, detail: 'Индекс массы тела 30 кг/м² или выше.' },
-  { key: 'ongoingHormonalTreatment', label: 'Продолжающаяся гормональная терапия', points: 1, detail: 'Текущая гормональная терапия.' },
+  { key: 'ongoingHormonalTreatment', label: 'Гормональная заместительная терапия или приём пероральных контрацептивов', points: 1, detail: 'Продолжающаяся гормональная заместительная терапия или пероральные контрацептивы.' },
 ]
 
 export default function PaduaCalculator() {
@@ -101,9 +101,9 @@ export default function PaduaCalculator() {
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{PADUA_REFERENCE.title}</h2><p>{PADUA_REFERENCE.originalSource}</p></div>
         <a href={PADUA_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
-        <small>{PADUA_REFERENCE.guideline} · <a href={PADUA_REFERENCE.guidelineUrl} target="_blank" rel="noreferrer">Рекомендации ASH ↗</a> Проверено: {PADUA_REFERENCE.accessed}.</small>
+        <small>{PADUA_REFERENCE.russianGuideline} · <a href={PADUA_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2025 ↗</a> · {PADUA_REFERENCE.guideline} · <a href={PADUA_REFERENCE.guidelineUrl} target="_blank" rel="noreferrer">ASH ↗</a> Проверено: {PADUA_REFERENCE.accessed}.</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент для госпитализированных терапевтических пациентов. Не заменяет оценку риска кровотечения и клиническое решение.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача для оценки риска ВТЭО у госпитализированных нехирургических пациентов. Не заменяет оценку риска кровотечения и клиническое решение.</p>
     </main>
   )
 }
