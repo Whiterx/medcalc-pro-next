@@ -103,4 +103,16 @@ describe('calculateISTHDIC — 2025 updated overt DIC score', () => {
     expect(updated({ dDimerMultipleOfULN: 1001 }).components[1].points).toBe(3)
     expect(() => updated({ dDimerMultipleOfULN: Number.NaN })).toThrow()
   })
+
+  it('does not assign a fixed repeat interval to the 2025 update', () => {
+    const overt = updated({
+      plateletCount: 40,
+      ptProlongationSeconds: 6,
+      fibrinogenGPerL: 0.8,
+      dDimerMultipleOfULN: 8,
+    })
+    expect(overt.overtDICCompatible).toBe(true)
+    expect(overt.repeatGuidance).toContain('не устанавливает отдельный фиксированный интервал')
+    expect(overt.repeatGuidance).not.toContain('ежедневно')
+  })
 })
