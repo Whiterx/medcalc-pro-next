@@ -18,14 +18,14 @@ export interface CockcroftGaultResult {
 
 export function calculateCockcroftGault(input: CockcroftGaultInput): CockcroftGaultResult {
   if (!input || typeof input !== 'object') throw new Error('Заполните возраст, массу тела, креатинин и половой коэффициент.')
-  if (!Number.isInteger(input.age) || input.age < 18 || input.age > 120) {
-    throw new Error('Возраст должен быть целым числом от 18 до 120 лет.')
+  if (!Number.isInteger(input.age) || input.age < 18 || input.age >= 140) {
+    throw new Error('Возраст должен быть целым числом от 18 до 139 лет: при возрасте ≥140 формула даёт нулевой или отрицательный результат.')
   }
-  if (!Number.isFinite(input.weightKg) || input.weightKg < 20 || input.weightKg > 300) {
-    throw new Error('Масса тела, используемая в формуле, должна быть от 20 до 300 кг.')
+  if (!Number.isFinite(input.weightKg) || input.weightKg <= 0) {
+    throw new Error('Масса тела, используемая в формуле, должна быть конечным числом больше 0 кг.')
   }
-  if (!Number.isFinite(input.serumCreatinineUmolL) || input.serumCreatinineUmolL < 10 || input.serumCreatinineUmolL > 2000) {
-    throw new Error('Креатинин должен быть в диапазоне 10–2000 мкмоль/л.')
+  if (!Number.isFinite(input.serumCreatinineUmolL) || input.serumCreatinineUmolL <= 0) {
+    throw new Error('Креатинин должен быть конечным числом больше 0 мкмоль/л.')
   }
   if (input.sex !== 'male' && input.sex !== 'female') {
     throw new Error('Выберите половой коэффициент формулы.')
