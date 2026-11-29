@@ -56,11 +56,11 @@ export default function CockcroftGaultCalculator() {
         <form className="calculator-panel" onSubmit={handleCalculate}>
           <div className="panel-heading"><div><span className="panel-kicker">ЧЕТЫРЕ ПАРАМЕТРА</span><h2>Исходные данные</h2></div><span className="points-label">мл/мин</span></div>
           <div className="form-row">
-            <label className="calc-field"><span>Возраст, лет</span><input type="number" min="18" max="120" step="1" required value={values.age} onChange={(event) => updateField('age', event.target.value)} placeholder="Возраст" /></label>
-            <label className="calc-field"><span>Масса для формулы, кг</span><input type="number" min="20" max="300" step="0.1" required value={values.weightKg} onChange={(event) => updateField('weightKg', event.target.value)} placeholder="Масса тела" /></label>
+            <label className="calc-field"><span>Возраст, лет</span><input type="number" min="18" step="1" required value={values.age} onChange={(event) => updateField('age', event.target.value)} placeholder="Возраст" /></label>
+            <label className="calc-field"><span>Масса для формулы, кг</span><input type="number" min="0.01" step="0.1" required value={values.weightKg} onChange={(event) => updateField('weightKg', event.target.value)} placeholder="Масса тела" /></label>
           </div>
           <div className="form-row">
-            <label className="calc-field"><span>Креатинин, мкмоль/л</span><input type="number" min="10" max="2000" step="any" required value={values.serumCreatinineUmolL} onChange={(event) => updateField('serumCreatinineUmolL', event.target.value)} placeholder="Креатинин" /></label>
+            <label className="calc-field"><span>Креатинин, мкмоль/л</span><input type="number" min="0.01" step="any" required value={values.serumCreatinineUmolL} onChange={(event) => updateField('serumCreatinineUmolL', event.target.value)} placeholder="Креатинин" /></label>
             <label className="calc-field"><span>Половой коэффициент</span><select required value={values.sex} onChange={(event) => updateField('sex', event.target.value as '' | 'male' | 'female')}><option value="">Выберите</option><option value="male">Мужской — ×1,0</option><option value="female">Женский — ×0,85</option></select></label>
           </div>
           <p className="field-hint">Укажите массу, которую предписывает использовать конкретная инструкция/протокол. При ожирении выбор фактической, идеальной или скорректированной массы зависит от препарата; калькулятор не выбирает её автоматически.</p>
@@ -73,7 +73,7 @@ export default function CockcroftGaultCalculator() {
         </form>
         <aside className="calculator-aside">
           <div className="info-panel"><div className="info-icon"><BookOpen size={18} /></div><h3>Для дозирования лекарств</h3><p>CrCl по Cockcroft–Gault — абсолютное значение в мл/мин, не нормированное на площадь поверхности тела.</p></div>
-          <div className="threshold-panel"><h3>Не путать с eGFR</h3><p>Это не CKD-EPI и не стадия ХБП. Используйте метод, указанный в инструкции конкретного препарата.</p></div>
+          <div className="threshold-panel"><h3>Не путать с eGFR</h3><p>Это не CKD-EPI и не стадия ХБП. Используйте метод, указанный в инструкции конкретного препарата.</p><p>Формула разработана преимущественно на данных мужчин; коэффициент 0,85 для женщин — историческая поправка. При выборе метода оценки функции почек учитывайте актуальные рекомендации и требования инструкции лекарства.</p></div>
         </aside>
       </div>
       {result && (
@@ -89,7 +89,7 @@ export default function CockcroftGaultCalculator() {
         <a href={COCKCROFT_GAULT_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
         <small>{COCKCROFT_GAULT_REFERENCE.supportingSource} · <a href={COCKCROFT_GAULT_REFERENCE.supportingUrl} target="_blank" rel="noreferrer">Рекомендации NIDDK ↗</a> Проверено: {COCKCROFT_GAULT_REFERENCE.accessed}.</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный расчёт CrCl для взрослых. Не заменяет выбор метода оценки функции почек и дозы по инструкции конкретного препарата.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача для расчёта CrCl у взрослых. Не заменяет выбор метода оценки функции почек и проверку дозы по инструкции конкретного препарата.</p>
     </main>
   )
 }
