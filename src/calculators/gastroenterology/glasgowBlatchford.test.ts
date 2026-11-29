@@ -66,6 +66,7 @@ describe('calculateGlasgowBlatchford', () => {
     expect(() => calculateGlasgowBlatchford({ ...base, pulseBpm: 0 })).toThrow()
     expect(() => calculateGlasgowBlatchford({ ...base, ureaMmolL: 250 })).not.toThrow()
     expect(() => calculateGlasgowBlatchford({ ...base, hemoglobinGL: 350 })).not.toThrow()
-    expect(() => calculateGlasgowBlatchford({ ...base, pulseBpm: 19 })).toThrow()
+    expect(calculateGlasgowBlatchford({ ...base, pulseBpm: 19 }).components[3].points).toBe(0)
+    expect(() => calculateGlasgowBlatchford({ ...base, pulseBpm: Number.POSITIVE_INFINITY })).toThrow()
   })
 })
