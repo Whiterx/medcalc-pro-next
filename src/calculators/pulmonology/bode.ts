@@ -22,17 +22,17 @@ export interface BODEResult {
 
 export function calculateBODE(input: BODEInput): BODEResult {
   const { fev1Percent, sixMinuteWalkMeters, mmrc, bmi } = input
-  if (!Number.isFinite(fev1Percent) || !Number.isInteger(fev1Percent) || fev1Percent <= 0 || fev1Percent > 200) {
-    throw new Error('ОФВ₁ должен быть целым числом от 1 до 200% от должного.')
+  if (!Number.isFinite(fev1Percent) || fev1Percent <= 0) {
+    throw new Error('ОФВ₁ должен быть конечным числом больше 0% от должного.')
   }
-  if (!Number.isFinite(sixMinuteWalkMeters) || !Number.isInteger(sixMinuteWalkMeters) || sixMinuteWalkMeters < 0 || sixMinuteWalkMeters > 1000) {
-    throw new Error('Дистанция 6-минутной ходьбы должна быть целым числом от 0 до 1000 м.')
+  if (!Number.isFinite(sixMinuteWalkMeters) || sixMinuteWalkMeters < 0) {
+    throw new Error('Дистанция 6-минутной ходьбы должна быть конечным числом 0 м или больше.')
   }
   if (!Number.isFinite(mmrc) || !Number.isInteger(mmrc) || mmrc < 0 || mmrc > 4) {
     throw new Error('Оценка mMRC должна быть целым числом от 0 до 4.')
   }
-  if (!Number.isFinite(bmi) || bmi < 5 || bmi > 100) {
-    throw new Error('ИМТ должен находиться в диапазоне 5–100 кг/м².')
+  if (!Number.isFinite(bmi) || bmi <= 0) {
+    throw new Error('ИМТ должен быть конечным числом больше 0 кг/м².')
   }
 
   const fev1Points = fev1Percent >= 65 ? 0 : fev1Percent >= 50 ? 1 : fev1Percent >= 36 ? 2 : 3
