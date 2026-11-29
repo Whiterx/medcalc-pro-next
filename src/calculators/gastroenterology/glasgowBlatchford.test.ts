@@ -33,7 +33,7 @@ describe('calculateGlasgowBlatchford', () => {
   })
 
   it.each([
-    [110, 0], [109, 1], [100, 1], [99, 2], [90, 2], [89, 3],
+    [110, 0], [109, 1], [100, 1], [99, 2], [90, 2], [89, 3], [89.9, 3], [90.1, 2],
   ])('scores systolic BP %s mmHg as %s points', (bp, points) => {
     expect(calculateGlasgowBlatchford({ ...base, systolicBP: bp }).components[2].points).toBe(points)
   })
@@ -61,7 +61,11 @@ describe('calculateGlasgowBlatchford', () => {
     expect(() => calculateGlasgowBlatchford({ ...base, ureaMmolL: 0 })).toThrow()
     expect(() => calculateGlasgowBlatchford({ ...base, hemoglobinGL: Number.NaN })).toThrow()
     expect(() => calculateGlasgowBlatchford({ ...base, hemoglobinSex: '' as 'male' })).toThrow()
-    expect(() => calculateGlasgowBlatchford({ ...base, systolicBP: 89.5 })).toThrow()
+    expect(calculateGlasgowBlatchford({ ...base, systolicBP: 89.5 }).components[2].points).toBe(3)
+    expect(() => calculateGlasgowBlatchford({ ...base, systolicBP: 0 })).toThrow()
+    expect(() => calculateGlasgowBlatchford({ ...base, pulseBpm: 0 })).toThrow()
+    expect(() => calculateGlasgowBlatchford({ ...base, ureaMmolL: 250 })).not.toThrow()
+    expect(() => calculateGlasgowBlatchford({ ...base, hemoglobinGL: 350 })).not.toThrow()
     expect(() => calculateGlasgowBlatchford({ ...base, pulseBpm: 19 })).toThrow()
   })
 })
