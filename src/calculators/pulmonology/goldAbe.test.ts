@@ -4,13 +4,15 @@ import { calculateGOLDABE, type GOLDABEInput } from './goldAbe'
 const base: GOLDABEInput = {
   fev1FvcPercent: 60,
   fev1PercentPredicted: 80,
-  moderateOrSevereExacerbations: 0,
+  moderateExacerbations: 0,
+  severeExacerbations: 0,
+  exacerbationProfile: 'gold2027',
   symptomMethod: 'mmrc',
   symptomScore: 0,
 }
 const calc = (overrides: Partial<GOLDABEInput>) => calculateGOLDABE({ ...base, ...overrides })
 
-describe('calculateGOLDABE — GOLD 2027', () => {
+describe('calculateGOLDABE — GOLD 2027 and Russian CPG 2024 profiles', () => {
   it('classifies Group A when obstruction is confirmed, no exacerbations and low symptoms', () => {
     expect(calc({}).group).toBe('A')
   })
@@ -27,10 +29,17 @@ describe('calculateGOLDABE — GOLD 2027', () => {
     expect(calc({ symptomMethod: 'caat', symptomScore: 40 }).group).toBe('B')
   })
 
-  it('classifies Group E after one or more moderate or severe exacerbations, regardless of symptoms', () => {
-    expect(calc({ moderateOrSevereExacerbations: 1, symptomScore: 0 }).group).toBe('E')
-    expect(calc({ moderateOrSevereExacerbations: 4, symptomScore: 4 }).group).toBe('E')
-    expect(calc({ moderateOrSevereExacerbations: 1, symptomMethod: 'caat', symptomScore: 0 }).group).toBe('E')
+  it('uses GOLD 2027 threshold: one moderate exacerbation is sufficient for Group E', () => {
+    expect(calc({ moderateExacerbations: 1 }).group).toBe('E')
+    expect(calc({ severeExacerbations: 1 }).group).toBe('E')
+    expect(calc({ moderateExacerbations: 1, symptomScore: 0, symptomMethod: 'caat' }).group).toBe('E')
+  })
+
+  it('uses Russian CPG 2024 threshold: two moderate or one severe exacerbation for Group E', () => {
+    expect(calc({ exacerbationProfile: 'russian2024', moderateExacerbations: 1 }).group).toBe('A')
+    expect(calc({ exacerbationProfile: 'russian2024', moderateExacerbations: 1, symptomScore: 2 }).group).toBe('B')
+    expect(calc({ exacerbationProfile: 'russian2024', moderateExacerbations: 2 }).group).toBe('E')
+    expect(calc({ exacerbationProfile: 'russian2024', severeExacerbations: 1 }).group).toBe('E')
   })
 
   it('does not confirm obstruction when post-bronchodilator FEV1/FVC is 0.70 or higher', () => {
@@ -49,15 +58,20 @@ describe('calculateGOLDABE — GOLD 2027', () => {
     expect(calc({ fev1PercentPredicted: 29.9 }).grade).toBe(4)
   })
 
+  it('accepts positive spirometry values and unbounded nonnegative exacerbation counts', () => {
+    expect(calc({ fev1FvcPercent: 160, fev1PercentPredicted: 250, moderateExacerbations: 101 }).spirometricObstruction).toBe(false)
+    expect(calc({ moderateExacerbations: 101 }).group).toBe('E')
+  })
+
   it('rejects invalid ranges, non-integer counts and invalid symptom scores', () => {
-    expect(() => calc({ fev1FvcPercent: 9.9 })).toThrow()
-    expect(() => calc({ fev1FvcPercent: 150.1 })).toThrow()
+    expect(() => calc({ fev1FvcPercent: 0 })).toThrow()
     expect(() => calc({ fev1PercentPredicted: 0 })).toThrow()
-    expect(() => calc({ fev1PercentPredicted: 200.1 })).toThrow()
-    expect(() => calc({ moderateOrSevereExacerbations: -1 })).toThrow()
-    expect(() => calc({ moderateOrSevereExacerbations: 1.5 })).toThrow()
+    expect(() => calc({ moderateExacerbations: -1 })).toThrow()
+    expect(() => calc({ moderateExacerbations: 1.5 })).toThrow()
+    expect(() => calc({ severeExacerbations: Number.POSITIVE_INFINITY })).toThrow()
     expect(() => calc({ symptomScore: -1 })).toThrow()
     expect(() => calc({ symptomScore: 4.1 })).toThrow()
     expect(() => calc({ symptomMethod: 'caat', symptomScore: 41 })).toThrow()
+    expect(() => calc({ exacerbationProfile: 'unknown' as GOLDABEInput['exacerbationProfile'] })).toThrow()
   })
 })
