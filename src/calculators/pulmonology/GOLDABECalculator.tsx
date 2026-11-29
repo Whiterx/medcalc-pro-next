@@ -7,7 +7,9 @@ import { GOLD_ABE_REFERENCE } from './goldAbe.reference'
 const initialValues = {
   fev1FvcPercent: '',
   fev1PercentPredicted: '',
-  moderateOrSevereExacerbations: '',
+  moderateExacerbations: '',
+  severeExacerbations: '',
+  exacerbationProfile: '',
   symptomMethod: '' as '' | GOLDSymptomMethod,
   symptomScore: '',
 }
@@ -42,7 +44,9 @@ export default function GOLDABECalculator() {
       setResult(calculateGOLDABE({
         fev1FvcPercent: Number(values.fev1FvcPercent),
         fev1PercentPredicted: Number(values.fev1PercentPredicted),
-        moderateOrSevereExacerbations: Number(values.moderateOrSevereExacerbations),
+        moderateExacerbations: Number(values.moderateExacerbations),
+        severeExacerbations: Number(values.severeExacerbations),
+        exacerbationProfile: values.exacerbationProfile as 'gold2027' | 'russian2024',
         symptomMethod: values.symptomMethod as GOLDSymptomMethod,
         symptomScore: Number(values.symptomScore),
       }))
@@ -82,11 +86,11 @@ export default function GOLDABECalculator() {
           <div className="field-grid">
             <label className="calc-field">
               <span>ОФВ₁/ФЖЕЛ <small>% после бронходилататора</small></span>
-              <input type="number" min="10" max="150" step="0.1" inputMode="decimal" placeholder="Например, 62.5" value={values.fev1FvcPercent} onChange={(event) => updateField('fev1FvcPercent', event.target.value)} />
+              <input type="number" min="0.01" step="0.1" inputMode="decimal" placeholder="Например, 62.5" value={values.fev1FvcPercent} onChange={(event) => updateField('fev1FvcPercent', event.target.value)} />
             </label>
             <label className="calc-field">
               <span>ОФВ₁ <small>% от должного, после бронходилататора</small></span>
-              <input type="number" min="1" max="200" step="0.1" inputMode="decimal" placeholder="Например, 55" value={values.fev1PercentPredicted} onChange={(event) => updateField('fev1PercentPredicted', event.target.value)} />
+              <input type="number" min="0.01" step="0.1" inputMode="decimal" placeholder="Например, 55" value={values.fev1PercentPredicted} onChange={(event) => updateField('fev1PercentPredicted', event.target.value)} />
             </label>
           </div>
 
@@ -127,11 +131,24 @@ export default function GOLDABECalculator() {
           )}
 
           <label className="calc-field field-full">
-            <span>Умеренные или тяжёлые обострения за последние 12 месяцев <small>Количество эпизодов, 0–100</small></span>
-            <input type="number" min="0" max="100" step="1" inputMode="numeric" placeholder="Например, 1" value={values.moderateOrSevereExacerbations} onChange={(event) => updateField('moderateOrSevereExacerbations', event.target.value)} />
+            <span>Система критериев обострений</span>
+            <select value={values.exacerbationProfile} onChange={(event) => updateField('exacerbationProfile', event.target.value)}>
+              <option value="">Не выбрано</option>
+              <option value="gold2027">GOLD 2027: ≥1 умеренное или тяжёлое обострение</option>
+              <option value="russian2024">КР РФ 2024: ≥2 умеренных или ≥1 тяжёлое (с госпитализацией)</option>
+            </select>
           </label>
-
-          <p className="field-hint">Для группы E по GOLD 2027 достаточно ≥1 умеренного или тяжёлого обострения за предыдущие 12 месяцев — независимо от симптомов. Используйте клинически классифицированные эпизоды, а не только факт госпитализации или назначенное лечение.</p>
+          <div className="field-grid">
+            <label className="calc-field">
+              <span>Умеренные обострения за 12 месяцев</span>
+              <input type="number" min="0" step="1" inputMode="numeric" placeholder="0" value={values.moderateExacerbations} onChange={(event) => updateField('moderateExacerbations', event.target.value)} />
+            </label>
+            <label className="calc-field">
+              <span>Тяжёлые обострения с госпитализацией за 12 месяцев</span>
+              <input type="number" min="0" step="1" inputMode="numeric" placeholder="0" value={values.severeExacerbations} onChange={(event) => updateField('severeExacerbations', event.target.value)} />
+            </label>
+          </div>
+          <p className="field-hint">{values.exacerbationProfile === 'russian2024' ? 'По КР РФ 2024 критерий высокого риска: ≥2 умеренных обострения или ≥1 тяжёлое обострение, потребовавшее госпитализации.' : values.exacerbationProfile === 'gold2027' ? 'По GOLD 2027 достаточно ≥1 умеренного или тяжёлого обострения за предыдущие 12 месяцев — независимо от симптомов.' : 'Порог группы E различается в GOLD 2027 и КР РФ 2024. Выберите одну систему; не смешивайте критерии.'} Используйте клинически классифицированные эпизоды, а не только факт назначения лечения.</p>
           {error && <p className="form-error" role="alert">{error}</p>}
 
           <div className="calculator-actions">
@@ -174,10 +191,10 @@ export default function GOLDABECalculator() {
 
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{GOLD_ABE_REFERENCE.title}</h2><p>{GOLD_ABE_REFERENCE.guideline} · {GOLD_ABE_REFERENCE.section}</p></div>
-        <a href={GOLD_ABE_REFERENCE.url} target="_blank" rel="noreferrer">Открыть источник ↗</a>
+        <a href={GOLD_ABE_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a> · <a href={GOLD_ABE_REFERENCE.url} target="_blank" rel="noreferrer">GOLD 2027 ↗</a>
         <small>Публикация: {GOLD_ABE_REFERENCE.published}. Проверено: {GOLD_ABE_REFERENCE.accessed}. {GOLD_ABE_REFERENCE.notes[4]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет клиническую оценку и не предназначен для самостоятельного выбора лечебной тактики.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача. Группа A/B/E предназначена для первоначальной оценки; не заменяет клиническую оценку, динамическое наблюдение и локальные рекомендации.</p>
     </main>
   )
 }
