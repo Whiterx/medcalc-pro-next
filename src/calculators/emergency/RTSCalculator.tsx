@@ -58,14 +58,15 @@ export default function RTSCalculator() {
             <p className="field-hint">Коды: 13–15 = 4; 9–12 = 3; 6–8 = 2; 4–5 = 1; 3 = 0.</p>
           </div>
           <div className="news2-section">
-            <label className="calc-field field-full"><span>Систолическое АД, мм рт. ст.</span><input type="number" min="0" max="300" step="1" required value={values.systolicBP} onChange={(event) => updateField('systolicBP', event.target.value)} placeholder="0–300" /></label>
+            <label className="calc-field field-full"><span>Систолическое АД, мм рт. ст.</span><input type="number" min="0" step="1" required value={values.systolicBP} onChange={(event) => updateField('systolicBP', event.target.value)} placeholder="≥0" /></label>
             <p className="field-hint">Коды: &gt;89 = 4; 76–89 = 3; 50–75 = 2; 1–49 = 1; 0 = 0.</p>
           </div>
           <div className="news2-section">
-            <label className="calc-field field-full"><span>Частота дыхания, в минуту</span><input type="number" min="0" max="100" step="1" required value={values.respiratoryRate} onChange={(event) => updateField('respiratoryRate', event.target.value)} placeholder="0–100" /></label>
+            <label className="calc-field field-full"><span>Частота дыхания, в минуту</span><input type="number" min="0" step="1" required value={values.respiratoryRate} onChange={(event) => updateField('respiratoryRate', event.target.value)} placeholder="≥0" /></label>
             <p className="field-hint">Коды: 10–29 = 4; &gt;29 = 3; 6–9 = 2; 1–5 = 1; 0 = 0.</p>
           </div>
           {error && <p className="form-error" role="alert">{error}</p>}
+          <p className="clinical-warning"><ShieldAlert size={14} /> Для взрослых. При интубации, седации, нервно-мышечной блокаде или невозможности достоверно оценить GCS не подставляйте предполагаемое значение. При отсутствии любого параметра расчёт не выполняйте; используйте правила соответствующего протокола/регистра.</p>
           <div className="calculator-actions">
             <button className="primary-button" type="submit">Рассчитать RTS</button>
             <button className="reset-button" type="button" onClick={reset}><RotateCcw size={15} /> Сбросить</button>
@@ -94,7 +95,7 @@ export default function RTSCalculator() {
         <a href={RTS_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
         <small>{RTS_REFERENCE.supportingSource} · <a href={RTS_REFERENCE.supportingUrl} target="_blank" rel="noreferrer">Методология RTS и T-RTS ↗</a> Проверено: {RTS_REFERENCE.accessed}.</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент для оценки тяжести травмы у взрослых. Не заменяет травматологическую сортировку и клиническое решение.</p>
+      <p className="calculator-disclaimer">Вспомогательный инструмент для физиологической оценки тяжести травмы у взрослых. Не заменяет первичную оценку, сортировку, реанимационные мероприятия и клиническое решение.</p>
     </main>
   )
 }
