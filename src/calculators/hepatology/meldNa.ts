@@ -44,7 +44,7 @@ export function calculateMELDNa(input: MELDNaInput): MELDNaResult {
   if (input.bilirubinUnit !== 'mg/dL' && input.bilirubinUnit !== 'µmol/L') throw new Error('Выберите единицы билирубина.')
   if (input.creatinineUnit !== 'mg/dL' && input.creatinineUnit !== 'µmol/L') throw new Error('Выберите единицы креатинина.')
   requireRange(input.bilirubin, 'Билирубин', 0, input.bilirubinUnit === 'mg/dL' ? 99 : 1692.9)
-  requireRange(input.creatinine, 'Креатинин', 0.01, input.creatinineUnit === 'mg/dL' ? 40 : 3536)
+  requireRange(input.creatinine, 'Креатинин', input.creatinineUnit === 'mg/dL' ? 0.01 : 0.884, input.creatinineUnit === 'mg/dL' ? 40 : 3536)
   requireRange(input.inr, 'МНО (INR)', 0.5, 99)
   requireRange(input.sodium, 'Натрий', 100, 200)
   if (typeof input.recentDialysis !== 'boolean') throw new Error('Укажите статус диализа.')
