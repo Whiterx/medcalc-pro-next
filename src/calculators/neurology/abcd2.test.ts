@@ -1,11 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { calculateABCD2, type ABCD2Input } from './abcd2'
+import { calculateABCD2, isABCD2BloodPressureElevated, type ABCD2Input } from './abcd2'
 const base: ABCD2Input = { age60OrOlder: false, bloodPressureAbove140Or90: false, clinicalFeature: 'none', symptomDuration: 'under10', diabetes: false }
 describe('calculateABCD2', () => {
   it('returns zero for all negative criteria', () => { expect(calculateABCD2(base).total).toBe(0) })
   it('scores age and blood pressure criteria', () => {
     expect(calculateABCD2({ ...base, age60OrOlder: true }).total).toBe(1)
     expect(calculateABCD2({ ...base, bloodPressureAbove140Or90: true }).total).toBe(1)
+  })
+  it('uses strict systolic and diastolic blood pressure cutoffs from the Russian guideline', () => {
+    expect(isABCD2BloodPressureElevated(140, 90)).toBe(false)
+    expect(isABCD2BloodPressureElevated(140, 91)).toBe(true)
+    expect(isABCD2BloodPressureElevated(141, 90)).toBe(true)
+    expect(isABCD2BloodPressureElevated(141, 91)).toBe(true)
+    expect(() => isABCD2BloodPressureElevated(Number.NaN, 80)).toThrow()
   })
   it('scores clinical features mutually exclusively', () => {
     expect(calculateABCD2({ ...base, clinicalFeature: 'speech' }).total).toBe(1)
@@ -22,12 +29,6 @@ describe('calculateABCD2', () => {
   })
   it('does not add speech points on top of weakness', () => {
     expect(calculateABCD2({ ...base, clinicalFeature: 'weakness' }).components.find(x => x.key === 'clinical')?.points).toBe(2)
-  })
-  it('uses strict Russian guideline blood-pressure thresholds', () => {
-    expect(calculateABCD2({ ...base, bloodPressureAbove140Or90: false }).components.find(x => x.key === 'bloodPressure')?.points).toBe(0)
-    // Exactly 140 systolic or 90 diastolic is below the strict > threshold.
-    // The UI records the clinician's threshold assessment; the core accepts only that boolean.
-    expect(calculateABCD2({ ...base, bloodPressureAbove140Or90: true }).components.find(x => x.key === 'bloodPressure')?.points).toBe(1)
   })
   it('returns achievable conventional score bands', () => {
     expect(calculateABCD2({ ...base, diabetes:true, age60OrOlder:true, bloodPressureAbove140Or90:true }).bandLabel).toBe('0–3 балла')
