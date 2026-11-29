@@ -8,7 +8,7 @@ const initialValues = {
   ageYears: '',
   bmi: '',
   antihypertensiveCount: '',
-  atrialFibrillation: '' as '' | 'none' | 'paroxysmal' | 'persistent',
+  atrialFibrillation: '' as '' | 'none' | 'paroxysmal' | 'persistent' | 'permanent',
   paspMmHg: '',
   eOverEPrime: '',
   lvefAtLeast50: false,
@@ -37,7 +37,7 @@ export default function H2FPEFCalculator() {
         ageYears: Number(values.ageYears),
         bmi: Number(values.bmi),
         antihypertensiveCount: Number(values.antihypertensiveCount),
-        atrialFibrillation: values.atrialFibrillation as 'none' | 'paroxysmal' | 'persistent',
+        atrialFibrillation: values.atrialFibrillation as 'none' | 'paroxysmal' | 'persistent' | 'permanent',
         paspMmHg: Number(values.paspMmHg),
         eOverEPrime: Number(values.eOverEPrime),
         lvefAtLeast50: values.lvefAtLeast50,
@@ -78,15 +78,15 @@ export default function H2FPEFCalculator() {
           <div className="field-grid">
             <label className="calc-field">
               <span>Возраст <small>лет; балл при возрасте &gt;60</small></span>
-              <input type="number" min="18" max="120" step="1" inputMode="numeric" placeholder="Введите возраст" value={values.ageYears} onChange={(event) => updateField('ageYears', event.target.value)} />
+              <input type="number" min="18"  step="1" inputMode="numeric" placeholder="Введите возраст" value={values.ageYears} onChange={(event) => updateField('ageYears', event.target.value)} />
             </label>
             <label className="calc-field">
-              <span>Индекс массы тела <small>кг/м²; 2 балла при ИМТ &gt;30</small></span>
-              <input type="number" min="10" max="100" step="0.1" inputMode="decimal" placeholder="Введите ИМТ" value={values.bmi} onChange={(event) => updateField('bmi', event.target.value)} />
+              <span>Индекс массы тела <small>кг/м²; 2 балла при ИМТ ≥30</small></span>
+              <input type="number" min="0.01" step="0.1" inputMode="decimal" placeholder="Введите ИМТ" value={values.bmi} onChange={(event) => updateField('bmi', event.target.value)} />
             </label>
             <label className="calc-field field-full">
               <span>Количество антигипертензивных препаратов <small>1 балл при ≥2 препаратах</small></span>
-              <input type="number" min="0" max="30" step="1" inputMode="numeric" placeholder="Введите количество" value={values.antihypertensiveCount} onChange={(event) => updateField('antihypertensiveCount', event.target.value)} />
+              <input type="number" min="0"  step="1" inputMode="numeric" placeholder="Введите количество" value={values.antihypertensiveCount} onChange={(event) => updateField('antihypertensiveCount', event.target.value)} />
             </label>
           </div>
 
@@ -97,6 +97,7 @@ export default function H2FPEFCalculator() {
               <option value="none">Нет</option>
               <option value="paroxysmal">Пароксизмальная</option>
               <option value="persistent">Персистирующая</option>
+              <option value="permanent">Постоянная</option>
             </select>
           </label>
 
@@ -108,11 +109,11 @@ export default function H2FPEFCalculator() {
           <div className="field-grid">
             <label className="calc-field">
               <span>СДЛА по ЭхоКГ <small>мм рт. ст.; балл при &gt;35</small></span>
-              <input type="number" min="1" max="150" step="0.1" inputMode="decimal" placeholder="Введите СДЛА" value={values.paspMmHg} onChange={(event) => updateField('paspMmHg', event.target.value)} />
+              <input type="number" min="0.01" step="0.1" inputMode="decimal" placeholder="Введите СДЛА" value={values.paspMmHg} onChange={(event) => updateField('paspMmHg', event.target.value)} />
             </label>
             <label className="calc-field">
               <span>Отношение E/e′ <small>по допплер-ЭхоКГ; балл при &gt;9</small></span>
-              <input type="number" min="0.1" max="50" step="0.1" inputMode="decimal" placeholder="Введите E/e′" value={values.eOverEPrime} onChange={(event) => updateField('eOverEPrime', event.target.value)} />
+              <input type="number" min="0.01" step="0.1" inputMode="decimal" placeholder="Введите E/e′" value={values.eOverEPrime} onChange={(event) => updateField('eOverEPrime', event.target.value)} />
             </label>
           </div>
 
@@ -134,7 +135,7 @@ export default function H2FPEFCalculator() {
           <div className="info-panel">
             <div className="info-icon"><BookOpen size={18} /></div>
             <h3>Что означает H₂FPEF?</h3>
-            <p>Шкала объединяет клинические факторы и два показателя ЭхоКГ. Она помогает оценить вероятность СНсФВ и определить, нужна ли дальнейшая диагностика при необъяснимой одышке. Это не самостоятельный диагностический тест.</p>
+            <p>Шкала объединяет клинические факторы и два показателя ЭхоКГ. Она помогает оценить вероятность СНсФВ и определить, нужна ли дальнейшая диагностика при необъяснимой одышке. По КР РФ 2024 порог ИМТ — ≥30 кг/м²; в оригинальной публикации 2018 года указан >30 кг/м².</p>
           </div>
           <div className="threshold-panel">
             <h3>Интерпретация баллов</h3>
@@ -160,10 +161,10 @@ export default function H2FPEFCalculator() {
 
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{H2FPEF_REFERENCE.title}</h2><p>{H2FPEF_REFERENCE.guideline} · {H2FPEF_REFERENCE.section}</p></div>
-        <a href={H2FPEF_REFERENCE.url} target="_blank" rel="noreferrer">Открыть источник ↗</a>
+        <a href={H2FPEF_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a> · <a href={H2FPEF_REFERENCE.url} target="_blank" rel="noreferrer">Оригинальная публикация ↗</a>
         <small>Публикация: {H2FPEF_REFERENCE.published}. Проверено: {H2FPEF_REFERENCE.accessed}. {H2FPEF_REFERENCE.notes[4]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет клиническую оценку и не предназначен для самостоятельного установления диагноза.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача для оценки вероятности СНсФВ. Не заменяет комплексную клиническую диагностику и подтверждение диагноза.</p>
     </main>
   )
 }
