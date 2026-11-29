@@ -33,8 +33,8 @@ describe('calculateRTS', () => {
   })
 
   it('accepts values above arbitrary input caps because the top categories are open-ended', () => {
-    expect(calculateRTS({ gcs: 15, systolicBP: 301, respiratoryRate: 101 }).score).toBeCloseTo(7.8408, 8)
-    expect(calculateRTS({ gcs: 15, systolicBP: 1000, respiratoryRate: 200 }).codedSum).toBe(12)
+    expect(calculateRTS({ gcs: 15, systolicBP: 301, respiratoryRate: 29 }).score).toBeCloseTo(7.8408, 8)
+    expect(calculateRTS({ gcs: 15, systolicBP: 1000, respiratoryRate: 200 }).codedSum).toBe(11)
   })
 
   it('calculates the weighted RTS, not the unweighted triage RTS', () => {
