@@ -3,10 +3,11 @@ export const HUNT_HESS_WFNS_REFERENCE = {
   organization: 'Минздрав России; Hunt & Hess; World Federation of Neurosurgical Societies; American Heart Association / American Stroke Association',
   version: 'КР Минздрава РФ «Геморрагический инсульт», ID 523_3, редакция 3 (2025), приложения Г1 (Hunt–Hess) и Г5 (WFNS); Hunt & Hess 1968; WFNS 1988',
   urls: [
-    'https://aintermed.com/klinrek/nevrologiya/kr523',
-    'https://pubmed.ncbi.nlm.nih.gov/5635959/',
-    'https://pubmed.ncbi.nlm.nih.gov/3236024/',
-    'https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000436',
+    { label: 'КР Минздрава РФ «Геморрагический инсульт» 2025 · приложение Г1 Hunt–Hess', url: 'https://sudact.ru/law/klinicheskie-rekomendatsii-gemorragicheskii-insult-odobreny-minzdravom-rossii/prilozhenie-g1-gn/prilozhenie-g1/' },
+    { label: 'КР Минздрава РФ «Геморрагический инсульт» 2025 · приложение Г5 WFNS', url: 'https://base.garant.ru/413362896/f097731d91ff2e644f6c855e7d66930d/' },
+    { label: 'Hunt & Hess 1968 · первичная публикация', url: 'https://pubmed.ncbi.nlm.nih.gov/5635959/' },
+    { label: 'WFNS 1988 · первичная публикация', url: 'https://pubmed.ncbi.nlm.nih.gov/3236024/' },
+    { label: 'AHA/ASA Guideline for Aneurysmal SAH 2023', url: 'https://www.ahajournals.org/doi/pdf/10.1161/STR.0000000000000436' },
   ],
   accessed: '2026-11-30',
   notes: [
