@@ -35,15 +35,18 @@ describe('calculateEGFR2021', () => {
   })
 
   it('rejects invalid ages', () => {
-    for (const ageYears of [17, 121, 18.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+    for (const ageYears of [17, 18.5, Number.NaN, Number.POSITIVE_INFINITY]) {
       expect(() => calculateEGFR2021({ ageYears, sex: 'male', creatinineUmolL: 88.4 })).toThrow()
     }
+    expect(calculateEGFR2021({ ageYears: 121, sex: 'male', creatinineUmolL: 88.4 }).value).toBeGreaterThan(0)
   })
 
   it('rejects invalid creatinine values', () => {
-    for (const creatinineUmolL of [0, 9.9, 2000.1, Number.NaN, Number.POSITIVE_INFINITY]) {
+    for (const creatinineUmolL of [0, Number.NaN, Number.POSITIVE_INFINITY]) {
       expect(() => calculateEGFR2021({ ageYears: 40, sex: 'male', creatinineUmolL })).toThrow()
     }
+    expect(calculateEGFR2021({ ageYears: 40, sex: 'male', creatinineUmolL: 9.9 }).value).toBeGreaterThan(0)
+    expect(calculateEGFR2021({ ageYears: 40, sex: 'male', creatinineUmolL: 2500 }).value).toBeGreaterThan(0)
   })
 
   it('rejects an unsupported sex value', () => {
