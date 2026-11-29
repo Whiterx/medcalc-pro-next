@@ -29,6 +29,14 @@ describe('calculateMELDNa', () => {
     expect(higher.meldNa).toBeGreaterThan(higher.meld)
   })
 
+  it('does not apply or report sodium clipping when the rounded base MELD is 11 or lower', () => {
+    const result = calculateMELDNa({ ...base, sodium: 100 })
+    expect(result.meld).toBeLessThanOrEqual(11)
+    expect(result.sodiumAdjusted).toBe(false)
+    expect(result.effectiveSodium).toBeNull()
+    expect(result.adjustments.some((item) => item.key === 'sodium')).toBe(false)
+  })
+
   it('uses sodium floor and ceiling inclusively', () => {
     const below = calculateMELDNa({ ...base, bilirubin: 3, creatinine: 2, inr: 2, sodium: 110 })
     const atFloor = calculateMELDNa({ ...base, bilirubin: 3, creatinine: 2, inr: 2, sodium: 125 })
@@ -84,11 +92,16 @@ describe('calculateMELDNa', () => {
   })
 
   it('rejects missing, non-finite, zero and out-of-range laboratory values', () => {
-    expect(() => calculateMELDNa({ ...base, bilirubin: 0 })).toThrow()
+    expect(calculateMELDNa({ ...base, bilirubin: 0 }).effectiveBilirubinMgDl).toBe(1)
+    expect(() => calculateMELDNa({ ...base, bilirubin: -0.1 })).toThrow()
     expect(() => calculateMELDNa({ ...base, bilirubin: Number.NaN })).toThrow()
     expect(() => calculateMELDNa({ ...base, creatinine: Number.POSITIVE_INFINITY })).toThrow()
     expect(() => calculateMELDNa({ ...base, inr: 0.4 })).toThrow()
     expect(() => calculateMELDNa({ ...base, sodium: 99 })).toThrow()
     expect(() => calculateMELDNa({ ...base, sodium: 201 })).toThrow()
+    expect(() => calculateMELDNa({ ...base, inr: 100 })).toThrow()
+    expect(() => calculateMELDNa({ ...base, bilirubin: 100 })).toThrow()
+    expect(() => calculateMELDNa({ ...base, creatinine: 41 })).toThrow()
+    expect(() => calculateMELDNa({ ...base, bilirubinUnit: 'unknown' as MELDNaInput['bilirubinUnit'] })).toThrow()
   })
 })
