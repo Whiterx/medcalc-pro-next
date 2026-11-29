@@ -77,7 +77,7 @@ export function calculateRTS(input: RTSInput): RTSResult {
     maximum: 7.8408,
     codedSum,
     components,
-    interpretation: score === 7.8408
+    interpretation: codedSum === 12
       ? 'Максимальный RTS: все три кодируемых показателя находятся в наилучших диапазонах'
       : 'Чем ниже RTS, тем тяжелее физиологические нарушения; универсального порога для самостоятельного решения о лечении нет',
   }
