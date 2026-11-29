@@ -20,7 +20,7 @@ const questions: { key: CriterionKey; title: string; detail: string }[] = [
   { key: 'impairedMentalStatus', title: 'Нарушение психического статуса', detail: 'Нарушение сознания; в клинической практике обычно соответствует GCS <15.' },
   { key: 'sirs', title: 'Системный воспалительный ответ (СИРС)', detail: 'Не менее 2 критериев: температура <36 или >38 °C; ЧСС >90/мин; ЧДД >20/мин или PaCO₂ <32 мм рт. ст.; лейкоциты <4 или >12 ×10⁹/л либо палочкоядерные формы >10%.' },
   { key: 'ageAbove60', title: 'Возраст >60 лет', detail: 'Учитывается строгое условие «старше 60», а не «60 лет и старше».' },
-  { key: 'pleuralEffusion', title: 'Плевральный выпот', detail: 'Наличие выпота по данным рентгенографии, УЗИ или другой выполненной визуализации.' },
+  { key: 'pleuralEffusion', title: 'Плевральный выпот', detail: 'Наличие выпота по данным рентгенографии грудной клетки или КТ.' },
 ]
 
 export default function BISAPCalculator() {
@@ -153,9 +153,9 @@ export default function BISAPCalculator() {
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{BISAP_REFERENCE.title}</h2><p>{BISAP_REFERENCE.originalSource}</p></div>
         <a href={BISAP_REFERENCE.url} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
-        <small>{BISAP_REFERENCE.supportingSource} · <a href={BISAP_REFERENCE.supportingUrl} target="_blank" rel="noreferrer">Рекомендации 2025 ↗</a> Проверено: {BISAP_REFERENCE.accessed}. {BISAP_REFERENCE.notes[1]}</small>
+        <small>{BISAP_REFERENCE.russianGuideline} · <a href={BISAP_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ ↗</a> · {BISAP_REFERENCE.supportingSource} · <a href={BISAP_REFERENCE.supportingUrl} target="_blank" rel="noreferrer">IAP 2025 ↗</a> Проверено: {BISAP_REFERENCE.accessed}. {BISAP_REFERENCE.notes[1]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент для взрослых пациентов с острым панкреатитом. Не заменяет клиническую оценку, локальные протоколы или экстренную помощь.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача для ранней прогностической оценки у взрослых пациентов с острым панкреатитом. Не заменяет оценку органной недостаточности, клинические рекомендации или экстренную помощь.</p>
     </main>
   )
 }
