@@ -61,11 +61,11 @@ export default function SPESICalculator() {
         <form className="calculator-panel" onSubmit={handleCalculate}>
           <div className="panel-heading"><div><span className="panel-kicker">ЧЕТЫРЕ ЧИСЛОВЫХ ПАРАМЕТРА</span><h2>Показатели при оценке</h2></div><span className="points-label">0–6 баллов</span></div>
           <div className="form-row">
-            <label className="calc-field"><span>Возраст, лет</span><input type="number" min="18" max="120" step="1" required value={values.age} onChange={(event) => updateField('age', event.target.value)} placeholder="Возраст" /></label>
-            <label className="calc-field"><span>ЧСС, в минуту</span><input type="number" min="20" max="300" step="1" required value={values.heartRate} onChange={(event) => updateField('heartRate', event.target.value)} placeholder="ЧСС" /></label>
+            <label className="calc-field"><span>Возраст, лет</span><input type="number" min="18" step="1" required value={values.age} onChange={(event) => updateField('age', event.target.value)} placeholder="Возраст" /></label>
+            <label className="calc-field"><span>ЧСС, в минуту</span><input type="number" min="0" step="1" required value={values.heartRate} onChange={(event) => updateField('heartRate', event.target.value)} placeholder="ЧСС" /></label>
           </div>
           <div className="form-row">
-            <label className="calc-field"><span>Систолическое АД, мм рт. ст.</span><input type="number" min="0" max="300" step="1" required value={values.systolicBP} onChange={(event) => updateField('systolicBP', event.target.value)} placeholder="САД" /></label>
+            <label className="calc-field"><span>Систолическое АД, мм рт. ст.</span><input type="number" min="0" step="1" required value={values.systolicBP} onChange={(event) => updateField('systolicBP', event.target.value)} placeholder="САД" /></label>
             <label className="calc-field"><span>SpO₂, %</span><input type="number" min="0" max="100" step="any" required value={values.oxygenSaturation} onChange={(event) => updateField('oxygenSaturation', event.target.value)} placeholder="Сатурация" /></label>
           </div>
           <div className="news2-section">
@@ -88,7 +88,8 @@ export default function SPESICalculator() {
         </form>
         <aside className="calculator-aside">
           <div className="info-panel"><div className="info-icon"><BookOpen size={18} /></div><h3>Шесть критериев</h3><p>Каждый критерий добавляет 1 балл. Шкала применяется для прогностической оценки острой ТЭЛА, а не для её диагностики.</p></div>
-          <div className="threshold-panel"><h3>Интерпретация</h3><p><b>0 баллов:</b> низкий риск ранней смертности.</p><p><b>≥1 балла:</b> повышенный риск ранней смертности.</p><p>При шоке или стойкой гипотонии пациент высокорисковый независимо от результата.</p></div>
+          <div className="threshold-panel"><h3>Интерпретация</h3><p><b>0 баллов:</b> низкий риск ранней смертности.</p><p><b>≥1 балла:</b> повышенный риск ранней смертности.</p><p>При гемодинамической нестабильности пациент относится к высокой категории риска независимо от sPESI; расчёт не должен задерживать неотложную помощь.</p>
+            <p>Даже при 0 баллов учитывайте функцию правого желудочка и кардиомаркеры: их отклонения могут повысить категорию риска.</p></div>
         </aside>
       </div>
       {result && (
@@ -100,7 +101,7 @@ export default function SPESICalculator() {
           <div className="criteria-list">{result.criteria.map((item) => (
             <div className="criterion-row" key={item.key}><span className="criterion-point">{item.points}</span><span><b>{item.label}</b><small>{item.value}</small></span><span className="criterion-status">{item.points} б.</span></div>
           ))}</div>
-          <p className="clinical-warning"><ShieldAlert size={14} /> При гемодинамической нестабильности/шоке sPESI не должен задерживать неотложную оценку: пациент относится к высокорисковой категории независимо от суммы баллов. Нулевой балл не означает автоматическую выписку.</p>
+          <p className="clinical-warning"><ShieldAlert size={14} /> При гемодинамической нестабильности (остановка кровообращения, обструктивный шок или стойкая гипотензия) пациент относится к высокой категории риска независимо от sPESI; расчёт не должен задерживать неотложную помощь. Даже при 0 баллов оцените функцию правого желудочка и кардиомаркеры. Нулевой балл не означает автоматическую выписку: требуется отдельная оценка критериев безопасного амбулаторного лечения.</p>
         </section>
       )}
       <section className="reference-panel">
