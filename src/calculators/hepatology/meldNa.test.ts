@@ -102,6 +102,7 @@ describe('calculateMELDNa', () => {
     expect(() => calculateMELDNa({ ...base, inr: 100 })).toThrow()
     expect(() => calculateMELDNa({ ...base, bilirubin: 100 })).toThrow()
     expect(() => calculateMELDNa({ ...base, creatinine: 41 })).toThrow()
+    expect(() => calculateMELDNa({ ...base, creatinine: 0.5, creatinineUnit: 'µmol/L' })).toThrow()
     expect(() => calculateMELDNa({ ...base, bilirubinUnit: 'unknown' as MELDNaInput['bilirubinUnit'] })).toThrow()
   })
 })
