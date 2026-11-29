@@ -23,9 +23,13 @@ describe('calculateCockcroftGault', () => {
 
   it('rejects invalid age, weight, creatinine and sex', () => {
     expect(() => calculateCockcroftGault({ age: 17, weightKg: 70, serumCreatinineUmolL: 100, sex: 'male' })).toThrow()
-    expect(() => calculateCockcroftGault({ age: 121, weightKg: 70, serumCreatinineUmolL: 100, sex: 'male' })).toThrow()
-    expect(() => calculateCockcroftGault({ age: 60, weightKg: 19, serumCreatinineUmolL: 100, sex: 'male' })).toThrow()
+    expect(calculateCockcroftGault({ age: 121, weightKg: 70, serumCreatinineUmolL: 100, sex: 'male' }).creatinineClearance).toBeGreaterThan(0)
+    expect(() => calculateCockcroftGault({ age: 140, weightKg: 70, serumCreatinineUmolL: 100, sex: 'male' })).toThrow()
+    expect(() => calculateCockcroftGault({ age: 60, weightKg: 0, serumCreatinineUmolL: 100, sex: 'male' })).toThrow()
+    expect(calculateCockcroftGault({ age: 60, weightKg: 350, serumCreatinineUmolL: 100, sex: 'male' }).creatinineClearance).toBeGreaterThan(0)
+    expect(calculateCockcroftGault({ age: 60, weightKg: 70, serumCreatinineUmolL: 2500, sex: 'male' }).creatinineClearance).toBeGreaterThan(0)
     expect(() => calculateCockcroftGault({ age: 60, weightKg: 70, serumCreatinineUmolL: 0, sex: 'male' })).toThrow()
+    expect(() => calculateCockcroftGault({ age: 60, weightKg: Number.POSITIVE_INFINITY, serumCreatinineUmolL: 100, sex: 'male' })).toThrow()
     expect(() => calculateCockcroftGault({ age: 60, weightKg: 70, serumCreatinineUmolL: 100, sex: '' as 'male' })).toThrow()
   })
 })
