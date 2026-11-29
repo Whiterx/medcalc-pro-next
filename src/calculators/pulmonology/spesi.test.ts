@@ -52,11 +52,20 @@ describe('calculateSPESI', () => {
     expect(result.lowRisk).toBe(false)
   })
 
-  it('rejects missing, non-integer and out-of-range numeric values', () => {
+  it('rejects missing, non-integer, negative and physiologically invalid values', () => {
     expect(() => calculateSPESI({ ...base, age: 17 })).toThrow()
     expect(() => calculateSPESI({ ...base, age: 80.5 })).toThrow()
-    expect(() => calculateSPESI({ ...base, heartRate: 301 })).toThrow()
+    expect(() => calculateSPESI({ ...base, heartRate: -1 })).toThrow()
+    expect(() => calculateSPESI({ ...base, heartRate: 301.5 })).toThrow()
     expect(() => calculateSPESI({ ...base, systolicBP: -1 })).toThrow()
+    expect(() => calculateSPESI({ ...base, systolicBP: 301.5 })).toThrow()
     expect(() => calculateSPESI({ ...base, oxygenSaturation: 101 })).toThrow()
+    expect(() => calculateSPESI({ ...base, oxygenSaturation: -1 })).toThrow()
+  })
+
+  it('does not impose unsupported upper limits on age, heart rate or systolic blood pressure', () => {
+    expect(calculateSPESI({ ...base, age: 121 }).criteria[0].points).toBe(1)
+    expect(calculateSPESI({ ...base, heartRate: 301 }).criteria[3].points).toBe(1)
+    expect(calculateSPESI({ ...base, systolicBP: 301 }).criteria[4].points).toBe(0)
   })
 })
