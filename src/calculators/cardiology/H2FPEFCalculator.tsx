@@ -72,7 +72,7 @@ export default function H2FPEFCalculator() {
         <form className="calculator-panel" onSubmit={handleCalculate}>
           <div className="panel-heading">
             <div><span className="panel-kicker">ШАГ 1</span><h2>Клинические показатели</h2></div>
-            <span className="points-label">4 критерия</span>
+            <span className="points-label">6 критериев</span>
           </div>
 
           <div className="field-grid">
@@ -91,7 +91,7 @@ export default function H2FPEFCalculator() {
           </div>
 
           <label className="calc-field field-full">
-            <span>Фибрилляция предсердий <small>3 балла при пароксизмальной или персистирующей ФП</small></span>
+            <span>Фибрилляция предсердий <small>3 балла при пароксизмальной, персистирующей или постоянной ФП</small></span>
             <select value={values.atrialFibrillation} onChange={(event) => updateField('atrialFibrillation', event.target.value as typeof initialValues.atrialFibrillation)}>
               <option value="">Не выбрано</option>
               <option value="none">Нет</option>
