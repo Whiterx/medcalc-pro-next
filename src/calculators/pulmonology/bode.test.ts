@@ -53,14 +53,19 @@ describe('calculateBODE', () => {
     expect(calculateBODE({ fev1Percent: 49, sixMinuteWalkMeters: 150, mmrc: 3, bmi: 22 }).quartile).toBe(3)
   })
 
-  it('rejects non-integer or out-of-range physiological inputs', () => {
-    expect(() => withValues({ fev1Percent: 64.5 })).toThrow()
+  it('accepts finite positive continuous measurements without arbitrary upper caps', () => {
+    expect(withValues({ fev1Percent: 64.5, sixMinuteWalkMeters: 349.5, bmi: 150 }).score).toBeGreaterThan(0)
+    expect(withValues({ fev1Percent: 250, sixMinuteWalkMeters: 1200, bmi: 22 }).components[0].points).toBe(0)
+    expect(withValues({ sixMinuteWalkMeters: 1200 }).components[1].points).toBe(0)
+  })
+
+  it('rejects invalid physiological values and mMRC outside 0–4', () => {
     expect(() => withValues({ fev1Percent: 0 })).toThrow()
-    expect(() => withValues({ fev1Percent: 201 })).toThrow()
-    expect(() => withValues({ sixMinuteWalkMeters: 10.5 })).toThrow()
-    expect(() => withValues({ sixMinuteWalkMeters: 1001 })).toThrow()
+    expect(() => withValues({ fev1Percent: Number.NaN })).toThrow()
+    expect(() => withValues({ sixMinuteWalkMeters: -1 })).toThrow()
+    expect(() => withValues({ sixMinuteWalkMeters: Number.POSITIVE_INFINITY })).toThrow()
     expect(() => withValues({ mmrc: 5 })).toThrow()
-    expect(() => withValues({ bmi: 4.9 })).toThrow()
-    expect(() => withValues({ bmi: 100.1 })).toThrow()
+    expect(() => withValues({ bmi: 0 })).toThrow()
+    expect(() => withValues({ bmi: Number.NaN })).toThrow()
   })
 })
