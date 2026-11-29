@@ -76,15 +76,15 @@ export default function BODECalculator() {
           <div className="field-grid">
             <label className="calc-field">
               <span>ОФВ₁ <small>% от должного, после бронходилататора</small></span>
-              <input type="number" min="1" max="200" step="1" inputMode="numeric" placeholder="Например, 55" value={values.fev1Percent} onChange={(event) => updateField('fev1Percent', event.target.value)} />
+              <input type="number" min="0.01" step="any" inputMode="numeric" placeholder="Например, 55" value={values.fev1Percent} onChange={(event) => updateField('fev1Percent', event.target.value)} />
             </label>
             <label className="calc-field">
               <span>Дистанция 6-минутной ходьбы <small>метры</small></span>
-              <input type="number" min="0" max="1000" step="1" inputMode="numeric" placeholder="Например, 320" value={values.sixMinuteWalkMeters} onChange={(event) => updateField('sixMinuteWalkMeters', event.target.value)} />
+              <input type="number" min="0" step="any" inputMode="numeric" placeholder="Например, 320" value={values.sixMinuteWalkMeters} onChange={(event) => updateField('sixMinuteWalkMeters', event.target.value)} />
             </label>
             <label className="calc-field field-full">
               <span>Индекс массы тела (ИМТ) <small>кг/м²</small></span>
-              <input type="number" min="5" max="100" step="0.1" inputMode="decimal" placeholder="Например, 22.5" value={values.bmi} onChange={(event) => updateField('bmi', event.target.value)} />
+              <input type="number" min="0.01" step="0.1" inputMode="decimal" placeholder="Например, 22.5" value={values.bmi} onChange={(event) => updateField('bmi', event.target.value)} />
             </label>
           </div>
 
@@ -136,10 +136,10 @@ export default function BODECalculator() {
 
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{BODE_REFERENCE.title}</h2><p>{BODE_REFERENCE.guideline} · {BODE_REFERENCE.section}</p></div>
-        <a href={BODE_REFERENCE.url} target="_blank" rel="noreferrer">Открыть источник ↗</a>
+        <a href={BODE_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a> · <a href={BODE_REFERENCE.url} target="_blank" rel="noreferrer">Оригинальная публикация ↗</a>
         <small>Публикация: {BODE_REFERENCE.published}. Проверено: {BODE_REFERENCE.accessed}. {BODE_REFERENCE.notes[4]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет клиническую оценку и не предназначен для самостоятельного выбора лечебной тактики.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача для прогностической оценки ХОБЛ. Не является диагностическим критерием и не заменяет клиническую оценку.</p>
     </main>
   )
 }
