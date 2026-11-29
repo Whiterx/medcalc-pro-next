@@ -7,7 +7,7 @@ export const GLASGOW_BLATCHFORD_REFERENCE = {
   russianGuidelinePrimaryUrl: 'https://base.garant.ru/411274125/',
   russianAppendix: 'Приложение Г4 указывает, что значения >6 ассоциированы с более чем двукратным повышением риска необходимости эндоскопического, эндоваскулярного или хирургического вмешательства.',
   externalValidation: 'Chandra S, Hess EP, Agarwal D, et al. External validation of the Glasgow-Blatchford Bleeding Score and the Rockall Score in the US setting. Am J Emerg Med. 2012;30(5):673–679. doi:10.1016/j.ajem.2011.03.010.',
-  externalValidationUrl: 'https://pubmed.ncbi.nlm.nih.gov/21683543/',
+  externalValidationUrl: 'https://pubmed.ncbi.nlm.nih.gov/21641145/',
   guideline: 'ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding (2021)',
   guidelineUrl: 'https://pubmed.ncbi.nlm.nih.gov/33929377/',
   supportingGuideline: 'NICE CG141 — Acute upper gastrointestinal bleeding in over 16s: management',
