@@ -6,9 +6,11 @@ export interface HuntHessWFNSInput {
   huntHessGrade: unknown
   gcs: unknown
   motorDeficit: unknown
+  seriousSystemicDisease?: unknown
+  angiographicVasospasm?: unknown
 }
 export interface HuntHessWFNSResult {
-  huntHess: { grade: HuntHessGrade; label: string; description: string }
+  huntHess: { grade: HuntHessGrade; baseGrade: HuntHessGrade; modifierApplied: boolean; modifierDescription: string; label: string; description: string }
   wfns: { grade: WFNSGrade | null; label: string; description: string; classifiable: boolean }
 }
 
@@ -31,7 +33,13 @@ export function calculateHuntHessWFNS(input: HuntHessWFNSInput): HuntHessWFNSRes
   if (input.motorDeficit !== 'present' && input.motorDeficit !== 'absent') {
     throw new Error('Укажите наличие или отсутствие выраженного очагового моторного дефицита.')
   }
-  const hhGrade = input.huntHessGrade as HuntHessGrade
+  if (input.seriousSystemicDisease !== undefined && typeof input.seriousSystemicDisease !== 'boolean') throw new Error('Проверьте признак серьёзного системного заболевания.')
+  if (input.angiographicVasospasm !== undefined && typeof input.angiographicVasospasm !== 'boolean') throw new Error('Проверьте признак ангиографического вазоспазма.')
+  const baseHhGrade = input.huntHessGrade as HuntHessGrade
+  // Hunt–Hess 1968 and Russian CPG 523_3: either modifier moves one grade
+  // to the next less favourable category; both together do not stack.
+  const modifierApplied = input.seriousSystemicDisease === true || input.angiographicVasospasm === true
+  const hhGrade = Math.min(5, baseHhGrade + (modifierApplied ? 1 : 0)) as HuntHessGrade
   const hh = HUNT_HESS[hhGrade]
   let wfnsGrade: WFNSGrade | null = null
   let wfnsLabel = ''
@@ -59,7 +67,7 @@ export function calculateHuntHessWFNS(input: HuntHessWFNSInput): HuntHessWFNSRes
       : 'GCS 3–6, моторный дефицит может присутствовать или отсутствовать.'
   }
   return {
-    huntHess: { grade: hhGrade, label: hh.label, description: hh.description },
+    huntHess: { grade: hhGrade, baseGrade: baseHhGrade, modifierApplied, modifierDescription: modifierApplied ? (baseHhGrade === 5 ? 'Модификатор учтён; степень остаётся V — максимальной.' : 'Применён модификатор Hunt–Hess: переход на одну менее благоприятную степень.') : 'Модификатор не применён.', label: hh.label, description: hh.description },
     wfns: { grade: wfnsGrade, label: classifiable ? `WFNS ${wfnsLabel}` : 'WFNS: категория не определяется', description: wfnsDescription, classifiable },
   }
 }
