@@ -30,20 +30,20 @@ export interface GlasgowBlatchfordResult {
 
 export function calculateGlasgowBlatchford(input: GlasgowBlatchfordInput): GlasgowBlatchfordResult {
   if (!input || typeof input !== 'object') throw new Error('Заполните все лабораторные и клинические параметры.')
-  if (!Number.isFinite(input.ureaMmolL) || input.ureaMmolL <= 0 || input.ureaMmolL > 200) {
-    throw new Error('Мочевина должна быть больше 0 и не превышать 200 ммоль/л.')
+  if (!Number.isFinite(input.ureaMmolL) || input.ureaMmolL <= 0) {
+    throw new Error('Мочевина должна быть конечным числом больше 0 ммоль/л.')
   }
-  if (!Number.isFinite(input.hemoglobinGL) || input.hemoglobinGL <= 0 || input.hemoglobinGL > 300) {
-    throw new Error('Гемоглобин должен быть больше 0 и не превышать 300 г/л.')
+  if (!Number.isFinite(input.hemoglobinGL) || input.hemoglobinGL <= 0) {
+    throw new Error('Гемоглобин должен быть конечным числом больше 0 г/л.')
   }
   if (input.hemoglobinSex !== 'male' && input.hemoglobinSex !== 'female') {
     throw new Error('Выберите пол для применения порогов гемоглобина.')
   }
-  if (!Number.isInteger(input.systolicBP) || input.systolicBP < 40 || input.systolicBP > 300) {
-    throw new Error('Систолическое АД должно быть целым числом от 40 до 300 мм рт. ст.')
+  if (!Number.isFinite(input.systolicBP) || input.systolicBP <= 0) {
+    throw new Error('Систолическое АД должно быть конечным числом больше 0 мм рт. ст.')
   }
-  if (!Number.isInteger(input.pulseBpm) || input.pulseBpm < 20 || input.pulseBpm > 300) {
-    throw new Error('ЧСС должна быть целым числом от 20 до 300 в минуту.')
+  if (!Number.isFinite(input.pulseBpm) || input.pulseBpm <= 0) {
+    throw new Error('ЧСС должна быть конечным числом больше 0 в минуту.')
   }
   const flags: (keyof GlasgowBlatchfordInput)[] = ['melena', 'syncope', 'hepaticDisease', 'heartFailure']
   if (flags.some((key) => typeof input[key] !== 'boolean')) {
