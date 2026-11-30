@@ -975,3 +975,16 @@ textarea:focus-visible {
     min-height:44px;
   }
 }
+
+
+/* Clinical Pro accessibility: expose focus on custom controls with visually hidden inputs */
+label:has(input:focus-visible),
+label:has(select:focus-visible) {
+  outline:3px solid var(--mc-accent);
+  outline-offset:3px;
+}
+.confusion-option:has(input:focus-visible) .custom-check,
+.form-check:has(input:focus-visible) {
+  border-color:var(--mc-accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--mc-accent) 22%,transparent);
+}
