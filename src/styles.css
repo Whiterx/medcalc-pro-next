@@ -719,3 +719,59 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
   }
 }
 @media print { .global-theme-toggle { display:none !important; } }
+
+
+/* Clinical Pro dark theme: calculator-specific controls and semantic states */
+.global-theme-toggle { top:18px; right:max(18px,calc((100vw - 1180px)/2)); }
+.global-theme-toggle .theme-toggle { box-shadow:0 5px 18px rgba(10,25,42,.12); }
+:root[data-theme="dark"] .calc-field,
+:root[data-theme="dark"] .calc-field > b,
+:root[data-theme="dark"] .sofa-section h3,
+:root[data-theme="dark"] .threshold-panel p b { color:var(--mc-ink); }
+:root[data-theme="dark"] .calc-field small,
+:root[data-theme="dark"] .field-hint,
+:root[data-theme="dark"] .privacy-note,
+:root[data-theme="dark"] .sofa-check,
+:root[data-theme="dark"] .criterion-row small,
+:root[data-theme="dark"] .criterion-status { color:var(--mc-muted); }
+:root[data-theme="dark"] .calc-field input,
+:root[data-theme="dark"] .calc-field select,
+:root[data-theme="dark"] .calc-field textarea,
+:root[data-theme="dark"] .converter-cell input {
+  color:var(--mc-ink); background:var(--mc-surface-soft); border-color:var(--mc-line); color-scheme:dark;
+}
+:root[data-theme="dark"] .calc-field input:disabled,
+:root[data-theme="dark"] .calc-field select:disabled { color:#8295aa; background:#122033; }
+:root[data-theme="dark"] .calc-field input::placeholder,
+:root[data-theme="dark"] .calc-field textarea::placeholder { color:#8295aa; }
+:root[data-theme="dark"] .news2-section,
+:root[data-theme="dark"] .sofa-section { border-top-color:var(--mc-line); }
+:root[data-theme="dark"] .sofa-drugs,
+:root[data-theme="dark"] .check-field,
+:root[data-theme="dark"] .form-check {
+  color:var(--mc-ink); background:var(--mc-surface-soft); border-color:var(--mc-line);
+}
+:root[data-theme="dark"] .form-check__label,
+:root[data-theme="dark"] .form-check__label b,
+:root[data-theme="dark"] .form-check__score { color:var(--mc-ink); }
+:root[data-theme="dark"] .form-check__label small { color:var(--mc-muted); }
+:root[data-theme="dark"] .sofa-check input,
+:root[data-theme="dark"] .form-check__input,
+:root[data-theme="dark"] .check-field input { accent-color:var(--mc-accent); }
+:root[data-theme="dark"] .criterion-point { color:#b7c5d6; background:#263a51; }
+:root[data-theme="dark"] .criterion-point.active { color:#082b35; background:var(--mc-accent); }
+:root[data-theme="dark"] .risk-low { color:#72d7b2; background:rgba(35,153,111,.18); }
+:root[data-theme="dark"] .risk-intermediate,
+:root[data-theme="dark"] .risk-moderate { color:#f2c56f; background:rgba(191,133,30,.19); }
+:root[data-theme="dark"] .risk-high { color:#ff9da7; background:rgba(190,57,72,.2); }
+:root[data-theme="dark"] .clinical-warning {
+  color:#f0d39a; background:rgba(190,132,34,.14); border:1px solid rgba(218,169,83,.27);
+}
+:root[data-theme="dark"] .form-error { color:#ff9da7; }
+:root[data-theme="dark"] .info-panel li b { color:#8bded8; background:#1b3c55; }
+:root[data-theme="dark"] .converter-row:nth-child(even) { background:var(--mc-surface-soft); }
+:root[data-theme="dark"] .converter-footnote { color:#b8d3e6; background:#193149; }
+:root[data-theme="dark"] .converter-note { color:var(--mc-ink); background:var(--mc-surface); border-color:var(--mc-line); }
+@media(max-width:700px) {
+  .global-theme-toggle { top:12px; right:max(12px,var(--tg-content-safe-area-inset-right,12px)); }
+}
