@@ -68,5 +68,14 @@ describe('calculateGlasgowBlatchford', () => {
     expect(() => calculateGlasgowBlatchford({ ...base, hemoglobinGL: 350 })).not.toThrow()
     expect(calculateGlasgowBlatchford({ ...base, pulseBpm: 19 }).components[3].points).toBe(0)
     expect(() => calculateGlasgowBlatchford({ ...base, pulseBpm: Number.POSITIVE_INFINITY })).toThrow()
+    expect(() => calculateGlasgowBlatchford({ ...base, ureaMmolL: Number.POSITIVE_INFINITY })).toThrow()
+    expect(() => calculateGlasgowBlatchford({ ...base, systolicBP: Number.NaN })).toThrow()
+  })
+
+  it('requires explicit boolean values for every clinical feature', () => {
+    expect(() => calculateGlasgowBlatchford({ ...base, melena: undefined as unknown as boolean })).toThrow()
+    expect(() => calculateGlasgowBlatchford({ ...base, syncope: 'no' as unknown as boolean })).toThrow()
+    expect(() => calculateGlasgowBlatchford({ ...base, hepaticDisease: 0 as unknown as boolean })).toThrow()
+    expect(() => calculateGlasgowBlatchford({ ...base, heartFailure: null as unknown as boolean })).toThrow()
   })
 })
