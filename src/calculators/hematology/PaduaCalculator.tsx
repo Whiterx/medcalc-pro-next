@@ -27,20 +27,28 @@ const fields: { key: keyof PaduaInput; label: string; points: number; detail: st
 export default function PaduaCalculator() {
   const [values, setValues] = useState<PaduaInput>(initialValues)
   const [result, setResult] = useState<PaduaResult | null>(null)
+  const [allFactorsAssessed, setAllFactorsAssessed] = useState(false)
   const [error, setError] = useState('')
 
   function updateField(key: keyof PaduaInput, checked: boolean) {
     setValues((current) => ({ ...current, [key]: checked }))
+    setAllFactorsAssessed(false)
     setResult(null)
     setError('')
   }
   function reset() {
     setValues(initialValues)
+    setAllFactorsAssessed(false)
     setResult(null)
     setError('')
   }
   function handleCalculate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (!allFactorsAssessed) {
+      setResult(null)
+      setError('Перед расчётом подтвердите, что все 11 факторов клинически оценены; неотмеченные факторы отсутствуют.')
+      return
+    }
     try {
       setResult(calculatePadua(values))
       setError('')
@@ -64,7 +72,7 @@ export default function PaduaCalculator() {
       <div className="calculator-layout">
         <form className="calculator-panel" onSubmit={handleCalculate}>
           <div className="panel-heading"><div><span className="panel-kicker">11 ФАКТОРОВ РИСКА</span><h2>Отметьте присутствующие факторы</h2></div><span className="points-label">0–20 баллов</span></div>
-          <p className="field-hint">Каждый пункт должен быть оценён. Неотмеченный флажок означает, что фактор оценён и отсутствует; не оставляйте факторы без клинической оценки.</p>
+          <p className="field-hint">Оцените все 11 факторов. Неотмеченный флажок означает отсутствие фактора только после подтверждения полноты оценки ниже.</p>
           {fields.map((field, index) => (
             <div className="news2-section" key={field.key}>
               <label className="form-check">
@@ -74,6 +82,12 @@ export default function PaduaCalculator() {
               </label>
             </div>
           ))}
+          <div className="news2-section">
+            <label className="form-check">
+              <input type="checkbox" className="form-check__input" checked={allFactorsAssessed} onChange={(event) => { setAllFactorsAssessed(event.target.checked); setError('') }} />
+              <span className="form-check__label"><b>Подтверждаю: все 11 факторов оценены</b><small>Каждый неотмеченный фактор проверен и отсутствует. При изменении любого пункта подтверждение потребуется повторить.</small></span>
+            </label>
+          </div>
           {error && <p className="form-error" role="alert">{error}</p>}
           <div className="calculator-actions">
             <button className="primary-button" type="submit">Рассчитать Padua</button>
@@ -101,7 +115,7 @@ export default function PaduaCalculator() {
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{PADUA_REFERENCE.title}</h2><p>{PADUA_REFERENCE.originalSource}</p></div>
         <a href={PADUA_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
-        <small>{PADUA_REFERENCE.russianGuideline} · <a href={PADUA_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2025 ↗</a> · {PADUA_REFERENCE.guideline} · <a href={PADUA_REFERENCE.guidelineUrl} target="_blank" rel="noreferrer">ASH ↗</a> Проверено: {PADUA_REFERENCE.accessed}.</small>
+        <small>{PADUA_REFERENCE.russianGuideline} · <a href={PADUA_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2025 ↗</a> · <a href={PADUA_REFERENCE.russianGuidelinePdfUrl} target="_blank" rel="noreferrer">PDF документа ↗</a> · {PADUA_REFERENCE.guideline} · <a href={PADUA_REFERENCE.guidelineUrl} target="_blank" rel="noreferrer">ASH ↗</a> Проверено: {PADUA_REFERENCE.accessed}.</small>
       </section>
       <p className="calculator-disclaimer">Инструмент поддержки врача для оценки риска ВТЭО у госпитализированных нехирургических пациентов. Не заменяет оценку риска кровотечения и клиническое решение.</p>
     </main>
