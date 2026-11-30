@@ -128,9 +128,9 @@ export default function MELDNaCalculator() {
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{MELD_NA_REFERENCE.title}</h2><p>{MELD_NA_REFERENCE.originalSource}</p></div>
         <a href={MELD_NA_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
-        <small>{MELD_NA_REFERENCE.formulaSource} · <a href={MELD_NA_REFERENCE.formulaUrl} target="_blank" rel="noreferrer">Формулы MELD/MELD-Na ↗</a><br />{MELD_NA_REFERENCE.russianGuidelineSource} · <a href={MELD_NA_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">Открыть КР РФ ↗</a><br />{MELD_NA_REFERENCE.currentPolicySource} · <a href={MELD_NA_REFERENCE.currentPolicyUrl} target="_blank" rel="noreferrer">Актуальный калькулятор OPTN ↗</a> Проверено: {MELD_NA_REFERENCE.accessed}.</small>
+        <small>{MELD_NA_REFERENCE.formulaSource} · <a href={MELD_NA_REFERENCE.formulaUrl} target="_blank" rel="noreferrer">Формулы MELD/MELD-Na ↗</a><br />{MELD_NA_REFERENCE.russianGuidelineSource} · <a href={MELD_NA_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">Открыть КР РФ ↗</a><br />{MELD_NA_REFERENCE.currentPolicySource} · <a href={MELD_NA_REFERENCE.currentPolicyUrl} target="_blank" rel="noreferrer">Актуальный калькулятор OPTN ↗</a><br />{MELD_NA_REFERENCE.eurotransplantSource} · <a href={MELD_NA_REFERENCE.eurotransplantUrl} target="_blank" rel="noreferrer">Калькулятор reMELD-Na ↗</a> Проверено: {MELD_NA_REFERENCE.accessed}.</small>
       </section>
-      <p className="calculator-disclaimer">Инструмент поддержки врача для расчёта исторической версии MELD-Na. Не является текущим allocation score и не заменяет клиническую оценку или актуальные правила распределения органов.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача для расчёта исторической версии OPTN MELD-Na (2016–2023). КР РФ ID 715_2 (2025) упоминают MELD-Na ≥15 в контексте трансплантации, но данная реализация не заявляется как дословная формула КР. Не заменяет текущий MELD 3.0, Eurotransplant reMELD-Na, клиническую оценку или действующие правила распределения органов.</p>
     </main>
   )
 }

@@ -6,6 +6,8 @@ export const MELD_NA_REFERENCE = {
   formulaUrl: 'https://hrsa.unos.org/media/2788/liver_policynotice_201901.pdf',
   russianGuidelineSource: 'КР Минздрава России «Цирроз и фиброз печени», ID 715_2 (2025), взрослые',
   russianGuidelineUrl: 'https://cr.minzdrav.gov.ru/view-cr/715_2/',
+  eurotransplantSource: 'Eurotransplant — reMELD-Na calculator',
+  eurotransplantUrl: 'https://www.eurotransplant.org/meld-calculator',
   currentPolicySource: 'HRSA/OPTN — current MELD Calculator (MELD 3.0)',
   currentPolicyUrl: 'https://www.hrsa.gov/optn/data-calculators/allocation-calculators/meld-calculator',
   currentPolicyUpdateUrl: 'https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf',
