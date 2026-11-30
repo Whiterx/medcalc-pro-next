@@ -60,14 +60,14 @@ export default function BMICalculator() {
           <div className="field-grid">
             <label className="calc-field">
               <span>Рост <small>см</small></span>
-              <input type="number" min="100" max="250" step="0.1" inputMode="decimal" placeholder="Введите рост" value={values.heightCm} onChange={(event) => updateField('heightCm', event.target.value)} />
+              <input type="number" min="0.01" step="any" inputMode="decimal" placeholder="Введите рост" value={values.heightCm} onChange={(event) => updateField('heightCm', event.target.value)} />
             </label>
             <label className="calc-field">
               <span>Масса тела <small>кг</small></span>
-              <input type="number" min="20" max="500" step="0.1" inputMode="decimal" placeholder="Введите массу" value={values.weightKg} onChange={(event) => updateField('weightKg', event.target.value)} />
+              <input type="number" min="0.01" step="any" inputMode="decimal" placeholder="Введите массу" value={values.weightKg} onChange={(event) => updateField('weightKg', event.target.value)} />
             </label>
           </div>
-          <p className="field-hint">Калькулятор использует взрослую классификацию ИМТ. Не предназначен для детей и подростков, а также для оценки ИМТ во время беременности.</p>
+          <p className="field-hint">Калькулятор использует взрослую классификацию ИМТ. Не предназначен для детей и подростков и не должен использоваться для диагностики ожирения у беременных, пожилых людей, спортсменов с высокой мышечной массой, при ампутациях или выраженных отёках.</p>
           {error && <p className="form-error" role="alert">{error}</p>}
 
           <div className="calculator-actions">
@@ -108,10 +108,10 @@ export default function BMICalculator() {
 
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{BMI_REFERENCE.title}</h2><p>{BMI_REFERENCE.guideline} · {BMI_REFERENCE.section}</p></div>
-        <a href={BMI_REFERENCE.url} target="_blank" rel="noreferrer">Открыть ВОЗ ↗</a>
+        <a href={BMI_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a> · <a href={BMI_REFERENCE.url} target="_blank" rel="noreferrer">ВОЗ ↗</a>
         <small>Публикация: {BMI_REFERENCE.published}. Проверено: {BMI_REFERENCE.accessed}. {BMI_REFERENCE.notes[3]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет клиническую оценку и не предназначен для самостоятельной диагностики.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача для расчёта взрослого ИМТ. Не является самостоятельным диагнозом и не заменяет комплексную оценку ожирения.</p>
     </main>
   )
 }
