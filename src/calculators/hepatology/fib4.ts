@@ -30,7 +30,7 @@ export function classifyFIB4(
     throw new Error('Выберите систему порогов FIB-4.')
   }
 
-  const lowerRiskCutoff = thresholdProfile === 'russian' ? 1.3 : ageYears >= 65 ? 2.0 : 1.3
+  const lowerRiskCutoff = thresholdProfile === 'russian' ? 1.3 : ageYears > 65 ? 2.0 : 1.3
   const upperRiskCutoff = thresholdProfile === 'russian' ? 3.25 : 2.67
 
   if (ageYears < 35) {

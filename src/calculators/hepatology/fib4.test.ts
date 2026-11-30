@@ -12,17 +12,18 @@ describe('calculateFIB4', () => {
   })
 
   it('uses Russian guideline cutoffs 1.3 and 3.25 without an age-adjusted threshold', () => {
-    expect(classifyFIB4(1.299, 65, russian).category).toBe('low')
+    expect(classifyFIB4(1.299, 66, russian).category).toBe('low')
     expect(classifyFIB4(1.3, 65, russian).category).toBe('intermediate')
     expect(classifyFIB4(3.25, 50, russian).category).toBe('intermediate')
     expect(classifyFIB4(3.251, 50, russian).category).toBe('high')
   })
 
-  it('uses international cutoffs and age-adjusted lower threshold from age 65', () => {
+  it('uses the international age-adjusted lower threshold only after age 65', () => {
     expect(classifyFIB4(1.299, 64, international).category).toBe('low')
     expect(classifyFIB4(1.3, 64, international).category).toBe('intermediate')
-    expect(classifyFIB4(1.99, 65, international).category).toBe('low')
-    expect(classifyFIB4(2.0, 65, international).category).toBe('intermediate')
+    expect(classifyFIB4(1.99, 65, international).category).toBe('intermediate')
+    expect(classifyFIB4(1.99, 66, international).category).toBe('low')
+    expect(classifyFIB4(2.0, 66, international).category).toBe('intermediate')
     expect(classifyFIB4(2.67, 50, international).category).toBe('intermediate')
     expect(classifyFIB4(2.671, 50, international).category).toBe('high')
   })
