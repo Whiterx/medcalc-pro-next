@@ -56,7 +56,7 @@ export default function CockcroftGaultCalculator() {
         <form className="calculator-panel" onSubmit={handleCalculate}>
           <div className="panel-heading"><div><span className="panel-kicker">ЧЕТЫРЕ ПАРАМЕТРА</span><h2>Исходные данные</h2></div><span className="points-label">мл/мин</span></div>
           <div className="form-row">
-            <label className="calc-field"><span>Возраст, лет</span><input type="number" min="18" step="1" required value={values.age} onChange={(event) => updateField('age', event.target.value)} placeholder="Возраст" /></label>
+            <label className="calc-field"><span>Возраст, лет</span><input type="number" min="18" max="139" step="1" required value={values.age} onChange={(event) => updateField('age', event.target.value)} placeholder="Возраст" /></label>
             <label className="calc-field"><span>Масса для формулы, кг</span><input type="number" min="0.01" step="0.1" required value={values.weightKg} onChange={(event) => updateField('weightKg', event.target.value)} placeholder="Масса тела" /></label>
           </div>
           <div className="form-row">
@@ -73,7 +73,7 @@ export default function CockcroftGaultCalculator() {
         </form>
         <aside className="calculator-aside">
           <div className="info-panel"><div className="info-icon"><BookOpen size={18} /></div><h3>Для дозирования лекарств</h3><p>CrCl по Cockcroft–Gault — абсолютное значение в мл/мин, не нормированное на площадь поверхности тела.</p></div>
-          <div className="threshold-panel"><h3>Не путать с eGFR</h3><p>Это не CKD-EPI и не стадия ХБП. Используйте метод, указанный в инструкции конкретного препарата.</p><p>Формула разработана преимущественно на данных мужчин; коэффициент 0,85 для женщин — историческая поправка. При выборе метода оценки функции почек учитывайте актуальные рекомендации и требования инструкции лекарства.</p></div>
+          <div className="threshold-panel"><h3>Не путать с eGFR</h3><p>Это не CKD-EPI и не стадия ХБП. КР РФ по ФП (ID 382_1) прямо рекомендуют Cockcroft–Gault для расчёта КК при назначении ПОАК; для диагностики и мониторинга ХБП применяются уравнения рСКФ, предпочтительно CKD-EPI (КР РФ ID 469_3).</p><p>Используйте метод, указанный в инструкции конкретного препарата. Формула разработана преимущественно на данных мужчин; коэффициент 0,85 для женщин — историческая поправка. При выборе метода оценки функции почек учитывайте актуальные рекомендации и требования инструкции лекарства.</p></div>
         </aside>
       </div>
       {result && (
@@ -81,7 +81,7 @@ export default function CockcroftGaultCalculator() {
           <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className="risk-tag risk-moderate">Cockcroft–Gault</span></div>
           <div className="score-display"><strong>{result.creatinineClearance.toFixed(1)}</strong><span>мл/мин · CrCl</span></div>
           <div className="result-summary"><b>Креатинин: {result.serumCreatinineMgDl.toFixed(2)} мг/дл</b><p>{result.formula}</p></div>
-          <p className="clinical-warning"><ShieldAlert size={14} /> Не интерпретируйте CrCl как eGFR или стадию ХБП. При ОПП/нестабильном креатинине, ожирении, низкой мышечной массе или необычном размере тела расчёт может быть неточным. Современные рекомендации NKF предлагают для большинства решений о дозировании переходить к race-free eGFR с поправкой на площадь поверхности тела; Cockcroft–Gault сохраняйте, если его прямо требует инструкция препарата. Не меняйте дозу без проверки инструкции и клинического контекста.</p>
+          <p className="clinical-warning"><ShieldAlert size={14} /> Не интерпретируйте CrCl как eGFR или стадию ХБП. КР РФ по ФП (ID 382_1) используют Cockcroft–Gault для дозирования ПОАК; это не универсальная формула для всех препаратов. При ОПП/нестабильном креатинине, ожирении, низкой мышечной массе или необычном размере тела расчёт может быть неточным. Современные рекомендации NKF предлагают для большинства решений о дозировании переходить к race-free eGFR с поправкой на площадь поверхности тела; Cockcroft–Gault сохраняйте, если его прямо требует инструкция препарата. Не меняйте дозу без проверки инструкции и клинического контекста.</p>
         </section>
       )}
       <section className="reference-panel">
