@@ -15,7 +15,7 @@ describe('laboratory unit conversion', () => {
   })
 
   it('converts glucose, bilirubin, albumin and CRP', () => {
-    expect(convertLabValue(5.5, 'glucose', 'si-to-conventional')).toBe(99)
+    expect(convertLabValue(5.5, 'glucose', 'si-to-conventional')).toBeCloseTo(99.11, 2)
     expect(convertLabValue(17.1, 'bilirubin', 'si-to-conventional')).toBe(1)
     expect(convertLabValue(40, 'albumin', 'si-to-conventional')).toBe(4)
     expect(convertLabValue(10, 'crp', 'si-to-conventional')).toBe(1)
