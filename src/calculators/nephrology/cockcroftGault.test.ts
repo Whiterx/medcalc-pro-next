@@ -9,6 +9,12 @@ describe('calculateCockcroftGault', () => {
     expect(result.serumCreatinineMgDl).toBeCloseTo(100 / 88.4, 8)
   })
 
+  it('matches an independent reference example for 100 µmol/L creatinine', () => {
+    const result = calculateCockcroftGault({ age: 60, weightKg: 70, serumCreatinineUmolL: 100, sex: 'male' })
+    expect(result.serumCreatinineMgDl).toBeCloseTo(1.1312, 4)
+    expect(result.creatinineClearance).toBeCloseTo(68.7556, 3)
+  })
+
   it('applies the 0.85 female factor', () => {
     const male = calculateCockcroftGault({ age: 60, weightKg: 70, serumCreatinineUmolL: 100, sex: 'male' })
     const female = calculateCockcroftGault({ age: 60, weightKg: 70, serumCreatinineUmolL: 100, sex: 'female' })
