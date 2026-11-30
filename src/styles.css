@@ -805,3 +805,20 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
     right:max(14px,var(--tg-content-safe-area-inset-right,14px));
   }
 }
+
+
+/* Keep the calculator theme control anchored to the viewport on mobile browsers */
+.global-theme-toggle {
+  position:fixed !important;
+  z-index:1000;
+  top:84px !important;
+  right:max(18px,calc((100vw - 1180px)/2 + 48px)) !important;
+  bottom:auto !important;
+  transform:none !important;
+}
+@media(max-width:700px) {
+  .global-theme-toggle {
+    top:74px !important;
+    right:max(14px,env(safe-area-inset-right,14px)) !important;
+  }
+}
