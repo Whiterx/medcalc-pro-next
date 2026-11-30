@@ -7,6 +7,7 @@ export interface AlvaradoInput {
   elevatedTemperature: boolean
   leukocytosis: boolean
   leftShift: boolean
+  assessmentComplete: boolean
 }
 
 export type AlvaradoCategory = 'low' | 'intermediate' | 'high'
@@ -38,6 +39,7 @@ export function classifyAlvarado(score: number): Pick<AlvaradoResult, 'category'
 
 export function calculateAlvarado(input: AlvaradoInput): AlvaradoResult {
   if (!input || typeof input !== 'object') throw new Error('Оцените все восемь критериев Alvarado.')
+  if (input.assessmentComplete !== true) throw new Error('Подтвердите, что все восемь критериев оценены. Неизвестные признаки нельзя считать отсутствующими.')
   const keys: (keyof AlvaradoInput)[] = [
     'migration', 'anorexia', 'nauseaVomiting', 'rightLowerQuadrantTenderness',
     'reboundTenderness', 'elevatedTemperature', 'leukocytosis', 'leftShift',
