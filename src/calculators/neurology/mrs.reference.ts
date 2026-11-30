@@ -6,7 +6,7 @@ export const MRS_REFERENCE = {
   originalSource: 'Rankin J. Cerebral vascular accidents in patients over the age of 60. Scott Med J. 1957;2:200–215. Modified scale: van Swieten JC et al. Stroke. 1988;19:604–607.',
   urls: [
     'https://www.consultant.ru/document/cons_doc_LAW_491652/93807b2e08057a907c27315e4bed2118b237a5c5/',
-    'https://pubmed.ncbi.nlm.nih.gov/30475266/',
+    'https://doi.org/10.14412/2074-2711-2018-4-36-39',
     'https://www.ncbi.nlm.nih.gov/books/NBK580624/table/Ch6-t0001/',
     'https://manual.jointcommission.org/releases/TJC2026B/DataElem0569.html',
     'https://www.ahajournals.org/doi/pdf/10.1161/STROKEAHA.121.034480',
