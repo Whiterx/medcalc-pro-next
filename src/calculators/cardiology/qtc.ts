@@ -22,11 +22,12 @@ export interface QTCResult {
 }
 
 export function calculateQTC(input: QTCInput): QTCResult {
-  if (!Number.isFinite(input.qtMs) || input.qtMs < 100 || input.qtMs > 1000) {
-    throw new Error('Интервал QT должен находиться в диапазоне 100–1000 мс.')
+  if (!input || typeof input !== 'object') throw new Error('Укажите интервалы QT и RR, формулу коррекции и пол для интерпретации.')
+  if (!Number.isFinite(input.qtMs) || input.qtMs <= 0) {
+    throw new Error('Интервал QT должен быть конечным числом больше 0 мс.')
   }
-  if (!Number.isFinite(input.rrMs) || input.rrMs < 200 || input.rrMs > 3000) {
-    throw new Error('Интервал RR должен находиться в диапазоне 200–3000 мс.')
+  if (!Number.isFinite(input.rrMs) || input.rrMs <= 0) {
+    throw new Error('Интервал RR должен быть конечным числом больше 0 мс.')
   }
   if (input.formula !== 'bazett' && input.formula !== 'fridericia' && input.formula !== 'hodges') {
     throw new Error('Выберите формулу коррекции QT.')
@@ -45,13 +46,15 @@ export function calculateQTC(input: QTCInput): QTCResult {
       ? input.qtMs / Math.cbrt(rrSeconds)
       : input.qtMs + 1.75 * (heartRateBpm - 60)
 
+  if (!Number.isFinite(heartRateBpm) || !Number.isFinite(qtcMs)) throw new Error('Не удалось рассчитать QTc: проверьте значения QT и RR.')
+
   // AHA/ACCF/HRS practical limits: men >450 ms; women >=460 ms.
   const prolongedThresholdMs = input.sex === 'male' ? 450 : 460
   const isProlonged = input.sex === 'male' ? qtcMs > 450 : qtcMs >= 460
   const upper99thPercentile = input.sex === 'male' ? 470 : 480
   const above99thPercentile = qtcMs >= upper99thPercentile
   const category: QTCCategory = qtcMs > 500 ? 'markedly-prolonged' : isProlonged ? 'prolonged' : 'normal'
-  const categoryLabel = category === 'markedly-prolonged' ? 'Выраженное удлинение QTc (≥500 мс)'
+  const categoryLabel = category === 'markedly-prolonged' ? 'Выраженное удлинение QTc (>500 мс)'
     : category === 'prolonged' ? 'Удлинение QTc'
       : 'Ниже порога удлинения QTc'
 
