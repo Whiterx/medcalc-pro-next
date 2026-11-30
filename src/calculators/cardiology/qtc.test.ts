@@ -42,11 +42,16 @@ describe('calculateQTC', () => {
     expect(calc({ sex: 'female', qtMs: 500.1 }).category).toBe('markedly-prolonged')
   })
 
-  it('rejects invalid ranges and missing categorical choices', () => {
-    expect(() => calc({ qtMs: 99.9 })).toThrow()
-    expect(() => calc({ qtMs: 1000.1 })).toThrow()
-    expect(() => calc({ rrMs: 199.9 })).toThrow()
-    expect(() => calc({ rrMs: 3000.1 })).toThrow()
+  it('accepts finite positive intervals beyond former arbitrary caps', () => {
+    expect(calc({ qtMs: 1200, rrMs: 3500 }).qtcMs).toBeGreaterThan(0)
+  })
+
+  it('rejects zero, non-finite intervals and missing categorical choices', () => {
+    expect(() => calc({ qtMs: 0 })).toThrow()
+    expect(() => calc({ qtMs: Number.NaN })).toThrow()
+    expect(() => calc({ rrMs: 0 })).toThrow()
+    expect(() => calc({ rrMs: Number.POSITIVE_INFINITY })).toThrow()
+    expect(() => calculateQTC(undefined as unknown as QTCInput)).toThrow()
     expect(() => calculateQTC({ ...base, formula: '' as QTCInput['formula'] })).toThrow()
     expect(() => calculateQTC({ ...base, sex: '' as QTCInput['sex'] })).toThrow()
   })
