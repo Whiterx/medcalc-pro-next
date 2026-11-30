@@ -938,3 +938,15 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
   .converter-cell input { font-size:16px; }
   .converter-cell span { font-size:12px; }
 }
+
+
+/* Clinical Pro: final supporting-label readability pass */
+.eyebrow { font-size:11px; }
+.panel-kicker { font-size:11px; }
+.field-hint { font-size:13px; }
+.nihss-item .calc-field small { font-size:12px; }
+.search-result-card span,.recent-card span { font-size:12px; }
+.criterion-status { font-size:12px; }
+@media(max-width:620px) {
+  .calculator-topline .version-label { font-size:10px; }
+}
