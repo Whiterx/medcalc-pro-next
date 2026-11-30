@@ -29,6 +29,24 @@ describe('calculateMELDNa', () => {
     expect(higher.meldNa).toBeGreaterThan(higher.meld)
   })
 
+  it('uses the strict MELD >11 threshold: 11 is unadjusted and 12 is sodium-adjusted', () => {
+    const at11 = calculateMELDNa({ ...base, bilirubin: 3.4, sodium: 125 })
+    expect(at11.meld).toBe(11)
+    expect(at11.sodiumAdjusted).toBe(false)
+    expect(at11.meldNa).toBe(11)
+    expect(at11.effectiveSodium).toBeNull()
+
+    const at12 = calculateMELDNa({ ...base, bilirubin: 4, sodium: 125 })
+    expect(at12.meld).toBe(12)
+    expect(at12.sodiumAdjusted).toBe(true)
+    expect(at12.effectiveSodium).toBe(125)
+  })
+
+  it('rejects a missing input object and an unknown dialysis state', () => {
+    expect(() => calculateMELDNa(null as unknown as MELDNaInput)).toThrow()
+    expect(() => calculateMELDNa({ ...base, recentDialysis: undefined as unknown as boolean })).toThrow()
+  })
+
   it('does not apply or report sodium clipping when the rounded base MELD is 11 or lower', () => {
     const result = calculateMELDNa({ ...base, sodium: 100 })
     expect(result.meld).toBeLessThanOrEqual(11)

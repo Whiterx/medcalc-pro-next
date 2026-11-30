@@ -122,13 +122,13 @@ export default function MELDNaCalculator() {
             <div className="criterion-row"><span className="criterion-point">4</span><span><b>Натрий</b><small>{result.effectiveSodium === null ? "Не учитывался: базовый MELD ≤11" : result.effectiveSodium.toFixed(1) + " ммоль/л"}</small></span></div>
           </div>
           {result.adjustments.length > 0 && <div className="threshold-panel"><h3>Применённые ограничения</h3>{result.adjustments.map((item, index) => <p key={`${item.key}-${index}`}>{item.description}</p>)}</div>}
-          <p className="clinical-warning"><ShieldAlert size={14} /> MELD-Na не является диагнозом и не определяет самостоятельно прогноз конкретного пациента или приоритет трансплантации. Для решений используйте актуальную национальную систему и локальные правила; INR может быть искажён антикоагулянтами.</p>
+          <p className="clinical-warning"><ShieldAlert size={14} /> MELD-Na не является диагнозом и не определяет самостоятельно прогноз конкретного пациента или приоритет трансплантации. Для трансплантационного листа ожидания используйте актуальную национальную/региональную модель (в Eurotransplant — reMELD-Na) и правила центра; этот результат не является текущим allocation score. INR может быть искажён антикоагулянтами.</p>
         </section>
       )}
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{MELD_NA_REFERENCE.title}</h2><p>{MELD_NA_REFERENCE.originalSource}</p></div>
         <a href={MELD_NA_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
-        <small>{MELD_NA_REFERENCE.formulaSource} · <a href={MELD_NA_REFERENCE.formulaUrl} target="_blank" rel="noreferrer">Формулы MELD/MELD-Na ↗</a><br />{MELD_NA_REFERENCE.currentPolicySource} · <a href={MELD_NA_REFERENCE.currentPolicyUrl} target="_blank" rel="noreferrer">Актуальный калькулятор OPTN ↗</a> Проверено: {MELD_NA_REFERENCE.accessed}.</small>
+        <small>{MELD_NA_REFERENCE.formulaSource} · <a href={MELD_NA_REFERENCE.formulaUrl} target="_blank" rel="noreferrer">Формулы MELD/MELD-Na ↗</a><br />{MELD_NA_REFERENCE.russianGuidelineSource} · <a href={MELD_NA_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">Открыть КР РФ ↗</a><br />{MELD_NA_REFERENCE.currentPolicySource} · <a href={MELD_NA_REFERENCE.currentPolicyUrl} target="_blank" rel="noreferrer">Актуальный калькулятор OPTN ↗</a> Проверено: {MELD_NA_REFERENCE.accessed}.</small>
       </section>
       <p className="calculator-disclaimer">Инструмент поддержки врача для расчёта исторической версии MELD-Na. Не является текущим allocation score и не заменяет клиническую оценку или актуальные правила распределения органов.</p>
     </main>
