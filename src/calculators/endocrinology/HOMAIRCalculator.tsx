@@ -103,29 +103,29 @@ export default function HOMAIRCalculator() {
           </div>
           <div className="threshold-panel">
             <h3>Важно об интерпретации</h3>
-            <p>Универсального диагностического порога <b>не существует</b>.</p>
-            <p>Результат зависит от популяции, возраста и метода определения инсулина.</p>
-            <p>Не использовать как самостоятельный диагноз инсулинорезистентности или диабета.</p>
+            <p>Универсального диагностического порога HOMA-IR для всех пациентов <b>не существует</b>.</p>
+            <p>КР РФ по НАЖБП 2024 (ID 748_2) указывает <b>≥2,5</b> как признак инсулинорезистентности именно в контексте НАЖБП (УУР C, УДД 5); при явном сахарном диабете диагностическая ценность индекса снижена.</p>
+            <p>Этот порог не является универсальным. Калькулятор намеренно не присваивает автоматическую категорию и не использует результат как самостоятельный диагноз.</p>
           </div>
         </aside>
       </div>
 
       {result && (
         <section className="result-panel" aria-live="polite">
-          <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className="risk-tag risk-moderate">Числовой индекс</span></div>
+          <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className="risk-tag">Числовой индекс</span></div>
           <div className="score-display"><strong>{result.value.toFixed(2)}</strong><span>HOMA1-IR</span></div>
           <p className="result-summary">{result.formula}</p>
           <div className="result-breakdown">
             <p>Глюкоза натощак: <b>{result.glucoseContribution} ммоль/л</b></p>
             <p>Инсулин натощак: <b>{result.insulinContribution} мкЕд/мл</b></p>
           </div>
-          <p className="clinical-warning">Числовой результат не имеет универсального порога, позволяющего самостоятельно подтвердить или исключить инсулинорезистентность. Интерпретируйте его только в контексте популяционных референсов и метода анализа.</p>
+          <p className="clinical-warning">Числовой результат не имеет универсального порога, позволяющего самостоятельно подтвердить или исключить инсулинорезистентность. КР РФ по НАЖБП 2024 приводит ≥2,5 только для соответствующего клинического контекста; при явном СД диагностическая ценность снижена. Интерпретируйте индекс с учётом популяции и метода анализа.</p>
         </section>
       )}
 
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{HOMA_IR_REFERENCE.title}</h2><p>{HOMA_IR_REFERENCE.guideline} · {HOMA_IR_REFERENCE.section}</p></div>
-        <a href={HOMA_IR_REFERENCE.url} target="_blank" rel="noreferrer">Оригинальная публикация ↗</a> · <a href={HOMA_IR_REFERENCE.limitationsUrl} target="_blank" rel="noreferrer">Ограничения метода ↗</a>
+        <a href={HOMA_IR_REFERENCE.url} target="_blank" rel="noreferrer">Оригинальная публикация ↗</a> · <a href={HOMA_IR_REFERENCE.limitationsUrl} target="_blank" rel="noreferrer">Ограничения метода ↗</a> · <a href={HOMA_IR_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР РФ по НАЖБП 2024 ↗</a> · <a href={HOMA_IR_REFERENCE.russianGuidelinePdfUrl} target="_blank" rel="noreferrer">PDF КР ↗</a>
         <small>Публикация: {HOMA_IR_REFERENCE.published}. Проверено: {HOMA_IR_REFERENCE.accessed}. {HOMA_IR_REFERENCE.notes[3]}</small>
       </section>
       <p className="calculator-disclaimer">Инструмент поддержки врача для расчёта суррогатного индекса HOMA1-IR. Не устанавливает диагноз и не заменяет клиническую оценку.</p>

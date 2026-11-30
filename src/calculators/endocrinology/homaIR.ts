@@ -31,7 +31,7 @@ export function calculateHOMA1IR(input: HOMAIRInput): HOMAIRResult {
   }
 
   const value = (input.fastingGlucoseMmolL * input.fastingInsulinMicroIUml) / 22.5
-  if (!Number.isFinite(value)) throw new Error('Не удалось рассчитать HOMA1-IR: проверьте исходные значения.')
+  if (!Number.isFinite(value) || value <= 0) throw new Error('Не удалось рассчитать HOMA1-IR: проверьте исходные значения.')
   return {
     value,
     formula: '(глюкоза натощак, ммоль/л × инсулин натощак, мкЕд/мл) / 22,5',

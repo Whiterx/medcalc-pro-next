@@ -49,6 +49,11 @@ describe('calculateHOMA1IR — original HOMA1 approximation', () => {
     expect(calc({ fastingInsulinMicroIUml: 1001 }).value).toBeGreaterThan(0)
   })
 
+  it('rejects arithmetic underflow and overflow in the calculated index', () => {
+    expect(() => calc({ fastingGlucoseMmolL: Number.MIN_VALUE, fastingInsulinMicroIUml: Number.MIN_VALUE })).toThrow()
+    expect(() => calc({ fastingGlucoseMmolL: Number.MAX_VALUE, fastingInsulinMicroIUml: Number.MAX_VALUE })).toThrow()
+  })
+
   it('rejects zero, negative and non-finite insulin values', () => {
     expect(() => calc({ fastingInsulinMicroIUml: 0 })).toThrow()
     expect(() => calc({ fastingInsulinMicroIUml: -1 })).toThrow()
