@@ -634,3 +634,88 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
 :root[data-theme="dark"] .custom-check { border-color:#60758d; }
 :root[data-theme="dark"] .confusion-option:has(input:checked) { background:#183d48; border-color:#2a8e8a; }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; scroll-behavior:auto !important; } }
+
+
+/* Clinical Pro: theme access and dark surfaces across the full calculator catalog */
+.global-theme-toggle {
+  position:fixed;
+  z-index:80;
+  top:76px;
+  right:max(18px,calc((100vw - 1180px)/2 + 48px));
+}
+:root[data-theme="dark"] .calculator-panel,
+:root[data-theme="dark"] .info-panel,
+:root[data-theme="dark"] .threshold-panel,
+:root[data-theme="dark"] .result-panel,
+:root[data-theme="dark"] .reference-panel,
+:root[data-theme="dark"] .converter-panel {
+  color:var(--mc-ink);
+  background:var(--mc-surface);
+  border-color:var(--mc-line);
+  box-shadow:var(--mc-shadow);
+}
+:root[data-theme="dark"] .calc-field input,
+:root[data-theme="dark"] .calc-field select,
+:root[data-theme="dark"] .calc-field textarea,
+:root[data-theme="dark"] .converter-cell input {
+  color:var(--mc-ink);
+  background:var(--mc-surface-soft);
+  border-color:var(--mc-line);
+}
+:root[data-theme="dark"] .check-field,
+:root[data-theme="dark"] .confusion-option,
+:root[data-theme="dark"] .sofa-drugs,
+:root[data-theme="dark"] .care-context,
+:root[data-theme="dark"] .converter-footnote,
+:root[data-theme="dark"] .converter-row:nth-child(even) {
+  color:var(--mc-ink);
+  background:var(--mc-surface-soft);
+  border-color:var(--mc-line);
+}
+:root[data-theme="dark"] .calculator-panel h2,
+:root[data-theme="dark"] .calculator-panel h3,
+:root[data-theme="dark"] .calculator-aside h2,
+:root[data-theme="dark"] .calculator-aside h3,
+:root[data-theme="dark"] .result-panel h2,
+:root[data-theme="dark"] .result-panel h3,
+:root[data-theme="dark"] .converter-name b,
+:root[data-theme="dark"] .result-columns h3 {
+  color:var(--mc-ink);
+}
+:root[data-theme="dark"] .field-hint,
+:root[data-theme="dark"] .privacy-note,
+:root[data-theme="dark"] .result-summary,
+:root[data-theme="dark"] .result-columns p,
+:root[data-theme="dark"] .converter-name small,
+:root[data-theme="dark"] .converter-note p,
+:root[data-theme="dark"] .converter-cell span {
+  color:var(--mc-muted);
+}
+:root[data-theme="dark"] .calculator-topline,
+:root[data-theme="dark"] .criteria-list,
+:root[data-theme="dark"] .criterion-row,
+:root[data-theme="dark"] .sofa-section,
+:root[data-theme="dark"] .news2-section {
+  border-color:var(--mc-line);
+}
+:root[data-theme="dark"] .reset-button,
+:root[data-theme="dark"] .recent-clear,
+:root[data-theme="dark"] .search-clear {
+  color:var(--mc-ink);
+  background:var(--mc-surface-soft);
+  border-color:var(--mc-line);
+}
+:root[data-theme="dark"] .result-actions-dock {
+  color:var(--mc-ink);
+  background:var(--mc-surface);
+  border-color:var(--mc-line);
+}
+:root[data-theme="dark"] .result-actions-dock > div b { color:var(--mc-ink); }
+:root[data-theme="dark"] .result-actions-dock > div span { color:var(--mc-muted); }
+@media(max-width:700px) {
+  .global-theme-toggle {
+    top:74px;
+    right:max(14px,var(--tg-content-safe-area-inset-right,14px));
+  }
+}
+@media print { .global-theme-toggle { display:none !important; } }
