@@ -72,11 +72,11 @@ export default function QTCCalculator() {
           <div className="field-grid">
             <label className="calc-field">
               <span>Интервал QT <small>мс</small></span>
-              <input type="number" min="100" max="1000" step="0.1" inputMode="decimal" placeholder="Например, 400" value={values.qtMs} onChange={(event) => updateField('qtMs', event.target.value)} />
+              <input type="number" min="0.01" step="0.1" inputMode="decimal" placeholder="Например, 400" value={values.qtMs} onChange={(event) => updateField('qtMs', event.target.value)} />
             </label>
             <label className="calc-field">
               <span>Интервал RR <small>мс</small></span>
-              <input type="number" min="200" max="3000" step="0.1" inputMode="decimal" placeholder="Например, 1000" value={values.rrMs} onChange={(event) => updateField('rrMs', event.target.value)} />
+              <input type="number" min="0.01" step="0.1" inputMode="decimal" placeholder="Например, 1000" value={values.rrMs} onChange={(event) => updateField('rrMs', event.target.value)} />
             </label>
           </div>
 
@@ -151,7 +151,7 @@ export default function QTCCalculator() {
         <a href={QTC_REFERENCE.url} target="_blank" rel="noreferrer">Открыть источник ↗</a>
         <small>Проверено: {QTC_REFERENCE.accessed}. {QTC_REFERENCE.notes[3]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет визуальную проверку ЭКГ и клиническую оценку.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача. Не заменяет ручную проверку измерения ЭКГ, оценку электролитов, лекарств и клинического контекста.</p>
     </main>
   )
 }
