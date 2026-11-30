@@ -80,7 +80,7 @@ export function calculateHuntHessWFNS(input: HuntHessWFNSInput): HuntHessWFNSRes
     classifiable = wfnsGrade !== null
   }
 
-  const wfnsLabel = classifiable && wfnsGrade !== null ? \`WFNS \${['I', 'II', 'III', 'IV', 'V'][wfnsGrade - 1]}\` : 'WFNS: категория не определяется'
+  const wfnsLabel = classifiable && wfnsGrade !== null ? 'WFNS ' + ['I', 'II', 'III', 'IV', 'V'][wfnsGrade - 1] : 'WFNS: категория не определяется'
   if (classifiable && wfnsGrade !== null) {
     wfnsDescription = wfnsGrade === 1 ? 'GCS 15, грубый очаговый неврологический дефицит (афазия, гемипарез/гемиплегия) отсутствует.'
       : wfnsGrade === 2 ? 'GCS 13–14, грубый очаговый неврологический дефицит (афазия, гемипарез/гемиплегия) отсутствует.'
