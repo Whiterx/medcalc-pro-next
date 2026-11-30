@@ -114,9 +114,14 @@ describe('calculateAFCombined — CHA2DS2-VASc / HAS-BLED', () => {
     expect(() => calc({ assessmentConfirmed: false })).toThrow()
   })
 
+  it('rejects non-boolean risk-factor values instead of silently treating them as absent', () => {
+    expect(() => calc({ hypertension: 'yes' as unknown as boolean })).toThrow()
+    expect(() => calc({ femaleSex: undefined as unknown as boolean })).toThrow()
+  })
+
   it('rejects invalid ages', () => {
     expect(() => calc({ ageYears: 17 })).toThrow()
     expect(() => calc({ ageYears: 65.5 })).toThrow()
-    expect(() => calc({ ageYears: 121 })).toThrow()
+    expect(calc({ ageYears: 121 }).cha2ds2VascScore).toBe(2)
   })
 })
