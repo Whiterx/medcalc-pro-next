@@ -775,3 +775,33 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
 @media(max-width:700px) {
   .global-theme-toggle { top:12px; right:max(12px,var(--tg-content-safe-area-inset-right,12px)); }
 }
+
+
+/* Follow-up: keep the global theme control clear of calculator navigation */
+.global-theme-toggle { top:84px; right:max(18px,calc((100vw - 1180px)/2 + 48px)); }
+:root[data-theme="dark"] .nihss-item {
+  color:var(--mc-ink);
+  background:var(--mc-surface-soft);
+  border-color:var(--mc-line);
+}
+:root[data-theme="dark"] .nihss-item .calc-field > span,
+:root[data-theme="dark"] .nihss-item .calc-field > b { color:var(--mc-ink); }
+:root[data-theme="dark"] .nihss-reason { border-top-color:var(--mc-line); }
+:root[data-theme="dark"] .result-breakdown {
+  color:var(--mc-muted);
+  border-color:var(--mc-line);
+}
+:root[data-theme="dark"] .result-breakdown p,
+:root[data-theme="dark"] .result-breakdown b { color:var(--mc-ink); }
+:root[data-theme="dark"] .form-check:hover,
+:root[data-theme="dark"] .check-field:hover { border-color:#47647f; }
+:root[data-theme="dark"] .form-check:has(input:checked) {
+  background:#183847;
+  border-color:#287e83;
+}
+@media(max-width:700px) {
+  .global-theme-toggle {
+    top:74px;
+    right:max(14px,var(--tg-content-safe-area-inset-right,14px));
+  }
+}
