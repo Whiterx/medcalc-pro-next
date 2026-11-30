@@ -36,7 +36,7 @@ describe('calculateBMI — adult BMI', () => {
 
   it('rejects arithmetic underflow and overflow for BMI and reference weight range', () => {
     expect(() => calculateBMI({ heightCm: Number.MAX_VALUE, weightKg: 70 })).toThrow()
-    expect(() => calculateBMI({ heightCm: 1e155, weightKg: 1 })).toThrow()
+    expect(() => calculateBMI({ heightCm: 1e156, weightKg: 1 })).toThrow()
     expect(() => calculateBMI({ heightCm: 1e150, weightKg: Number.MIN_VALUE })).toThrow()
   })
 
