@@ -15,6 +15,9 @@ export interface EGFRResult {
 }
 
 export function calculateEGFR2021(input: EGFRInput): EGFRResult {
+  if (!input || typeof input !== 'object') {
+    throw new Error('Укажите возраст, пол и лабораторный креатинин.')
+  }
   if (!Number.isInteger(input.ageYears) || input.ageYears < 18) {
     throw new Error('Возраст должен быть целым числом не менее 18 лет.')
   }
@@ -38,6 +41,10 @@ export function calculateEGFR2021(input: EGFRInput): EGFRResult {
     Math.pow(0.9938, input.ageYears) *
     sexFactor
 
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new Error('Не удалось получить конечное положительное значение СКФ. Проверьте исходные данные.')
+  }
+
   const { category, categoryLabel } = classifyEGFRCategory(value)
   return { value, creatinineMgDl, category, categoryLabel }
 }
@@ -49,7 +56,7 @@ export function classifyEGFRCategory(value: number): Pick<EGFRResult, 'category'
   if (value >= 90) return { category: 'G1', categoryLabel: 'G1 — нормальная или высокая расчётная СКФ' }
   if (value >= 60) return { category: 'G2', categoryLabel: 'G2 — незначительно сниженная расчётная СКФ' }
   if (value >= 45) return { category: 'G3a', categoryLabel: 'G3a — умеренно сниженная расчётная СКФ' }
-  if (value >= 30) return { category: 'G3b', categoryLabel: 'G3b — умеренно и значительно сниженная расчётная СКФ' }
+  if (value >= 30) return { category: 'G3b', categoryLabel: 'G3b — значительно сниженная расчётная СКФ' }
   if (value >= 15) return { category: 'G4', categoryLabel: 'G4 — резко сниженная расчётная СКФ' }
   return { category: 'G5', categoryLabel: 'G5 — почечная недостаточность по категории СКФ' }
 }
