@@ -128,7 +128,7 @@ export default function ChildPughCalculator() {
       )}
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИКИ И МЕТОДИКА</span><h2>{CHILD_PUGH_REFERENCE.title}</h2><p>{CHILD_PUGH_REFERENCE.originalSource}</p></div>
-        <a href={CHILD_PUGH_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2025 ↗</a>
+        <a href={CHILD_PUGH_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2025 ↗</a> · <a href={CHILD_PUGH_REFERENCE.russianGuidelinePdfUrl} target="_blank" rel="noreferrer">PDF документа ↗</a>
         <small>{CHILD_PUGH_REFERENCE.supportingSource} · <a href={CHILD_PUGH_REFERENCE.supportingUrl} target="_blank" rel="noreferrer">Методика расчёта ↗</a> Проверено: {CHILD_PUGH_REFERENCE.accessed}. {CHILD_PUGH_REFERENCE.notes[1]}<br />{CHILD_PUGH_REFERENCE.notes[2]}</small>
       </section>
       <p className="calculator-disclaimer">Инструмент поддержки врача для классификации Child–Pugh у взрослых с циррозом печени. Не заменяет клиническую оценку и локальные протоколы.</p>
