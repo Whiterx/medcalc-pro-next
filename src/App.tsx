@@ -1,4 +1,5 @@
 import { Activity, ArrowRight, Calculator, Search, ShieldCheck, Smartphone } from 'lucide-react'
+import ThemeToggle from './components/ThemeToggle'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { getTelegramWebApp, initializeTelegramWebApp } from './platform/telegram'
@@ -173,7 +174,7 @@ function HomePage() {
           <span className="brand-mark"><Activity size={21} /></span>
           <span>MediCalc <b>Pro</b></span>
         </a>
-        <span className="version-label">NEXT · PREVIEW</span>
+        <div className="topbar-actions"><span className="version-label">CLINICAL TOOLS</span><ThemeToggle /></div>
       </header>
       <section className="hero" id="home">
         <div className="hero-copy">

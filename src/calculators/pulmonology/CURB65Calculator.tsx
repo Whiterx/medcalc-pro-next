@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowLeft, BookOpen, RotateCcw, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import ThemeToggle from '../../components/ThemeToggle'
 import { calculateCURB65, type CURB65Input, type CURB65Result } from './curb65'
 import { CURB65_REFERENCE } from './curb65.reference'
 
@@ -69,8 +70,8 @@ export default function CURB65Calculator() {
   return (
     <main className="app-shell calculator-shell">
       <div className="calculator-topline">
-        <Link className="back-link" to="/"><ArrowLeft size={16} /> Все калькуляторы</Link>
-        <span className="version-label">ПУЛЬМОНОЛОГИЯ · CURB-65</span>
+        <Link className="back-link" to="/"><ArrowLeft size={16} /> Каталог инструментов</Link>
+        <div className="topbar-actions"><span className="version-label">ПУЛЬМОНОЛОГИЯ · CURB-65</span><ThemeToggle /></div>
       </div>
 
       <section className="calculator-heading">
@@ -162,7 +163,7 @@ export default function CURB65Calculator() {
         <a href={CURB65_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a><a href={CURB65_REFERENCE.url} target="_blank" rel="noreferrer">NICE NG250 2025 ↗</a><a href={CURB65_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Исходное исследование CURB-65 ↗</a>
         <small>Версия источника: {CURB65_REFERENCE.published}. Проверено: {CURB65_REFERENCE.accessed}. {CURB65_REFERENCE.notes[0]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Результат предназначен для поддержки обучения и не является самостоятельным основанием для выбора места лечения.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки клинической оценки. Результат следует интерпретировать с учётом клинической картины, сопутствующих состояний и локальных протоколов; он не заменяет профессиональное решение врача.</p>
     </main>
   )
 }
