@@ -35,11 +35,14 @@ export interface AFCombinedResult {
 }
 
 export function calculateAFCombined(input: AFCombinedInput): AFCombinedResult {
+  if (!input || typeof input !== 'object') throw new Error('Заполните возраст и оцените все критерии обеих шкал.')
+  const booleanKeys: (keyof AFCombinedInput)[] = ['heartFailure', 'hypertension', 'diabetes', 'priorStrokeTIAOrEmbolism', 'vascularDisease', 'femaleSex', 'uncontrolledSystolicBPOver160', 'abnormalRenalFunction', 'abnormalLiverFunction', 'priorStrokeForBleedingScore', 'bleedingHistoryOrPredisposition', 'labileINR', 'bleedingRiskDrugs', 'excessiveAlcohol', 'assessmentConfirmed']
+  if (booleanKeys.some((key) => typeof input[key] !== 'boolean')) throw new Error('Все критерии должны иметь явное значение Да/Нет.')
   if (!input.assessmentConfirmed) {
     throw new Error('Подтвердите, что все факторы обеих шкал оценены; неотмеченные признаки действительно отсутствуют.')
   }
-  if (!Number.isInteger(input.ageYears) || input.ageYears < 18 || input.ageYears > 120) {
-    throw new Error('Возраст должен быть целым числом от 18 до 120 лет.')
+  if (!Number.isInteger(input.ageYears) || input.ageYears < 18) {
+    throw new Error('Возраст должен быть целым числом не менее 18 лет.')
   }
 
   const ageChaPoints = input.ageYears >= 75 ? 2 : input.ageYears >= 65 ? 1 : 0
