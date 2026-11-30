@@ -77,6 +77,7 @@ export default function LabUnitConverter() {
         <h3>Важное различие: мочевина и BUN</h3>
         <p>Мочевина и BUN — не одно и то же. BUN отражает массу азота в составе мочевины. Поэтому коэффициенты пересчёта отличаются: мочевина (ммоль/л) × 6,0 = мочевина (мг/дл); мочевина (ммоль/л) × 2,8 = BUN (мг/дл).</p>
         <p>Результат отображается с округлением до четырёх значащих цифр; исходное введённое значение сохраняется без изменения. Коэффициенты являются общепринятыми приближёнными коэффициентами пересчёта, а не способом стандартизации разных лабораторных методов. Для клинических решений сверяйте единицы, метод и референсный диапазон с оригинальным лабораторным бланком.</p>
+        <p>Источники коэффициентов: <a href="https://www.mayocliniclabs.com/order-tests/si-unit-conversion.html" target="_blank" rel="noreferrer">Mayo Clinic Laboratories</a>, <a href="https://wwwn.cdc.gov/Nchs/Data/NHANES/Public/2021/DataFiles/BIOPRO_L.htm" target="_blank" rel="noreferrer">CDC/NHANES</a>, <a href="https://www.ukkidney.org/sites/renal.org/files/App%20J_2.pdf" target="_blank" rel="noreferrer">UK Kidney Registry</a>.</p>
       </section>
       <p className="calculator-disclaimer">Конвертер выполняет только арифметическое преобразование единиц и не интерпретирует лабораторные результаты.</p>
     </main>
