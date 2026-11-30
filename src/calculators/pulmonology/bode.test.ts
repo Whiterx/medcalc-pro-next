@@ -59,6 +59,10 @@ describe('calculateBODE', () => {
     expect(withValues({ sixMinuteWalkMeters: 1200 }).components[1].points).toBe(0)
   })
 
+  it('rejects a missing input object', () => {
+    expect(() => calculateBODE(null as unknown as BODEInput)).toThrow('Заполните все четыре показателя BODE.')
+  })
+
   it('rejects invalid physiological values and mMRC outside 0–4', () => {
     expect(() => withValues({ fev1Percent: 0 })).toThrow()
     expect(() => withValues({ fev1Percent: Number.NaN })).toThrow()

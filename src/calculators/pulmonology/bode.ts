@@ -21,6 +21,7 @@ export interface BODEResult {
 }
 
 export function calculateBODE(input: BODEInput): BODEResult {
+  if (!input || typeof input !== 'object') throw new Error('Заполните все четыре показателя BODE.')
   const { fev1Percent, sixMinuteWalkMeters, mmrc, bmi } = input
   if (!Number.isFinite(fev1Percent) || fev1Percent <= 0) {
     throw new Error('ОФВ₁ должен быть конечным числом больше 0% от должного.')

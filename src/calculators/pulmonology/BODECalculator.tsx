@@ -125,7 +125,7 @@ export default function BODECalculator() {
 
       {result && (
         <section className="result-panel" aria-live="polite">
-          <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className="risk-tag risk-low">{result.quartileLabel}</span></div>
+          <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className={`risk-tag ${result.quartile === 1 ? "risk-low" : result.quartile === 4 ? "risk-high" : "risk-moderate"}`}>{result.quartileLabel}</span></div>
           <div className="score-display"><strong>{result.score}</strong><span>из 10 баллов</span></div>
           <div className="result-breakdown">
             {result.components.map((component) => <p key={component.key}>{component.label}: <b>{component.points} балл.</b> <span>({component.explanation})</span></p>)}
@@ -136,8 +136,8 @@ export default function BODECalculator() {
 
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{BODE_REFERENCE.title}</h2><p>{BODE_REFERENCE.guideline} · {BODE_REFERENCE.section}</p></div>
-        <a href={BODE_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a> · <a href={BODE_REFERENCE.url} target="_blank" rel="noreferrer">Оригинальная публикация ↗</a>
-        <small>Публикация: {BODE_REFERENCE.published}. Проверено: {BODE_REFERENCE.accessed}. {BODE_REFERENCE.notes[4]}</small>
+        <a href={BODE_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a> · <a href={BODE_REFERENCE.russianGuidelinePdfUrl} target="_blank" rel="noreferrer">PDF КР ↗</a> · <a href={BODE_REFERENCE.url} target="_blank" rel="noreferrer">Оригинальная публикация ↗</a>
+        <small>Публикация: {BODE_REFERENCE.published}. Проверено: {BODE_REFERENCE.accessed}. {BODE_REFERENCE.notes[4]} {BODE_REFERENCE.notes[6]}</small>
       </section>
       <p className="calculator-disclaimer">Инструмент поддержки врача для прогностической оценки ХОБЛ. Не является диагностическим критерием и не заменяет клиническую оценку.</p>
     </main>
