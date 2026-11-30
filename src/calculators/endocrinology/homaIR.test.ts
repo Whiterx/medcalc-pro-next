@@ -24,22 +24,34 @@ describe('calculateHOMA1IR — original HOMA1 approximation', () => {
     expect(result).not.toHaveProperty('riskCategory')
   })
 
+  it('rejects missing input and non-boolean confirmations', () => {
+    expect(() => calculateHOMA1IR(undefined as unknown as HOMAIRInput)).toThrow()
+    expect(() => calc({ fastingSamplesConfirmed: 'yes' as unknown as boolean })).toThrow()
+    expect(() => calc({ noExogenousInsulin: 1 as unknown as boolean })).toThrow()
+  })
+
   it('requires confirmation of fasting samples and no exogenous insulin', () => {
     expect(() => calc({ fastingSamplesConfirmed: false })).toThrow()
     expect(() => calc({ noExogenousInsulin: false })).toThrow()
   })
 
-  it('rejects zero, negative, non-finite, and out-of-range glucose values', () => {
+  it('accepts finite positive glucose values above the former arbitrary cap', () => {
+    expect(calc({ fastingGlucoseMmolL: 61 }).value).toBeGreaterThan(0)
+  })
+
+  it('rejects zero, negative and non-finite glucose values', () => {
     expect(() => calc({ fastingGlucoseMmolL: 0 })).toThrow()
     expect(() => calc({ fastingGlucoseMmolL: -1 })).toThrow()
-    expect(() => calc({ fastingGlucoseMmolL: 61 })).toThrow()
     expect(() => calc({ fastingGlucoseMmolL: Number.NaN })).toThrow()
   })
 
-  it('rejects zero, negative, non-finite, and out-of-range insulin values', () => {
+  it('accepts finite positive insulin values above the former arbitrary cap', () => {
+    expect(calc({ fastingInsulinMicroIUml: 1001 }).value).toBeGreaterThan(0)
+  })
+
+  it('rejects zero, negative and non-finite insulin values', () => {
     expect(() => calc({ fastingInsulinMicroIUml: 0 })).toThrow()
     expect(() => calc({ fastingInsulinMicroIUml: -1 })).toThrow()
-    expect(() => calc({ fastingInsulinMicroIUml: 1001 })).toThrow()
     expect(() => calc({ fastingInsulinMicroIUml: Number.POSITIVE_INFINITY })).toThrow()
   })
 })
