@@ -9,6 +9,12 @@ describe('calculateEGFR2021', () => {
     expect(result.category).toBe('G1')
   })
 
+  it('matches the independent female reference value for SCr 1 mg/dL at age 40', () => {
+    const result = calculateEGFR2021({ ageYears: 40, sex: 'female', creatinineUmolL: 88.4 })
+    expect(result.value).toBeCloseTo(73.0375508, 6)
+    expect(result.creatinineMgDl).toBeCloseTo(1, 10)
+  })
+
   it('applies the female kappa, alpha and sex factor', () => {
     const result = calculateEGFR2021({ ageYears: 40, sex: 'female', creatinineUmolL: 88.4 })
     expect(result.creatinineMgDl).toBeCloseTo(1, 10)
@@ -32,6 +38,12 @@ describe('calculateEGFR2021', () => {
   it('rejects invalid values for category classification', () => {
     expect(() => classifyEGFRCategory(Number.NaN)).toThrow()
     expect(() => classifyEGFRCategory(-1)).toThrow()
+  })
+
+  it('rejects missing input and values that underflow or overflow the equation', () => {
+    expect(() => calculateEGFR2021(null as unknown as Parameters<typeof calculateEGFR2021>[0])).toThrow()
+    expect(() => calculateEGFR2021({ ageYears: 40, sex: 'male', creatinineUmolL: Number.MIN_VALUE })).toThrow()
+    expect(() => calculateEGFR2021({ ageYears: Number.MAX_SAFE_INTEGER, sex: 'male', creatinineUmolL: 88.4 })).toThrow()
   })
 
   it('rejects invalid ages', () => {
