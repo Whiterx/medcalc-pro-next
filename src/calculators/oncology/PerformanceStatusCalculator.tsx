@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { calculatePerformanceStatus, ECOG_LABELS, KARNOFSKY_LABELS, type PerformanceStatusResult } from './performanceStatus'
 import { PERFORMANCE_STATUS_REFERENCE } from './performanceStatus.reference'
 
-const initialValues = { ecog: '', karnofsky: '' }
+const initialValues = { assessmentContext: '', ecog: '', karnofsky: '' }
 
 export default function PerformanceStatusCalculator() {
   const [values, setValues] = useState(initialValues)
@@ -25,6 +25,7 @@ export default function PerformanceStatusCalculator() {
     event.preventDefault()
     try {
       setResult(calculatePerformanceStatus({
+        assessmentContext: values.assessmentContext,
         ecog: values.ecog === '' ? null : Number(values.ecog),
         karnofsky: values.karnofsky === '' ? null : Number(values.karnofsky),
       }))
@@ -48,25 +49,33 @@ export default function PerformanceStatusCalculator() {
       </section>
       <div className="calculator-layout">
         <form className="calculator-panel" onSubmit={handleCalculate}>
+          <label className="calc-field field-full">
+            <span>Контекст оценки</span>
+            <select required value={values.assessmentContext} onChange={(event) => updateField('assessmentContext', event.target.value)}>
+              <option value="">Выберите контекст</option>
+              <option value="current">Текущий статус живого пациента</option>
+              <option value="retrospective-death">Ретроспективная регистрация смерти</option>
+            </select>
+          </label>
           <div className="panel-heading"><div><span className="panel-kicker">ШКАЛА 1</span><h2>ECOG Performance Status</h2></div><span className="points-label">0–5</span></div>
           <label className="calc-field field-full">
             <span>Функциональный статус ECOG</span>
-            <select value={values.ecog} onChange={(event) => updateField('ecog', event.target.value)}>
+            <select disabled={!values.assessmentContext} value={values.ecog} onChange={(event) => updateField('ecog', event.target.value)}>
               <option value="">Не оценивать ECOG</option>
-              {Object.entries(ECOG_LABELS).map(([score, label]) => <option key={score} value={score}>{score} — {label}</option>)}
+              {Object.entries(ECOG_LABELS).map(([score, label]) => <option key={score} value={score} disabled={values.assessmentContext === 'current' ? Number(score) === 5 : values.assessmentContext === 'retrospective-death' ? Number(score) !== 5 : false}>{score} — {label}</option>)}
             </select>
           </label>
           <div className="news2-section">
             <div className="panel-heading panel-subheading"><div><span className="panel-kicker">ШКАЛА 2</span><h2>Karnofsky Performance Status</h2></div><span className="points-label">0–100%</span></div>
             <label className="calc-field field-full">
               <span>Функциональный статус Karnofsky</span>
-              <select value={values.karnofsky} onChange={(event) => updateField('karnofsky', event.target.value)}>
+              <select disabled={!values.assessmentContext} value={values.karnofsky} onChange={(event) => updateField('karnofsky', event.target.value)}>
                 <option value="">Не оценивать Karnofsky</option>
-                {Object.entries(KARNOFSKY_LABELS).sort(([a], [b]) => Number(b) - Number(a)).map(([score, label]) => <option key={score} value={score}>{score}% — {label}</option>)}
+                {Object.entries(KARNOFSKY_LABELS).sort(([a], [b]) => Number(b) - Number(a)).map(([score, label]) => <option key={score} value={score} disabled={values.assessmentContext === 'current' ? Number(score) === 0 : values.assessmentContext === 'retrospective-death' ? Number(score) !== 0 : false}>{score}% — {label}</option>)}
               </select>
             </label>
           </div>
-          <p className="field-hint">Можно рассчитать одну шкалу или обе. Выбирайте значения по непосредственной клинической оценке, а не путём автоматического перевода между шкалами.</p>
+          <p className="field-hint">Можно рассчитать одну шкалу или обе. Выбирайте значения по непосредственной клинической оценке, а не путём автоматического перевода между шкалами. ECOG 5 и Karnofsky 0 доступны только при ретроспективной регистрации смерти.</p>
           {error && <p className="form-error" role="alert">{error}</p>}
           <div className="calculator-actions">
             <button className="primary-button" type="submit">Рассчитать статус</button>
@@ -81,7 +90,7 @@ export default function PerformanceStatusCalculator() {
       </div>
       {result && (
         <section className="result-panel" aria-live="polite">
-          <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ ОЦЕНКИ</span><span className="risk-tag risk-moderate">Performance status</span></div>
+          <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ ОЦЕНКИ</span><span className="risk-tag risk-moderate">{result.assessmentContext === "current" ? "Текущий статус" : "Ретроспективная регистрация смерти"}</span></div>
           {result.ecog && (
             <div className="result-summary"><b>ECOG {result.ecog.score}</b><p>{result.ecog.label}</p></div>
           )}
@@ -96,7 +105,7 @@ export default function PerformanceStatusCalculator() {
         <a href={PERFORMANCE_STATUS_REFERENCE.scaleUrl} target="_blank" rel="noreferrer">Открыть шкалы ECOG-ACRIN ↗</a>
         <small>{PERFORMANCE_STATUS_REFERENCE.karnofskySource} · <a href={PERFORMANCE_STATUS_REFERENCE.nciUrl} target="_blank" rel="noreferrer">Определение Karnofsky в NCI ↗</a> Проверено: {PERFORMANCE_STATUS_REFERENCE.accessed}.</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент для регистрации функционального статуса. Не заменяет клиническую оценку.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача для регистрации функционального статуса. Не заменяет клиническую оценку.</p>
     </main>
   )
 }
