@@ -51,7 +51,7 @@ export default function PerformanceStatusCalculator() {
         <form className="calculator-panel" onSubmit={handleCalculate}>
           <label className="calc-field field-full">
             <span>Контекст оценки</span>
-            <select required value={values.assessmentContext} onChange={(event) => updateField('assessmentContext', event.target.value)}>
+            <select required value={values.assessmentContext} onChange={(event) => { setValues((current) => ({ ...current, assessmentContext: event.target.value, ecog: '', karnofsky: '' })); setResult(null); setError('') }}>
               <option value="">Выберите контекст</option>
               <option value="current">Текущий статус живого пациента</option>
               <option value="retrospective-death">Ретроспективная регистрация смерти</option>
