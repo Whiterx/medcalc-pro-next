@@ -1,7 +1,7 @@
 export const BODE_REFERENCE = {
   title: 'BODE Index',
   guideline: 'Celli et al., New England Journal of Medicine, 2004',
-  russianGuideline: 'КР Минздрава РФ «Хроническая обструктивная болезнь лёгких», 2024, приложение Г4',
+  russianGuideline: 'КР Минздрава РФ «Хроническая обструктивная болезнь лёгких», ID 603_3 (2024), приложение Г4',
   russianGuidelineUrl: 'https://cr.minzdrav.gov.ru/view-cr/603_3',
   russianGuidelinePdfUrl: 'https://apicr.minzdrav.gov.ru/api.ashx?id=603_3&op=GetClinrecPdf',
   section: 'The Body-Mass Index, Airflow Obstruction, Dyspnea, and Exercise Capacity Index in COPD',
