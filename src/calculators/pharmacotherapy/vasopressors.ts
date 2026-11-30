@@ -91,3 +91,13 @@ export function calculateVasoactiveRate(input: VasoactiveInput): VasoactiveResul
     deliveredDoseUnit,
   }
 }
+
+
+/** Format clinical values without hiding small non-zero quantities through fixed-decimal rounding. */
+export function formatVasoactiveValue(value: number): string {
+  if (!Number.isFinite(value)) return '—'
+  return new Intl.NumberFormat('ru-RU', {
+    useGrouping: false,
+    maximumSignificantDigits: 8,
+  }).format(value)
+}

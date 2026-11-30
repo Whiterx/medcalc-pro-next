@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowLeft, BookOpen, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { calculateVasoactiveRate, createEmptyVasoactiveFormValues, type VasoactiveDrug, type VasoactiveResult } from './vasopressors'
+import { calculateVasoactiveRate, createEmptyVasoactiveFormValues, formatVasoactiveValue, type VasoactiveDrug, type VasoactiveResult } from './vasopressors'
 import { VASOPRESSORS_REFERENCE } from './vasopressors.reference'
 
 const initialValues = createEmptyVasoactiveFormValues()
@@ -114,8 +114,8 @@ export default function VasopressorsCalculator() {
       {result && (
         <section className="result-panel" aria-live="polite">
           <div className="result-topline"><span className="panel-kicker">РАСЧЁТНАЯ СКОРОСТЬ</span><span className="risk-tag risk-moderate">Проверьте независимо</span></div>
-          <div className="score-display"><strong>{result.infusionRateMlH.toFixed(2)}</strong><span>мл/ч</span></div>
-          <div className="result-summary"><b>{result.drugLabel}</b><p>Назначенная доза: {result.dose} {result.doseUnit}{result.weightKg !== null ? ` × ${result.weightKg} кг` : ''}.</p><p>Концентрация: {result.concentration.toFixed(3)} {result.concentrationUnit}.</p><p>Скорость: {result.infusionRateMlMin.toFixed(3)} мл/мин.</p></div>
+          <div className="score-display"><strong>{formatVasoactiveValue(result.infusionRateMlH)}</strong><span>мл/ч</span></div>
+          <div className="result-summary"><b>{result.drugLabel}</b><p>Назначенная доза: {formatVasoactiveValue(result.dose)} {result.doseUnit}{result.weightKg !== null ? ` × ${formatVasoactiveValue(result.weightKg)} кг` : ''}.</p><p>Концентрация: {formatVasoactiveValue(result.concentration)} {result.concentrationUnit}.</p><p>Скорость: {formatVasoactiveValue(result.infusionRateMlMin)} мл/мин.</p></div>
           <p className="clinical-warning"><ShieldAlert size={14} /> До подключения независимо проверьте расчёт, концентрацию и настройки инфузионного насоса по локальному протоколу. Это не рекомендация по выбору препарата или дозы.</p>
         </section>
       )}

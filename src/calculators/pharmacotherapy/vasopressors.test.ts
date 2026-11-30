@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculateVasoactiveRate, createEmptyVasoactiveFormValues } from './vasopressors'
+import { calculateVasoactiveRate, createEmptyVasoactiveFormValues, formatVasoactiveValue } from './vasopressors'
 
 describe('createEmptyVasoactiveFormValues', () => {
   it('clears dose, weight and concentration whenever a new drug is selected', () => {
@@ -11,6 +11,23 @@ describe('createEmptyVasoactiveFormValues', () => {
         concentration: '',
       })
     }
+  })
+})
+
+describe('formatVasoactiveValue', () => {
+  it('preserves small non-zero values instead of rounding them to zero', () => {
+    expect(formatVasoactiveValue(0.0001)).toBe('0,0001')
+    expect(formatVasoactiveValue(0.000006)).toBe('0,000006')
+  })
+
+  it('keeps useful precision for ordinary and large values', () => {
+    expect(formatVasoactiveValue(123.456789)).toBe('123,45679')
+    expect(formatVasoactiveValue(360)).toBe('360')
+  })
+
+  it('does not display non-finite values as clinical numbers', () => {
+    expect(formatVasoactiveValue(Number.NaN)).toBe('—')
+    expect(formatVasoactiveValue(Number.POSITIVE_INFINITY)).toBe('—')
   })
 })
 
