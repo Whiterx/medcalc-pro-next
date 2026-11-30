@@ -17,7 +17,7 @@ describe('calculateAlvarado', () => {
   it('applies the original weights and reaches the maximum of 10', () => {
     const result = calculateAlvarado({
       migration: true, anorexia: true, nauseaVomiting: true, rightLowerQuadrantTenderness: true,
-      reboundTenderness: true, elevatedTemperature: true, leukocytosis: true, leftShift: true,
+      reboundTenderness: true, elevatedTemperature: true, leukocytosis: true, leftShift: true, assessmentComplete: true,
     })
     expect(result.score).toBe(10)
     expect(result.maxScore).toBe(10)
