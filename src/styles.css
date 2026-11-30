@@ -897,3 +897,44 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
   .criterion-row small { font-size:12px; }
   .score-display strong { font-size:60px; }
 }
+
+
+/* Clinical Pro: readable supporting text, saved summaries and converter details */
+.search-count { font-size:13px; }
+.search-result-card span { font-size:11px; }
+.search-result-card b { font-size:14px; }
+.search-empty { font-size:14px; }
+.recent-heading p { font-size:13px; }
+.recent-clear { font-size:12px; }
+.recent-card span { font-size:11px; }
+.recent-card b { font-size:13px; }
+.saved-result-row b { font-size:13px; }
+.saved-result-row small,.saved-result-row em { font-size:12px; }
+.saved-result-row > strong { font-size:15px; }
+.risk-basket-card > span { font-size:12px; }
+.risk-basket-card > small,.risk-basket-card > time { font-size:12px; }
+.result-actions-dock > div b { font-size:14px; }
+.result-actions-dock > div span { font-size:12px; }
+.result-actions-dock > button { font-size:13px; }
+.result-actions-dock > small { font-size:12px; }
+.converter-name b { font-size:14px; }
+.converter-name small { font-size:12px; }
+.converter-cell input { font-size:15px; }
+.converter-cell span { font-size:12px; }
+.converter-error { font-size:12px; }
+.converter-footnote { font-size:12px; }
+.converter-note p { font-size:13px; }
+
+@media(max-width:620px) {
+  .search-count { font-size:13px; }
+  .search-result-card b { font-size:15px; }
+  .recent-card b { font-size:14px; }
+  .saved-result-row b { font-size:14px; }
+  .result-actions-dock > div b { font-size:14px; }
+  .result-actions-dock > div span { font-size:12px; }
+  .result-actions-dock > button { font-size:13px; }
+  .converter-name b { font-size:14px; }
+  .converter-name small { font-size:12px; }
+  .converter-cell input { font-size:16px; }
+  .converter-cell span { font-size:12px; }
+}
