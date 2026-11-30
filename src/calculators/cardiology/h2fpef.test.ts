@@ -13,6 +13,10 @@ const base: H2FPEFInput = {
 const calc = (overrides: Partial<H2FPEFInput>) => calculateH2FPEF({ ...base, ...overrides })
 
 describe('calculateH2FPEF', () => {
+  it('rejects a missing input object', () => {
+    expect(() => calculateH2FPEF(null as unknown as H2FPEFInput)).toThrow()
+  })
+
   it('returns zero points when all criteria are below their thresholds', () => {
     const result = calc({})
     expect(result.score).toBe(0)

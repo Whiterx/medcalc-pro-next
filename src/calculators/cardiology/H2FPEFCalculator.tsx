@@ -162,7 +162,7 @@ export default function H2FPEFCalculator() {
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{H2FPEF_REFERENCE.title}</h2><p>{H2FPEF_REFERENCE.guideline} · {H2FPEF_REFERENCE.section}</p></div>
         <a href={H2FPEF_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a> · <a href={H2FPEF_REFERENCE.url} target="_blank" rel="noreferrer">Оригинальная публикация ↗</a>
-        <small>Публикация: {H2FPEF_REFERENCE.published}. Проверено: {H2FPEF_REFERENCE.accessed}. {H2FPEF_REFERENCE.notes[4]}</small>
+        <small>Публикация: {H2FPEF_REFERENCE.published}. Проверено: {H2FPEF_REFERENCE.accessed}. {H2FPEF_REFERENCE.notes[4]} {H2FPEF_REFERENCE.notes[5]}</small>
       </section>
       <p className="calculator-disclaimer">Инструмент поддержки врача для оценки вероятности СНсФВ. Не заменяет комплексную клиническую диагностику и подтверждение диагноза.</p>
     </main>
