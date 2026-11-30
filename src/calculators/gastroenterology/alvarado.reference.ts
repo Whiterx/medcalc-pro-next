@@ -1,11 +1,11 @@
 export const ALVARADO_REFERENCE = {
   title: 'Alvarado Score (MANTRELS) for suspected acute appendicitis',
   originalSource: 'Alvarado A. A practical score for the early diagnosis of acute appendicitis. Ann Emerg Med. 1986;15(5):557–564. DOI 10.1016/S0196-0644(86)80993-3.',
-  originalUrl: 'https://www.uhhospitals.org/-/media/files/services/emergency-services/medical-education/global-health-reading-materials/alvaraedo-practical-score-for-acute-appendicitis.pdf',
+  originalUrl: 'https://doi.org/10.1016/S0196-0644(86)80993-3',
   systematicReview: 'Ohle R, O’Reilly F, O’Brien KK, Fahey T, Dimitrov BD. The Alvarado score for predicting acute appendicitis: a systematic review. BMC Med. 2011;9:139. PMID 22204638.',
   systematicReviewUrl: 'https://pubmed.ncbi.nlm.nih.gov/22204638/',
   russianGuideline: 'КР Минздрава России «Острый аппендицит у взрослых», ID 325_2, версия 2 (2023)',
-  russianGuidelineUrl: 'https://minzdrav.clinirec.ru/kr/ostryy-appendicit-u-vzroslyh/',
+  russianGuidelineUrl: 'https://base.garant.ru/408167669/',
   guideline: 'WSES Jerusalem guidelines — Diagnosis and treatment of acute appendicitis: 2020 update',
   guidelineUrl: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7386163/',
   accessed: '2026-11-30',
