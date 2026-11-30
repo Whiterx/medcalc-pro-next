@@ -40,7 +40,7 @@ describe('calculateChildPugh', () => {
   it('supports the Russian guideline prothrombin-time prolongation variant', () => {
     const result = calculateChildPugh({ ...base, coagulationMethod: 'ptProlongation', coagulation: 3 })
     expect(result.criteria.find((item) => item.key === 'coagulation')?.label).toBe('Удлинение протромбинового времени')
-    expect(result.criteria.find((item) => item.key === 'coagulation')?.interpretation).toContain('>6 с')
+    expect(result.criteria.find((item) => item.key === 'coagulation')?.interpretation).toBe('Удлинение ПВ 1–3 с = 1; 4–6 с = 2; >6 с = 3.')
   })
   it('rejects missing, null, non-integer and out-of-range values', () => {
     expect(() => calculateChildPugh({ ...base, bilirubin: undefined })).toThrow()
@@ -50,6 +50,12 @@ describe('calculateChildPugh', () => {
     expect(() => calculateChildPugh({ ...base, encephalopathy: 4 })).toThrow()
     expect(() => calculateChildPugh({ ...base, coagulationMethod: 'unknown' })).toThrow()
     expect(() => calculateChildPugh({ ...base, coagulation: undefined })).toThrow()
+  })
+  it('reports the exact albumin, ascites and encephalopathy scoring categories', () => {
+    const result = calculateChildPugh(base)
+    expect(result.criteria.find((item) => item.key === 'albumin')?.interpretation).toBe('>35 г/л = 1; 28–35 г/л = 2; <28 г/л = 3.')
+    expect(result.criteria.find((item) => item.key === 'ascites')?.interpretation).toBe('Нет = 1; небольшой = 2; умеренный/большой = 3.')
+    expect(result.criteria.find((item) => item.key === 'encephalopathy')?.interpretation).toBe('Нет = 1; степень I–II = 2; степень III–IV = 3.')
   })
   it('rejects totals outside the possible score range', () => {
     expect(() => classifyChildPugh(4)).toThrow()
