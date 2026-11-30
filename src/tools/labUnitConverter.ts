@@ -27,8 +27,8 @@ export function parseLabValue(value: string): number | null {
     throw new Error('Введите неотрицательное число.')
   }
   const parsed = Number(normalized)
-  if (!Number.isFinite(parsed) || parsed < 0 || parsed > 1_000_000_000) {
-    throw new Error('Значение должно быть от 0 до 1 000 000 000.')
+  if (!Number.isFinite(parsed) || parsed < 0) {
+    throw new Error('Значение должно быть конечным неотрицательным числом.')
   }
   return parsed
 }
@@ -38,8 +38,11 @@ export function convertLabValue(
   analyte: LabAnalyte,
   direction: ConversionDirection,
 ): number {
-  if (!Number.isFinite(value) || value < 0 || value > 1_000_000_000) {
+  if (!Number.isFinite(value) || value < 0) {
     throw new Error('Значение должно быть конечным неотрицательным числом.')
+  }
+  if (direction !== 'si-to-conventional' && direction !== 'conventional-to-si') {
+    throw new Error('Неизвестное направление преобразования.')
   }
   const definition = LAB_ANALYTES.find((item) => item.id === analyte)
   if (!definition) throw new Error('Неизвестный показатель.')
@@ -47,9 +50,10 @@ export function convertLabValue(
     ? value * definition.siToConventionalMultiplier
     : value / definition.siToConventionalMultiplier
   if (!Number.isFinite(converted)) throw new Error('Результат преобразования выходит за допустимый диапазон.')
-  return Math.round((converted + Number.EPSILON) * 100) / 100
+  return converted
 }
 
 export function formatLabValue(value: number): string {
-  return String(Number(value.toFixed(2)))
+  if (!Number.isFinite(value)) throw new Error('Невозможно отобразить нечисловой результат.')
+  return value === 0 ? '0' : String(Number(value.toPrecision(4)))
 }
