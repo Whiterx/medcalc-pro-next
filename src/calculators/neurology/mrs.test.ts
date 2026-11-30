@@ -24,7 +24,10 @@ describe('calculateMRS', () => {
     expect(() => calculateMRS(6, 'current')).toThrow()
     expect(() => calculateMRS(2, 'unknown' as 'baseline')).toThrow()
   })
-  it('requires an explicit assessment timepoint', () => {\n    expect(() => calculateMRS(1, undefined as unknown as 'current')).toThrow('контекст оценки mRS')\n  })\n  it('rejects missing, fractional, string and out-of-range values', () => {
+  it('requires an explicit assessment timepoint', () => {
+    expect(() => calculateMRS(1, undefined as unknown as 'current')).toThrow('контекст оценки mRS')
+  })
+  it('rejects missing, fractional, string and out-of-range values', () => {
     for (const value of [undefined, null, '', '2', 1.5, -1, 7, Number.NaN, Number.POSITIVE_INFINITY]) {
       expect(() => calculateMRS(value, 'current')).toThrow()
     }
