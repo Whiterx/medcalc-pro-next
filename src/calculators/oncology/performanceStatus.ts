@@ -1,9 +1,13 @@
+export type PerformanceStatusContext = 'current' | 'retrospective-death'
+
 export interface PerformanceStatusInput {
+  assessmentContext: unknown
   ecog?: number | null
   karnofsky?: number | null
 }
 
 export interface PerformanceStatusResult {
+  assessmentContext: PerformanceStatusContext
   ecog: { score: number; label: string } | null
   karnofsky: { score: number; label: string } | null
 }
@@ -32,7 +36,8 @@ export const KARNOFSKY_LABELS: Record<number, string> = {
 }
 
 export function calculatePerformanceStatus(input: PerformanceStatusInput): PerformanceStatusResult {
-  if (!input || typeof input !== 'object') throw new Error('Выберите ECOG и/или Karnofsky.')
+  if (!input || typeof input !== 'object') throw new Error('Укажите контекст оценки и выберите ECOG и/или Karnofsky.')
+  if (input.assessmentContext !== 'current' && input.assessmentContext !== 'retrospective-death') throw new Error('Выберите контекст: текущий статус живого пациента или ретроспективная регистрация смерти.')
   const hasEcog = input.ecog !== undefined && input.ecog !== null
   const hasKarnofsky = input.karnofsky !== undefined && input.karnofsky !== null
   if (!hasEcog && !hasKarnofsky) throw new Error('Выберите хотя бы одну шкалу: ECOG или Karnofsky.')
@@ -43,6 +48,12 @@ export function calculatePerformanceStatus(input: PerformanceStatusInput): Perfo
   if (hasKarnofsky && (!Number.isInteger(input.karnofsky) || (input.karnofsky as number) < 0 || (input.karnofsky as number) > 100 || (input.karnofsky as number) % 10 !== 0)) {
     throw new Error('Karnofsky должен быть значением от 0 до 100 с шагом 10.')
   }
+  if (input.assessmentContext === 'current' && (input.ecog === 5 || input.karnofsky === 0)) {
+    throw new Error('ECOG 5 и Karnofsky 0 означают смерть; для текущего статуса живого пациента выберите другую категорию.')
+  }
+  if (input.assessmentContext === 'retrospective-death' && ((hasEcog && input.ecog !== 5) || (hasKarnofsky && input.karnofsky !== 0))) {
+    throw new Error('При ретроспективной регистрации смерти используйте ECOG 5 и/или Karnofsky 0.')
+  }
   if (hasEcog && hasKarnofsky) {
     const ecogDead = input.ecog === 5
     const karnofskyDead = input.karnofsky === 0
@@ -52,6 +63,7 @@ export function calculatePerformanceStatus(input: PerformanceStatusInput): Perfo
   }
 
   return {
+    assessmentContext: input.assessmentContext,
     ecog: hasEcog ? { score: input.ecog as number, label: ECOG_LABELS[input.ecog as number] } : null,
     karnofsky: hasKarnofsky ? { score: input.karnofsky as number, label: KARNOFSKY_LABELS[input.karnofsky as number] } : null,
   }
