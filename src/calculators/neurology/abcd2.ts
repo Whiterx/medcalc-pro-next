@@ -8,7 +8,7 @@ export interface ABCD2Input {
   diabetes: boolean
 }
 export function isABCD2BloodPressureElevated(systolic: number, diastolic: number): boolean {
-  if (!Number.isFinite(systolic) || !Number.isFinite(diastolic) || systolic <= 0 || diastolic <= 0) throw new Error('Укажите корректные значения АД.')
+  if (!Number.isFinite(systolic) || !Number.isFinite(diastolic) || systolic <= 0 || diastolic <= 0 || systolic <= diastolic) throw new Error('Укажите корректные значения АД: САД должно быть выше ДАД.')
   return systolic > 140 || diastolic > 90
 }
 export interface ABCD2Result {

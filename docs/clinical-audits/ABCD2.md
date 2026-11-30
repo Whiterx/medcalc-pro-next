@@ -4,7 +4,7 @@
 **Популяция:** взрослые пациенты после клинически предполагаемой ТИА; шкала не является диагностическим тестом.
 
 ## Источники и версия
-- КР Минздрава России «Ишемический инсульт и транзиторная ишемическая атака», ID 814, версия 1 (2024), приложение Г17.
+- КР Минздрава России «Ишемический инсульт и транзиторная ишемическая атака», ID 814_1, версия 1 (2024), приложение Г17. Официальная страница: https://cr.minzdrav.gov.ru/view-cr/814_1; PDF: https://apicr.minzdrav.gov.ru/api.ashx?id=814_1&op=GetClinrecPdf.
 - Rothwell PM et al. *A simple score (ABCD) to identify individuals at high early risk of stroke after transient ischaemic attack.* Lancet. 2005;366:29–36. PMID 15982507.
 - Johnston SC et al. *Validation and refinement of scores to predict very early stroke risk after transient ischemic attack.* Lancet. 2007;369:283–292. PMID 17258669.
 - NICE NG128, рекомендации по подозрению на ТИА.
