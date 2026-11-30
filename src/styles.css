@@ -822,3 +822,78 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
     right:max(14px,env(safe-area-inset-right,14px)) !important;
   }
 }
+
+
+/* Clinical Pro typography refinement: improve readability without loosening the layout */
+.hero-description { font-size:16px; }
+.primary-button { font-size:15px; }
+.local-note { font-size:13px; }
+.feature b { font-size:14px; }
+.feature span { font-size:12px; }
+.catalog-hint { font-size:13px; }
+.category-card h3 { font-size:17px; }
+.category-card p { font-size:12px; line-height:1.65; }
+.category-link { font-size:13px; }
+.coming-soon { font-size:11px; }
+.footer { font-size:12px; }
+
+.back-link { font-size:14px; }
+.calculator-heading > p { font-size:16px; }
+.panel-heading h2,.reference-panel h2 { font-size:22px; }
+.calc-field { font-size:14px; }
+.calc-field small { font-size:12px; }
+.calc-field input,
+.calc-field select,
+.calc-field textarea { font-size:15px; }
+.check-field { font-size:14px; }
+.sofa-check { font-size:14px; }
+.confusion-copy b { font-size:14px; }
+.confusion-copy small { font-size:12px; }
+.confusion-option strong { font-size:14px; }
+.form-error { font-size:14px; }
+.calculator-actions .primary-button { font-size:15px; }
+.reset-button { font-size:13px; }
+.privacy-note { font-size:12px; }
+.info-panel h3,.threshold-panel h3 { font-size:16px; }
+.info-panel p { font-size:13px; }
+.info-panel ul { font-size:12px; }
+.threshold-panel p { font-size:12px; }
+.result-summary { font-size:14px; }
+.result-columns h3 { font-size:14px; }
+.result-columns p { font-size:13px; }
+.panel-kicker { font-size:10px; }
+.points-label { font-size:12px; }
+.score-display strong { font-size:62px; }
+.score-display span { font-size:14px; }
+.risk-tag { font-size:12px; }
+.mortality-estimate { font-size:14px; }
+.result-panel > h3 { font-size:16px; }
+.criterion-point { font-size:12px; }
+.criterion-row b { font-size:13px; }
+.criterion-row small { font-size:12px; }
+.criterion-status { font-size:11px; }
+.care-context b { font-size:13px; }
+.care-context p { font-size:13px; }
+.clinical-warning { font-size:12px; }
+.reference-panel p,
+.reference-panel > a,
+.reference-panel > small,
+.calculator-disclaimer { font-size:12px; }
+.catalog-search input { font-size:15px; }
+.search-clear { font-size:12px; }
+
+@media(max-width:620px) {
+  .hero-description { font-size:16px; }
+  .category-card p { font-size:12px; }
+  .calculator-heading > p { font-size:15px; }
+  .calc-field { font-size:15px; }
+  .calc-field small { font-size:12px; }
+  .calc-field input,
+  .calc-field select,
+  .calc-field textarea { font-size:16px; }
+  .check-field,.sofa-check { font-size:14px; }
+  .result-summary,.care-context p { font-size:14px; }
+  .criterion-row b { font-size:14px; }
+  .criterion-row small { font-size:12px; }
+  .score-display strong { font-size:60px; }
+}
