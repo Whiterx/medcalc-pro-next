@@ -3,7 +3,7 @@ import { calculateAlvarado, classifyAlvarado, type AlvaradoInput } from './alvar
 
 const none: AlvaradoInput = {
   migration: false, anorexia: false, nauseaVomiting: false, rightLowerQuadrantTenderness: false,
-  reboundTenderness: false, elevatedTemperature: false, leukocytosis: false, leftShift: false,
+  reboundTenderness: false, elevatedTemperature: false, leukocytosis: false, leftShift: false, assessmentComplete: true,
 }
 
 describe('calculateAlvarado', () => {
@@ -43,6 +43,11 @@ describe('calculateAlvarado', () => {
   it('rejects missing or non-boolean criteria', () => {
     expect(() => calculateAlvarado({ ...none, migration: undefined as unknown as boolean })).toThrow()
     expect(() => calculateAlvarado({ ...none, leukocytosis: 1 as unknown as boolean })).toThrow()
+  })
+
+  it('requires explicit confirmation that all eight criteria were assessed', () => {
+    expect(() => calculateAlvarado({ ...none, assessmentComplete: false })).toThrow('все восемь критериев')
+    expect(() => calculateAlvarado({ ...none, assessmentComplete: undefined as unknown as boolean })).toThrow('все восемь критериев')
   })
 
   it('rejects scores outside the possible range', () => {
