@@ -70,11 +70,11 @@ export default function HOMAIRCalculator() {
           <div className="field-grid">
             <label className="calc-field">
               <span>Глюкоза плазмы <small>ммоль/л</small></span>
-              <input type="number" min="0.01" max="60" step="0.01" inputMode="decimal" placeholder="Введите значение" value={values.fastingGlucoseMmolL} onChange={(event) => updateField('fastingGlucoseMmolL', event.target.value)} />
+              <input type="number" min="0.01" step="any" inputMode="decimal" placeholder="Введите значение" value={values.fastingGlucoseMmolL} onChange={(event) => updateField('fastingGlucoseMmolL', event.target.value)} />
             </label>
             <label className="calc-field">
               <span>Инсулин <small>мкЕд/мл (мЕд/л)</small></span>
-              <input type="number" min="0.01" max="1000" step="0.01" inputMode="decimal" placeholder="Введите значение" value={values.fastingInsulinMicroIUml} onChange={(event) => updateField('fastingInsulinMicroIUml', event.target.value)} />
+              <input type="number" min="0.01" step="any" inputMode="decimal" placeholder="Введите значение" value={values.fastingInsulinMicroIUml} onChange={(event) => updateField('fastingInsulinMicroIUml', event.target.value)} />
             </label>
           </div>
           <label className="check-field">
@@ -125,10 +125,10 @@ export default function HOMAIRCalculator() {
 
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{HOMA_IR_REFERENCE.title}</h2><p>{HOMA_IR_REFERENCE.guideline} · {HOMA_IR_REFERENCE.section}</p></div>
-        <a href={HOMA_IR_REFERENCE.url} target="_blank" rel="noreferrer">Открыть источник ↗</a>
+        <a href={HOMA_IR_REFERENCE.url} target="_blank" rel="noreferrer">Оригинальная публикация ↗</a> · <a href={HOMA_IR_REFERENCE.limitationsUrl} target="_blank" rel="noreferrer">Ограничения метода ↗</a>
         <small>Публикация: {HOMA_IR_REFERENCE.published}. Проверено: {HOMA_IR_REFERENCE.accessed}. {HOMA_IR_REFERENCE.notes[3]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет клиническую оценку и не предназначен для самостоятельной диагностики инсулинорезистентности.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача для расчёта суррогатного индекса HOMA1-IR. Не устанавливает диагноз и не заменяет клиническую оценку.</p>
     </main>
   )
 }
