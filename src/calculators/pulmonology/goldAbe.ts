@@ -26,8 +26,8 @@ export interface GOLDABEResult {
 
 export function calculateGOLDABE(input: GOLDABEInput): GOLDABEResult {
   if (!input || typeof input !== 'object') throw new Error('Заполните все поля оценки GOLD ABE.')
-  if (!Number.isFinite(input.fev1FvcPercent) || input.fev1FvcPercent <= 0) {
-    throw new Error('Постбронходилатационное ОФВ₁/ФЖЕЛ должно быть конечным числом больше 0%.')
+  if (!Number.isFinite(input.fev1FvcPercent) || input.fev1FvcPercent <= 0 || input.fev1FvcPercent > 100) {
+    throw new Error('Постбронходилатационное ОФВ₁/ФЖЕЛ должно быть конечным числом больше 0% и не превышать 100%.')
   }
   if (!Number.isFinite(input.fev1PercentPredicted) || input.fev1PercentPredicted <= 0) {
     throw new Error('ОФВ₁ (% от должного) должен быть конечным числом больше 0.')
@@ -72,10 +72,11 @@ export function calculateGOLDABE(input: GOLDABEInput): GOLDABEResult {
   const symptomValue = input.symptomMethod === 'mmrc'
     ? `mMRC ${input.symptomScore}`
     : `CAAT ${input.symptomScore}/40`
-  const exacerbationValue = `умеренные: ${input.moderateExacerbations}; тяжёлые: ${input.severeExacerbations}`
+  const severeCountLabel = input.exacerbationProfile === 'gold2027' ? 'тяжёлые по Rome' : 'госпитализация'
+  const exacerbationValue = `умеренные: ${input.moderateExacerbations}; ${severeCountLabel}: ${input.severeExacerbations}`
   const exacerbationInterpretation = input.exacerbationProfile === 'gold2027'
     ? exacerbationCriterionMet ? '≥1 умеренное или тяжёлое обострение — критерий группы E по GOLD 2027' : '0 умеренных и тяжёлых обострений — группа определяется по симптомам'
-    : exacerbationCriterionMet ? '≥2 умеренных или ≥1 тяжёлое обострение — критерий высокого риска по КР РФ 2024' : 'Меньше 2 умеренных и нет тяжёлых обострений — группа определяется по симптомам'
+    : exacerbationCriterionMet ? '≥2 умеренных или ≥1 обострение, приведшее к госпитализации, — критерий высокого риска по КР РФ 2024' : 'Меньше 2 умеренных и нет тяжёлых обострений — группа определяется по симптомам'
 
   const components = [
     {

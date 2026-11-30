@@ -42,6 +42,16 @@ describe('calculateGOLDABE — GOLD 2027 and Russian CPG 2024 profiles', () => {
     expect(calc({ exacerbationProfile: 'russian2024', severeExacerbations: 1 }).group).toBe('E')
   })
 
+  it('labels severe exacerbations according to the selected profile', () => {
+    const gold = calc({ severeExacerbations: 1, exacerbationProfile: 'gold2027' })
+    const russian = calc({ severeExacerbations: 1, exacerbationProfile: 'russian2024' })
+    const goldExacerbations = gold.components.find((item) => item.label === 'Обострения за последние 12 месяцев')
+    const russianExacerbations = russian.components.find((item) => item.label === 'Обострения за последние 12 месяцев')
+    expect(goldExacerbations?.value).toContain('тяжёлые по Rome: 1')
+    expect(russianExacerbations?.value).toContain('госпитализация: 1')
+    expect(russianExacerbations?.interpretation).toContain('приведшее к госпитализации')
+  })
+
   it('does not confirm obstruction when post-bronchodilator FEV1/FVC is 0.70 or higher', () => {
     expect(calc({ fev1FvcPercent: 69.9 }).spirometricObstruction).toBe(true)
     expect(calc({ fev1FvcPercent: 70 }).spirometricObstruction).toBe(false)
@@ -59,12 +69,13 @@ describe('calculateGOLDABE — GOLD 2027 and Russian CPG 2024 profiles', () => {
   })
 
   it('accepts positive spirometry values and unbounded nonnegative exacerbation counts', () => {
-    expect(calc({ fev1FvcPercent: 160, fev1PercentPredicted: 250, moderateExacerbations: 101 }).spirometricObstruction).toBe(false)
+    expect(calc({ fev1FvcPercent: 100, fev1PercentPredicted: 250, moderateExacerbations: 101 }).spirometricObstruction).toBe(false)
     expect(calc({ moderateExacerbations: 101 }).group).toBe('E')
   })
 
   it('rejects invalid ranges, non-integer counts and invalid symptom scores', () => {
     expect(() => calc({ fev1FvcPercent: 0 })).toThrow()
+    expect(() => calc({ fev1FvcPercent: 100.1 })).toThrow()
     expect(() => calc({ fev1PercentPredicted: 0 })).toThrow()
     expect(() => calc({ moderateExacerbations: -1 })).toThrow()
     expect(() => calc({ moderateExacerbations: 1.5 })).toThrow()

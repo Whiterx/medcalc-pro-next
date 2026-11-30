@@ -86,7 +86,7 @@ export default function GOLDABECalculator() {
           <div className="field-grid">
             <label className="calc-field">
               <span>ОФВ₁/ФЖЕЛ <small>% после бронходилататора</small></span>
-              <input type="number" min="0.01" step="0.1" inputMode="decimal" placeholder="Например, 62.5" value={values.fev1FvcPercent} onChange={(event) => updateField('fev1FvcPercent', event.target.value)} />
+              <input type="number" min="0.01" max="100" step="0.1" inputMode="decimal" placeholder="Например, 62.5" value={values.fev1FvcPercent} onChange={(event) => updateField('fev1FvcPercent', event.target.value)} />
             </label>
             <label className="calc-field">
               <span>ОФВ₁ <small>% от должного, после бронходилататора</small></span>
@@ -152,7 +152,7 @@ export default function GOLDABECalculator() {
           <details className="field-hint">
             <summary>Как классифицировать умеренные и тяжёлые обострения?</summary>
             {values.exacerbationProfile === 'gold2027' ? (
-              <p>GOLD 2027 (Rome): умеренное обострение — не менее 3 из 5 признаков: одышка VAS ≥5/10, ЧДД ≥24/мин, ЧСС ≥95/мин, SpO₂ <92% на воздухе/обычном кислороде и/или снижение >3% от известного исходного уровня, CRP ≥10 мг/л. Тяжёлое — те же клинические признаки; если выполнен анализ газов крови, возможны PaO₂ ≤60 мм рт. ст. и/или PaCO₂ >45 мм рт. ст. при pH <7,35. Госпитализация сама по себе не заменяет клиническую классификацию тяжести.</p>
+              <p>GOLD 2027 (Rome): умеренное обострение — не менее 3 из 5 признаков: одышка VAS ≥5/10, ЧДД ≥24/мин, ЧСС ≥95/мин, SpO₂ &lt;92% на воздухе/обычном кислороде и/или снижение &gt;3% от известного исходного уровня, CRP ≥10 мг/л. При наличии газов крови при умеренном обострении возможна PaO₂ 70–80 мм рт. ст. Тяжёлое — те же клинические признаки; если выполнен анализ газов крови, возможны PaO₂ ≤60 мм рт. ст. и/или PaCO₂ &gt;45 мм рт. ст. при pH &lt;7,35. Госпитализация сама по себе не заменяет клиническую классификацию тяжести.</p>
             ) : values.exacerbationProfile === 'russian2024' ? (
               <p>КР РФ 2024: для высокого риска учитывают ≥2 умеренных обострения без госпитализации или ≥1 обострение, приведшее к госпитализации, за предыдущие 12 месяцев. Ориентируйтесь на документированную клиническую классификацию эпизодов.</p>
             ) : (
