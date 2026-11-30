@@ -1,5 +1,6 @@
 import { Activity, ArrowRight, Calculator, Search, ShieldCheck, Smartphone } from 'lucide-react'
 import ThemeToggle from './components/ThemeToggle'
+import { createPortal } from 'react-dom'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { getTelegramWebApp, initializeTelegramWebApp } from './platform/telegram'
@@ -382,7 +383,7 @@ function GlobalCalculatorThemeToggle() {
   const location = useLocation()
   const isCalculatorPage = location.pathname.startsWith('/calculators/') || location.pathname.startsWith('/tools/')
   if (!isCalculatorPage || location.pathname === '/calculators/curb-65') return null
-  return <div className="global-theme-toggle"><ThemeToggle /></div>
+  return createPortal(<div className="global-theme-toggle"><ThemeToggle /></div>, document.body)
 }
 
 function App() {
