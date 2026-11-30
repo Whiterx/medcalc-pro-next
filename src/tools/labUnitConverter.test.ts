@@ -22,9 +22,11 @@ describe('laboratory unit conversion', () => {
   })
 
   it('rounds to two decimal places and formats without unnecessary zeroes', () => {
-    expect(convertLabValue(100, 'creatinine', 'si-to-conventional')).toBe(1.13)
+    expect(convertLabValue(100, 'creatinine', 'si-to-conventional')).toBeCloseTo(100 / 88.4, 10)
+    expect(formatLabValue(100 / 88.4)).toBe('1.131')
     expect(formatLabValue(1.5)).toBe('1.5')
     expect(formatLabValue(2)).toBe('2')
+    expect(formatLabValue(0.000012345)).toBe('0.00001235')
   })
 
   it('parses decimal commas and rejects invalid input', () => {
@@ -33,11 +35,15 @@ describe('laboratory unit conversion', () => {
     expect(() => parseLabValue('-1')).toThrow()
     expect(() => parseLabValue('abc')).toThrow()
     expect(() => parseLabValue('Infinity')).toThrow()
+    expect(parseLabValue('1000000001')).toBe(1000000001)
+    expect(parseLabValue('0')).toBe(0)
   })
 
   it('rejects invalid numeric values', () => {
     expect(() => convertLabValue(-1, 'glucose', 'si-to-conventional')).toThrow()
     expect(() => convertLabValue(Number.NaN, 'creatinine', 'si-to-conventional')).toThrow()
     expect(() => convertLabValue(1, 'unknown' as 'glucose', 'si-to-conventional')).toThrow()
+    expect(() => convertLabValue(1, 'glucose', 'invalid' as 'si-to-conventional')).toThrow()
+    expect(() => formatLabValue(Number.POSITIVE_INFINITY)).toThrow()
   })
 })
