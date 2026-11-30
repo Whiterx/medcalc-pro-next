@@ -955,3 +955,23 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
 .visual-card-top { font-size:10px; }
 .visual-caption { font-size:9px; }
 .floating-chip { font-size:12px; }
+
+/* Clinical Pro accessibility: visible keyboard focus and comfortable utility controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline:3px solid var(--mc-accent, #2876e8);
+  outline-offset:3px;
+}
+.search-clear,
+.recent-clear {
+  min-height:40px;
+}
+@media(max-width:620px) {
+  .search-clear,
+  .recent-clear {
+    min-height:44px;
+  }
+}
