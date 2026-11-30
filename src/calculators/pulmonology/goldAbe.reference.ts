@@ -1,8 +1,9 @@
 export const GOLD_ABE_REFERENCE = {
   title: 'GOLD 2027 Report — Combined Initial COPD Assessment (ABE)',
   guideline: 'Global Initiative for Chronic Obstructive Lung Disease (GOLD), 2027 Report',
-  russianGuideline: 'КР Минздрава РФ «Хроническая обструктивная болезнь лёгких», редакция 2024',
-  russianGuidelineUrl: 'https://base.garant.ru/411196411/',
+  russianGuideline: 'КР Минздрава РФ «Хроническая обструктивная болезнь лёгких», ID 603_3 (2024)',
+  russianGuidelineUrl: 'https://cr.minzdrav.gov.ru/view-cr/603_3',
+  russianGuidelinePdfUrl: 'https://apicr.minzdrav.gov.ru/api.ashx?id=603_3&op=GetClinrecPdf',
   section: 'Chapter 2: Diagnosis, Assessment and Monitoring — Combined initial COPD assessment; Figure 2.14',
   published: '20 ноября 2026 года',
   url: 'https://goldcopd.org/wp-content/uploads/2026/11/GOLD-Report-2027-FINAL-v1.1-20Nov2026_WMV.pdf',

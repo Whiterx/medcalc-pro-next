@@ -140,15 +140,25 @@ export default function GOLDABECalculator() {
           </label>
           <div className="field-grid">
             <label className="calc-field">
-              <span>Умеренные обострения за 12 месяцев</span>
+              <span>{values.exacerbationProfile === "gold2027" ? "Умеренные обострения по критериям Rome" : values.exacerbationProfile === "russian2024" ? "Умеренные обострения без госпитализации (КР РФ 2024)" : "Умеренные обострения за 12 месяцев"}</span>
               <input type="number" min="0" step="1" inputMode="numeric" placeholder="0" value={values.moderateExacerbations} onChange={(event) => updateField('moderateExacerbations', event.target.value)} />
             </label>
             <label className="calc-field">
-              <span>Тяжёлые обострения с госпитализацией за 12 месяцев</span>
+              <span>{values.exacerbationProfile === "gold2027" ? "Тяжёлые обострения по критериям Rome" : values.exacerbationProfile === "russian2024" ? "Обострения, приведшие к госпитализации (КР РФ 2024)" : "Тяжёлые обострения за 12 месяцев"}</span>
               <input type="number" min="0" step="1" inputMode="numeric" placeholder="0" value={values.severeExacerbations} onChange={(event) => updateField('severeExacerbations', event.target.value)} />
             </label>
           </div>
-          <p className="field-hint">{values.exacerbationProfile === 'russian2024' ? 'По КР РФ 2024 критерий высокого риска: ≥2 умеренных обострения или ≥1 тяжёлое обострение, потребовавшее госпитализации.' : values.exacerbationProfile === 'gold2027' ? 'По GOLD 2027 достаточно ≥1 умеренного или тяжёлого обострения за предыдущие 12 месяцев — независимо от симптомов.' : 'Порог группы E различается в GOLD 2027 и КР РФ 2024. Выберите одну систему; не смешивайте критерии.'} Используйте клинически классифицированные эпизоды, а не только факт назначения лечения.</p>
+          <p className="field-hint">{values.exacerbationProfile === 'russian2024' ? 'По КР РФ 2024 критерий высокого риска: ≥2 умеренных обострения или ≥1 обострение, приведшее к госпитализации.' : values.exacerbationProfile === 'gold2027' ? 'По GOLD 2027 достаточно ≥1 умеренного или тяжёлого обострения за предыдущие 12 месяцев — независимо от симптомов.' : 'Порог группы E различается в GOLD 2027 и КР РФ 2024. Выберите одну систему; не смешивайте критерии.'} Используйте клинически классифицированные эпизоды, а не только факт назначения лечения. Каждый эпизод учитывайте один раз — в наиболее высокой категории тяжести.</p>
+          <details className="field-hint">
+            <summary>Как классифицировать умеренные и тяжёлые обострения?</summary>
+            {values.exacerbationProfile === 'gold2027' ? (
+              <p>GOLD 2027 (Rome): умеренное обострение — не менее 3 из 5 признаков: одышка VAS ≥5/10, ЧДД ≥24/мин, ЧСС ≥95/мин, SpO₂ <92% на воздухе/обычном кислороде и/или снижение >3% от известного исходного уровня, CRP ≥10 мг/л. Тяжёлое — те же клинические признаки; если выполнен анализ газов крови, возможны PaO₂ ≤60 мм рт. ст. и/или PaCO₂ >45 мм рт. ст. при pH <7,35. Госпитализация сама по себе не заменяет клиническую классификацию тяжести.</p>
+            ) : values.exacerbationProfile === 'russian2024' ? (
+              <p>КР РФ 2024: для высокого риска учитывают ≥2 умеренных обострения без госпитализации или ≥1 обострение, приведшее к госпитализации, за предыдущие 12 месяцев. Ориентируйтесь на документированную клиническую классификацию эпизодов.</p>
+            ) : (
+              <p>Сначала выберите систему критериев обострений.</p>
+            )}
+          </details>
           {error && <p className="form-error" role="alert">{error}</p>}
 
           <div className="calculator-actions">
@@ -191,7 +201,7 @@ export default function GOLDABECalculator() {
 
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{GOLD_ABE_REFERENCE.title}</h2><p>{GOLD_ABE_REFERENCE.guideline} · {GOLD_ABE_REFERENCE.section}</p></div>
-        <a href={GOLD_ABE_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a> · <a href={GOLD_ABE_REFERENCE.url} target="_blank" rel="noreferrer">GOLD 2027 ↗</a>
+        <a href={GOLD_ABE_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a> · <a href={GOLD_ABE_REFERENCE.russianGuidelinePdfUrl} target="_blank" rel="noreferrer">PDF КР ↗</a> · <a href={GOLD_ABE_REFERENCE.url} target="_blank" rel="noreferrer">GOLD 2027 ↗</a>
         <small>Публикация: {GOLD_ABE_REFERENCE.published}. Проверено: {GOLD_ABE_REFERENCE.accessed}. {GOLD_ABE_REFERENCE.notes[4]}</small>
       </section>
       <p className="calculator-disclaimer">Инструмент поддержки врача. Группа A/B/E предназначена для первоначальной оценки; не заменяет клиническую оценку, динамическое наблюдение и локальные рекомендации.</p>
