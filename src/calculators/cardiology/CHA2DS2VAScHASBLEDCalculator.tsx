@@ -95,7 +95,7 @@ export default function CHA2DS2VAScHASBLEDCalculator() {
 
           <label className="calc-field field-full">
             <span>Возраст <small>лет; ≥75 = 2 балла, 65–74 = 1 балл</small></span>
-            <input type="number" min="18" max="120" step="1" inputMode="numeric" placeholder="Введите возраст" value={values.ageYears} onChange={(event) => updateField('ageYears', event.target.value)} />
+            <input type="number" min="18" step="1" inputMode="numeric" placeholder="Введите возраст" value={values.ageYears} onChange={(event) => updateField('ageYears', event.target.value)} />
           </label>
 
           <label className="check-field">
@@ -215,7 +215,7 @@ export default function CHA2DS2VAScHASBLEDCalculator() {
         <a href={CHA2DS2_VASc_HASBLED_REFERENCE.url} target="_blank" rel="noreferrer">КР Минздрава РФ 2025 ↗</a><a href={CHA2DS2_VASc_HASBLED_REFERENCE.chaSourceUrl} target="_blank" rel="noreferrer">Валидация CHA₂DS₂-VASc ↗</a><a href={CHA2DS2_VASc_HASBLED_REFERENCE.hasBledSourceUrl} target="_blank" rel="noreferrer">Первоисточник HAS-BLED ↗</a>
         <small>Проверено: {CHA2DS2_VASc_HASBLED_REFERENCE.accessed}. {CHA2DS2_VASc_HASBLED_REFERENCE.notes[4]} {CHA2DS2_VASc_HASBLED_REFERENCE.notes[6]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет индивидуальную оценку риска, противопоказаний и совместное принятие решений.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача. Не заменяет индивидуальную оценку риска, противопоказаний и совместное принятие решений.</p>
     </main>
   )
 }
