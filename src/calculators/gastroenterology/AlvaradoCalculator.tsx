@@ -6,7 +6,7 @@ import { ALVARADO_REFERENCE } from './alvarado.reference'
 
 const initialValues: AlvaradoInput = {
   migration: false, anorexia: false, nauseaVomiting: false, rightLowerQuadrantTenderness: false,
-  reboundTenderness: false, elevatedTemperature: false, leukocytosis: false, leftShift: false,
+  reboundTenderness: false, elevatedTemperature: false, leukocytosis: false, leftShift: false, assessmentComplete: false,
 }
 
 const fields: { key: keyof AlvaradoInput; label: string; points: number; detail: string }[] = [
@@ -62,7 +62,7 @@ export default function AlvaradoCalculator() {
       <div className="calculator-layout">
         <form className="calculator-panel" onSubmit={handleCalculate}>
           <div className="panel-heading"><div><span className="panel-kicker">ВОСЕМЬ КРИТЕРИЕВ</span><h2>Отметьте присутствующие признаки</h2></div><span className="points-label">0–10 баллов</span></div>
-          <p className="field-hint">Каждый пункт должен быть оценён. Неотмеченный флажок означает, что признак оценён и отсутствует; не оставляйте критерии без клинической оценки.</p>
+          <p className="field-hint">Отмечайте только подтверждённые признаки. Перед расчётом необходимо отдельно подтвердить, что все восемь критериев оценены; неизвестный признак нельзя считать отсутствующим.</p>
           {fields.map((field, index) => (
             <div className="news2-section" key={field.key}>
               <label className="form-check">
@@ -72,6 +72,10 @@ export default function AlvaradoCalculator() {
               </label>
             </div>
           ))}
+          <label className="check-field">
+            <input type="checkbox" checked={values.assessmentComplete} onChange={(event) => updateField('assessmentComplete', event.target.checked)} />
+            <span>Подтверждаю, что все восемь критериев оценены; неотмеченные признаки действительно отсутствуют</span>
+          </label>
           {error && <p className="form-error" role="alert">{error}</p>}
           <div className="calculator-actions">
             <button className="primary-button" type="submit">Рассчитать Alvarado</button>
@@ -99,7 +103,7 @@ export default function AlvaradoCalculator() {
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{ALVARADO_REFERENCE.title}</h2><p>{ALVARADO_REFERENCE.originalSource}</p></div>
         <a href={ALVARADO_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Открыть оригинальную публикацию ↗</a>
-        <small>{ALVARADO_REFERENCE.guideline} · <a href={ALVARADO_REFERENCE.guidelineUrl} target="_blank" rel="noreferrer">Рекомендации WSES 2020 ↗</a> Проверено: {ALVARADO_REFERENCE.accessed}.</small>
+        <small><a href={ALVARADO_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ ID 325_2 ↗</a> · {ALVARADO_REFERENCE.guideline} · <a href={ALVARADO_REFERENCE.guidelineUrl} target="_blank" rel="noreferrer">WSES 2020 ↗</a> Проверено: {ALVARADO_REFERENCE.accessed}.</small>
       </section>
       <p className="calculator-disclaimer">Инструмент поддержки врача при оценке вероятности острого аппендицита. Не предназначен для самостоятельной диагностики или выбора лечения.</p>
     </main>
