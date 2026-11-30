@@ -72,7 +72,7 @@ export default function CapriniCalculator() {
         <form className="calculator-panel" onSubmit={handleCalculate}>
           <div className="panel-heading"><div><span className="panel-kicker">ВОЗРАСТ И ФАКТОРЫ РИСКА</span><h2>Оцените пациента</h2></div><span className="points-label">Баллы 1 / 2 / 3 / 5</span></div>
           <div className="news2-section">
-            <label className="form-field"><b>Возраст, полных лет</b><input className="form-input" type="number" min="18" max="120" step="1" inputMode="numeric" value={values.ageYears ?? ''} onChange={(event) => updateAge(event.target.value)} placeholder="Введите возраст" /></label>
+            <label className="calc-field"><b>Возраст, полных лет</b><input type="number" min="18" max="120" step="1" inputMode="numeric" value={values.ageYears ?? ''} onChange={(event) => updateAge(event.target.value)} placeholder="Введите возраст" /></label>
             <small className="field-hint">Возрастные категории взаимоисключающие: 41–60 лет — 1 балл; 61–74 года — 2; ≥75 лет — 3.</small>
           </div>
           {groups.map((group) => (
