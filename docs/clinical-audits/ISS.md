@@ -1,6 +1,6 @@
 # ISS — технический и источниковый аудит
 
-**Статус:** В РАБОТЕ — требуется успешный CI/Deploy.  
+**Статус: ПРОВЕРЕН.** Источниковая и техническая проверка завершены; полный CI, тесты, TypeScript, build и GitHub Pages deploy успешны в run `46329734780` на SHA `3781a3119deda5164eb99677f1f691ffaa6ab734`.  
 **Методика:** Injury Severity Score по Baker et al. (1974), основанная на Abbreviated Injury Scale (AIS).  
 **Первоисточник:** Baker SP, O’Neill B, Haddon W Jr, Long WB. The Injury Severity Score: a method for describing patients with multiple injuries and evaluating emergency care. *J Trauma*. 1974;14:187–196. PMID: 4814394.
 
