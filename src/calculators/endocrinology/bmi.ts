@@ -20,15 +20,17 @@ export interface BMIResult {
 }
 
 export function calculateBMI(input: BMIInput): BMIResult {
-  if (!Number.isFinite(input.heightCm) || input.heightCm < 100 || input.heightCm > 250) {
-    throw new Error('Рост должен быть числом от 100 до 250 см.')
+  if (!input || typeof input !== 'object') throw new Error('Укажите рост и массу тела.')
+  if (!Number.isFinite(input.heightCm) || input.heightCm <= 0) {
+    throw new Error('Рост должен быть конечным числом больше 0 см.')
   }
-  if (!Number.isFinite(input.weightKg) || input.weightKg < 20 || input.weightKg > 500) {
-    throw new Error('Масса тела должна быть числом от 20 до 500 кг.')
+  if (!Number.isFinite(input.weightKg) || input.weightKg <= 0) {
+    throw new Error('Масса тела должна быть конечным числом больше 0 кг.')
   }
 
   const heightM = input.heightCm / 100
   const value = input.weightKg / (heightM * heightM)
+  if (!Number.isFinite(value)) throw new Error('Не удалось рассчитать ИМТ: проверьте рост и массу тела.')
   let category: BMICategory
   let categoryLabel: string
 
