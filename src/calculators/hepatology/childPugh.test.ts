@@ -19,6 +19,12 @@ describe('calculateChildPugh', () => {
     expect(classifyChildPugh(10).classification).toBe('C')
     expect(classifyChildPugh(15).classification).toBe('C')
   })
+  it('reports exact bilirubin thresholds converted from the 2025 Russian guideline units', () => {
+    const interpretation = calculateChildPugh(base).criteria.find((item) => item.key === 'bilirubin')?.interpretation
+    expect(interpretation).toContain('<34,2 мкмоль/л (<2,0 мг/дл)')
+    expect(interpretation).toContain('34,2–51,3 мкмоль/л (2,0–3,0 мг/дл)')
+    expect(interpretation).toContain('>51,3 мкмоль/л (>3,0 мг/дл)')
+  })
   it('calculates maximum score', () => {
     expect(calculateChildPugh({ bilirubin: 3, albumin: 3, coagulationMethod: 'inr', coagulation: 3, ascites: 3, encephalopathy: 3 }).score).toBe(15)
   })

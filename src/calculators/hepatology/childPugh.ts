@@ -40,7 +40,7 @@ export function calculateChildPugh(input: ChildPughInput): ChildPughResult {
     ? '<1,7 = 1; 1,7–2,3 = 2; >2,3 = 3.'
     : 'Удлинение ПВ 1–3 с = 1; 4–6 с = 2; >6 с = 3.'
   const criteria: ChildPughCriterion[] = [
-    { key: 'bilirubin', label: 'Общий билирубин', points: input.bilirubin as 1 | 2 | 3, interpretation: '<34 мкмоль/л = 1; 34–50 мкмоль/л = 2; >50 мкмоль/л = 3.' },
+    { key: 'bilirubin', label: 'Общий билирубин', points: input.bilirubin as 1 | 2 | 3, interpretation: '<34,2 мкмоль/л (<2,0 мг/дл) = 1; 34,2–51,3 мкмоль/л (2,0–3,0 мг/дл) = 2; >51,3 мкмоль/л (>3,0 мг/дл) = 3.' },
     { key: 'albumin', label: 'Альбумин сыворотки', points: input.albumin as 1 | 2 | 3, interpretation: '>35 г/л = 1; 28–35 г/л = 2; <28 г/л = 3.' },
     { key: 'coagulation', label: input.coagulationMethod === 'inr' ? 'МНО (INR)' : 'Удлинение протромбинового времени', points: input.coagulation as 1 | 2 | 3, interpretation: coagulationInterpretation },
     { key: 'ascites', label: 'Асцит', points: input.ascites as 1 | 2 | 3, interpretation: 'Нет = 1; небольшой = 2; умеренный/большой = 3.' },

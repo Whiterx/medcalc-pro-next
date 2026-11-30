@@ -7,7 +7,7 @@ import { CHILD_PUGH_REFERENCE } from './childPugh.reference'
 type FieldKey = 'bilirubin' | 'albumin' | 'ascites' | 'encephalopathy'
 const initialValues = { bilirubin: '', albumin: '', coagulationMethod: '', coagulation: '', ascites: '', encephalopathy: '' }
 const fields: { key: FieldKey; title: string; options: { value: string; label: string }[]; hint: string }[] = [
-  { key: 'bilirubin', title: 'Общий билирубин', hint: 'Стандартные пороги для цирроза; при холестатических заболеваниях печени пороги могут отличаться.', options: [{ value: '1', label: '<34 мкмоль/л — 1 балл' }, { value: '2', label: '34–50 мкмоль/л — 2 балла' }, { value: '3', label: '>50 мкмоль/л — 3 балла' }] },
+  { key: 'bilirubin', title: 'Общий билирубин', hint: 'Стандартные пороги для цирроза; при холестатических заболеваниях печени пороги могут отличаться.', options: [{ value: '1', label: '<34,2 мкмоль/л (<2,0 мг/дл) — 1 балл' }, { value: '2', label: '34,2–51,3 мкмоль/л (2,0–3,0 мг/дл) — 2 балла' }, { value: '3', label: '>51,3 мкмоль/л (>3,0 мг/дл) — 3 балла' }] },
   { key: 'albumin', title: 'Альбумин сыворотки', hint: 'Используйте концентрацию альбумина в г/л.', options: [{ value: '1', label: '>35 г/л — 1 балл' }, { value: '2', label: '28–35 г/л — 2 балла' }, { value: '3', label: '<28 г/л — 3 балла' }] },
   { key: 'ascites', title: 'Асцит', hint: 'Оцените выраженность асцита клинически.', options: [{ value: '1', label: 'Отсутствует — 1 балл' }, { value: '2', label: 'Небольшой — 2 балла' }, { value: '3', label: 'Умеренный или большой — 3 балла' }] },
   { key: 'encephalopathy', title: 'Печёночная энцефалопатия', hint: 'Оценка по клинической степени West Haven.', options: [{ value: '1', label: 'Отсутствует — 1 балл' }, { value: '2', label: 'I–II степень — 2 балла' }, { value: '3', label: 'III–IV степень — 3 балла' }] },
@@ -100,7 +100,7 @@ export default function ChildPughCalculator() {
                 {coagulationOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             </label>
-            <p className="field-hint">{values.coagulationMethod === 'ptProlongation' ? 'Укажите удлинение протромбинового времени относительно контрольного значения, в секундах.' : values.coagulationMethod === 'inr' ? 'Пороговые значения МНО относятся к распространённой INR-модификации Child–Pugh. Не смешивайте их с порогами удлинения ПВ.' : 'КР РФ 2025 приводит удлинение протромбинового времени; выберите метод, соответствующий доступному лабораторному показателю.'}</p>
+            <p className="field-hint">{values.coagulationMethod === 'ptProlongation' ? 'Укажите удлинение протромбинового времени относительно контрольного значения, в секундах.' : values.coagulationMethod === 'inr' ? 'Пороговые значения МНО относятся к распространённой INR-модификации Child–Pugh. Не смешивайте их с порогами удлинения ПВ. Антикоагулянты и другие нарушения гемостаза могут влиять на МНО.' : 'КР РФ 2025 приводит удлинение протромбинового времени; выберите метод, соответствующий доступному лабораторному показателю.'}</p>
           </div>
           {error && <p className="form-error" role="alert">{error}</p>}
           <div className="calculator-actions">
@@ -123,13 +123,13 @@ export default function ChildPughCalculator() {
           <div className="criteria-list">{result.criteria.map((item) => (
             <div className="criterion-row" key={item.key}><span className="criterion-point">{item.points}</span><span><b>{item.label}</b><small>{item.interpretation}</small></span><span className="criterion-status">{item.points} б.</span></div>
           ))}</div>
-          <p className="clinical-warning"><ShieldAlert size={14} /> Child–Pugh не учитывает все аспекты функции печени и не заменяет оценку MELD, функции почек, осложнений цирроза и клинической динамики. Не используйте класс отдельно для определения прогноза конкретного пациента, допуска к операции или назначения/коррекции лекарств.</p>
+          <p className="clinical-warning"><ShieldAlert size={14} /> Child–Pugh не учитывает все аспекты функции печени и не заменяет оценку MELD, функции почек, осложнений цирроза и клинической динамики. При INR-варианте учитывайте влияние антикоагулянтов и других причин изменения коагуляционных тестов. Не используйте класс отдельно для определения прогноза конкретного пациента, допуска к операции или назначения/коррекции лекарств.</p>
         </section>
       )}
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИКИ И МЕТОДИКА</span><h2>{CHILD_PUGH_REFERENCE.title}</h2><p>{CHILD_PUGH_REFERENCE.originalSource}</p></div>
         <a href={CHILD_PUGH_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2025 ↗</a>
-        <small>{CHILD_PUGH_REFERENCE.supportingSource} · <a href={CHILD_PUGH_REFERENCE.supportingUrl} target="_blank" rel="noreferrer">Методика расчёта ↗</a> Проверено: {CHILD_PUGH_REFERENCE.accessed}. {CHILD_PUGH_REFERENCE.notes[2]}</small>
+        <small>{CHILD_PUGH_REFERENCE.supportingSource} · <a href={CHILD_PUGH_REFERENCE.supportingUrl} target="_blank" rel="noreferrer">Методика расчёта ↗</a> Проверено: {CHILD_PUGH_REFERENCE.accessed}. {CHILD_PUGH_REFERENCE.notes[1]}<br />{CHILD_PUGH_REFERENCE.notes[2]}</small>
       </section>
       <p className="calculator-disclaimer">Инструмент поддержки врача для классификации Child–Pugh у взрослых с циррозом печени. Не заменяет клиническую оценку и локальные протоколы.</p>
     </main>
