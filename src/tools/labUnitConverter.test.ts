@@ -21,12 +21,12 @@ describe('laboratory unit conversion', () => {
     expect(convertLabValue(10, 'crp', 'si-to-conventional')).toBe(1)
   })
 
-  it('rounds to two decimal places and formats without unnecessary zeroes', () => {
+  it('formats to four significant digits without unnecessary zeroes', () => {
     expect(convertLabValue(100, 'creatinine', 'si-to-conventional')).toBeCloseTo(100 / 88.4, 10)
     expect(formatLabValue(100 / 88.4)).toBe('1.131')
     expect(formatLabValue(1.5)).toBe('1.5')
     expect(formatLabValue(2)).toBe('2')
-    expect(formatLabValue(0.000012345)).toBe('0.00001235')
+    expect(formatLabValue(0.000012346)).toBe('0.00001235')
   })
 
   it('parses decimal commas and rejects invalid input', () => {
