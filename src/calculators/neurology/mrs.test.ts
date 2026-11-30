@@ -16,10 +16,13 @@ describe('calculateMRS', () => {
     expect(calculateMRS(3).functionalGroup).toContain('3–5')
     expect(calculateMRS(5).functionalGroup).toContain('3–5')
   })
-  it('keeps death as a separate terminal category', () => {
-    const result = calculateMRS(6)
+  it('keeps death as a separate terminal category and permits it only for follow-up context', () => {
+    const result = calculateMRS(6, 'follow-up')
     expect(result.label).toBe('Смерть')
     expect(result.functionalGroup).toContain('mRS 6')
+    expect(() => calculateMRS(6, 'baseline')).toThrow()
+    expect(() => calculateMRS(6, 'current')).toThrow()
+    expect(() => calculateMRS(2, 'unknown' as 'baseline')).toThrow()
   })
   it('rejects missing, fractional, string and out-of-range values', () => {
     for (const value of [undefined, null, '', '2', 1.5, -1, 7, Number.NaN, Number.POSITIVE_INFINITY]) {
