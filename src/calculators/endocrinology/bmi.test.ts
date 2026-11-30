@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculateBMI } from './bmi'
+import { calculateBMI, type BMIInput } from './bmi'
 
 describe('calculateBMI — adult BMI', () => {
   it('calculates BMI using kg / m²', () => {
@@ -29,17 +29,18 @@ describe('calculateBMI — adult BMI', () => {
     expect(result.upperHealthyWeightKg).toBeCloseTo(71.961)
   })
 
-  it('rejects implausible or non-finite height values', () => {
-    expect(() => calculateBMI({ heightCm: 0, weightKg: 70 })).toThrow()
-    expect(() => calculateBMI({ heightCm: 99.9, weightKg: 70 })).toThrow()
-    expect(() => calculateBMI({ heightCm: 250.1, weightKg: 70 })).toThrow()
-    expect(() => calculateBMI({ heightCm: Number.NaN, weightKg: 70 })).toThrow()
+  it('accepts positive height and weight beyond former arbitrary limits', () => {
+    expect(calculateBMI({ heightCm: 260, weightKg: 600 }).value).toBeCloseTo(88.757, 2)
+    expect(calculateBMI({ heightCm: 90, weightKg: 20 }).value).toBeGreaterThan(0)
   })
 
-  it('rejects implausible or non-finite weight values', () => {
+  it('rejects zero, negative, non-finite and missing inputs', () => {
+    expect(() => calculateBMI({ heightCm: 0, weightKg: 70 })).toThrow()
+    expect(() => calculateBMI({ heightCm: -1, weightKg: 70 })).toThrow()
+    expect(() => calculateBMI({ heightCm: Number.NaN, weightKg: 70 })).toThrow()
     expect(() => calculateBMI({ heightCm: 170, weightKg: 0 })).toThrow()
-    expect(() => calculateBMI({ heightCm: 170, weightKg: 19.9 })).toThrow()
-    expect(() => calculateBMI({ heightCm: 170, weightKg: 500.1 })).toThrow()
+    expect(() => calculateBMI({ heightCm: 170, weightKg: -1 })).toThrow()
     expect(() => calculateBMI({ heightCm: 170, weightKg: Number.POSITIVE_INFINITY })).toThrow()
+    expect(() => calculateBMI(undefined as unknown as BMIInput)).toThrow()
   })
 })
