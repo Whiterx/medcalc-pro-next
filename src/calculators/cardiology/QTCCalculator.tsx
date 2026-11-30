@@ -105,7 +105,7 @@ export default function QTCCalculator() {
             </label>
           </div>
 
-          <p className="field-hint">QT измеряется от начала QRS до конца зубца T. RR — интервал между соседними зубцами R, соответствующий тому же циклу. Для Bazett и Fridericia RR переводится в секунды; Hodges использует ЧСС, рассчитанную из RR.</p>
+          <p className="field-hint">QT измеряется от начала QRS до конца зубца T. RR — интервал между соседними зубцами R, соответствующий тому же циклу. Для Bazett и Fridericia RR переводится в секунды; Hodges использует ЧСС, рассчитанную из RR. При ФП/выраженной вариабельности RR не полагайтесь на один цикл — требуется ручная оценка нескольких циклов; при широком QRS может потребоваться оценка JT.</p>
           {error && <p className="form-error" role="alert">{error}</p>}
 
           <div className="calculator-actions">
@@ -123,10 +123,11 @@ export default function QTCCalculator() {
           </div>
           <div className="threshold-panel">
             <h3>Пороговые значения</h3>
-            <p>Мужчины: <b>QTc &gt;450 мс — удлинён</b></p>
-            <p>Женщины: <b>QTc ≥460 мс — удлинён</b></p>
+            <p>Мужчины: <b>QTc ≥450 мс — выше практического порога AHA</b></p>
+            <p>Женщины: <b>QTc ≥460 мс — выше практического порога AHA</b></p>
             <p>99-й перцентиль: <b>470 / 480 мс</b></p>
             <p>Выраженное удлинение: <b>QTc &gt;500 мс</b></p>
+            <p>КР РФ 2025: референсный QTc 340–460 мс у мужчин и 340–480 мс у женщин; патологический уровень — &gt;500 мс. Это не те же пороги, что практические критерии AHA выше.</p>
           </div>
         </aside>
       </div>
@@ -148,10 +149,10 @@ export default function QTCCalculator() {
 
       <section className="reference-panel">
         <div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{QTC_REFERENCE.title}</h2><p>{QTC_REFERENCE.guideline} · {QTC_REFERENCE.section}</p></div>
-        <a href={QTC_REFERENCE.url} target="_blank" rel="noreferrer">Открыть источник ↗</a>
+        <a href={QTC_REFERENCE.url} target="_blank" rel="noreferrer">AHA/ACCF/HRS ↗</a> · <a href={QTC_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР РФ 2025 ↗</a> · <a href={QTC_REFERENCE.russianGuidelinePdfUrl} target="_blank" rel="noreferrer">PDF КР ↗</a>
         <small>Проверено: {QTC_REFERENCE.accessed}. {QTC_REFERENCE.notes[3]}</small>
       </section>
-      <p className="calculator-disclaimer">Инструмент поддержки врача. Не заменяет ручную проверку измерения ЭКГ, оценку электролитов, лекарств и клинического контекста.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки врача. Не является диагностическим алгоритмом врождённого СУИQT. Не заменяет ручную проверку измерения ЭКГ, оценку электролитов, лекарств и клинического контекста.</p>
     </main>
   )
 }

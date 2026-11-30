@@ -18,9 +18,9 @@ describe('calculateQTC', () => {
     expect(calc({ qtMs: 360, rrMs: 500 }).heartRateBpm).toBe(120)
   })
 
-  it('applies the male prolonged-QTc threshold strictly above 450 ms', () => {
-    expect(calc({ qtMs: 450 }).category).toBe('normal')
-    expect(calc({ qtMs: 450.1 }).category).toBe('prolonged')
+  it('applies the male prolonged-QTc threshold at 450 ms or higher', () => {
+    expect(calc({ qtMs: 449.9 }).category).toBe('normal')
+    expect(calc({ qtMs: 450 }).category).toBe('prolonged')
   })
 
   it('applies the female prolonged-QTc threshold at 460 ms', () => {
@@ -54,5 +54,6 @@ describe('calculateQTC', () => {
     expect(() => calculateQTC(undefined as unknown as QTCInput)).toThrow()
     expect(() => calculateQTC({ ...base, formula: '' as QTCInput['formula'] })).toThrow()
     expect(() => calculateQTC({ ...base, sex: '' as QTCInput['sex'] })).toThrow()
+    expect(() => calculateQTC({ qtMs: 1, rrMs: 1e12, formula: 'hodges', sex: 'male' })).toThrow()
   })
 })
