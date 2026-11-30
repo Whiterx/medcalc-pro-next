@@ -2,7 +2,7 @@ export const BMI_REFERENCE = {
   title: 'Body mass index (BMI) — adult classification',
   guideline: 'WHO adult BMI classification; КР Минздрава РФ «Ожирение», ID 28_3, 2024',
   russianGuideline: 'КР Минздрава России «Ожирение», ID 28_3, 2024',
-  russianGuidelineUrl: 'https://base.garant.ru/411204757/',
+  russianGuidelineUrl: 'https://cr.minzdrav.gov.ru/view-cr/28_3',
   section: 'Adult BMI classification and screening limitations',
   published: 'WHO classification; Russian CPG 28_3 (2024)',
   url: 'https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index',

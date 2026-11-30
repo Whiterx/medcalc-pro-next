@@ -34,6 +34,12 @@ describe('calculateBMI — adult BMI', () => {
     expect(calculateBMI({ heightCm: 90, weightKg: 20 }).value).toBeGreaterThan(0)
   })
 
+  it('rejects arithmetic underflow and overflow for BMI and reference weight range', () => {
+    expect(() => calculateBMI({ heightCm: Number.MAX_VALUE, weightKg: 70 })).toThrow()
+    expect(() => calculateBMI({ heightCm: 1e155, weightKg: 1 })).toThrow()
+    expect(() => calculateBMI({ heightCm: 1e150, weightKg: Number.MIN_VALUE })).toThrow()
+  })
+
   it('rejects zero, negative, non-finite and missing inputs', () => {
     expect(() => calculateBMI({ heightCm: 0, weightKg: 70 })).toThrow()
     expect(() => calculateBMI({ heightCm: -1, weightKg: 70 })).toThrow()

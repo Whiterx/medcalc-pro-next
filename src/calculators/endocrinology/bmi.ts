@@ -29,8 +29,16 @@ export function calculateBMI(input: BMIInput): BMIResult {
   }
 
   const heightM = input.heightCm / 100
-  const value = input.weightKg / (heightM * heightM)
-  if (!Number.isFinite(value)) throw new Error('Не удалось рассчитать ИМТ: проверьте рост и массу тела.')
+  const heightSquared = heightM * heightM
+  if (!Number.isFinite(heightM) || heightM <= 0 || !Number.isFinite(heightSquared) || heightSquared <= 0) {
+    throw new Error('Не удалось рассчитать ИМТ: проверьте рост и массу тела.')
+  }
+  const value = input.weightKg / heightSquared
+  const lowerHealthyWeightKg = 18.5 * heightSquared
+  const upperHealthyWeightKg = 24.9 * heightSquared
+  if (!Number.isFinite(value) || value <= 0 || !Number.isFinite(lowerHealthyWeightKg) || !Number.isFinite(upperHealthyWeightKg)) {
+    throw new Error('Не удалось рассчитать ИМТ: проверьте рост и массу тела.')
+  }
   let category: BMICategory
   let categoryLabel: string
 
@@ -54,12 +62,11 @@ export function calculateBMI(input: BMIInput): BMIResult {
     categoryLabel = 'Ожирение III степени'
   }
 
-  const heightSquared = heightM * heightM
   return {
     value,
     category,
     categoryLabel,
-    lowerHealthyWeightKg: 18.5 * heightSquared,
-    upperHealthyWeightKg: 24.9 * heightSquared,
+    lowerHealthyWeightKg,
+    upperHealthyWeightKg,
   }
 }

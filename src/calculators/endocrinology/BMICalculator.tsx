@@ -88,14 +88,15 @@ export default function BMICalculator() {
             <p>ИМТ — скрининговый показатель, а не прямое измерение жировой массы.</p>
             <p>Он не различает жировую и мышечную массу и не заменяет клиническую оценку.</p>
             <p>При интерпретации учитывайте возраст, состав тела, распределение жировой ткани и клинический контекст.</p>
-            <p>КР РФ 2024 отдельно приводит сниженные пороги ожирения для некоторых популяционных групп; данный калькулятор автоматически их не применяет.</p>
+            <p>КР РФ 2024 отдельно приводит сниженные пороги ожирения для монголоидной популяции; данный калькулятор автоматически их не применяет.</p>
+            <p>КР РФ рекомендуют оценивать ИМТ совместно с окружностью талии; клиническая стадия ожирения также зависит от связанных с ним осложнений. Этот калькулятор рассчитывает только ИМТ.</p>
           </div>
         </aside>
       </div>
 
       {result && (
         <section className="result-panel" aria-live="polite">
-          <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className="risk-tag risk-moderate">Скрининговый показатель</span></div>
+          <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className="risk-tag">Скрининговый показатель</span></div>
           <div className="score-display"><strong>{result.value.toFixed(1)}</strong><span>кг/м²</span></div>
           <p className="result-summary">{result.categoryLabel}</p>
           <div className="result-breakdown">
