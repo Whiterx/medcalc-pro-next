@@ -131,12 +131,12 @@ export default function DICISTHCalculator() {
                   <option value="strong">Значительное повышение (3)</option>
                 </select>
               </label>
-            ) : (
+            ) : values.version === 'updated2025' ? (
               <label className="calc-field">
                 <span>D-димер <small>кратность верхней границы нормы (ВГН)</small></span>
                 <input type="number" min="0" step="0.01" inputMode="decimal" placeholder="Например, 4.5" value={values.dDimerMultipleOfULN} onChange={(event) => updateField('dDimerMultipleOfULN', event.target.value)} />
               </label>
-            )}
+            ) : null}
           </div>
           <p className="field-hint">Для версии 2025 используйте результат D-димера, выраженный как кратность ВГН именно этого лабораторного метода. Порог &gt;3×ВГН — 2 балла; &gt;7×ВГН — 3 балла. Не смешивайте FEU и DDU без корректного пересчёта.</p>
 
