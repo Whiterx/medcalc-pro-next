@@ -15,6 +15,13 @@ test('PWA manifest, service worker and calculator route work offline after first
   expect(manifest.display).toBe('standalone')
   expect(manifest.start_url).toBe('/medcalc-pro-next/')
 
+  const serviceWorkerResponse = await page.request.get('/medcalc-pro-next/sw.js')
+  expect(serviceWorkerResponse.ok()).toBeTruthy()
+  const serviceWorkerSource = await serviceWorkerResponse.text()
+  // Prompt updates must leave new workers waiting until the user explicitly accepts the update.
+  expect(serviceWorkerSource).not.toMatch(/\bself\.skipWaiting\s*\(/)
+  expect(serviceWorkerSource).not.toMatch(/\bclientsClaim\s*\(/)
+
   await page.waitForFunction(async () => {
     if (!('serviceWorker' in navigator)) return false
     const registration = await navigator.serviceWorker.getRegistration('/medcalc-pro-next/')
