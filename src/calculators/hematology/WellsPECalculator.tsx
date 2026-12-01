@@ -140,7 +140,7 @@ export default function WellsPECalculator() {
         <a href={WELLS_PE_REFERENCE.url} target="_blank" rel="noreferrer">КР Минздрава РФ 2025 ↗</a><a href={WELLS_PE_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Первоисточник Wells 2000 ↗</a><a href={WELLS_PE_REFERENCE.niceUrl} target="_blank" rel="noreferrer">Двухуровневая версия NICE ↗</a>
         <small>Публикация: {WELLS_PE_REFERENCE.published}. Проверено: {WELLS_PE_REFERENCE.accessed}. {WELLS_PE_REFERENCE.notes[0]} {WELLS_PE_REFERENCE.notes[5]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет клиническую оценку и не предназначен для самостоятельной диагностики или выбора лечения.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки клинического решения. Не заменяет клиническую оценку и не предназначен для самостоятельной диагностики или выбора лечения.</p>
     </main>
   )
 }
