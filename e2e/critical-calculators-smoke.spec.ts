@@ -69,7 +69,7 @@ test('ISTH DIC: version is not preselected; classic score requires eligibility a
   await numbers.nth(2).fill('0.8')
   await selects.nth(1).selectOption('strong')
   await page.getByRole('button', { name: 'Рассчитать ISTH DIC' }).click()
-  await expect(page.getByRole('alert')).toContainText('основное заболевание')
+  await expect(page.getByRole('alert')).toContainText('основного заболевания')
   await expect(page.locator('.result-panel')).toHaveCount(0)
 
   await checks.nth(0).check()
