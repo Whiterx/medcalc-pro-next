@@ -117,6 +117,8 @@ test('GCS: blank start, full score, NT component and reset', async ({ page }) =>
   await expect(page.locator('.result-panel')).toBeVisible()
   await expect(page.locator('.score-display strong')).toHaveText('15')
   await expect(page.locator('.result-panel')).toContainText('E4 V5 M6')
+  await expect(page.locator('.result-panel')).not.toContainText('Градация тяжести ЧМТ по GCS')
+  await page.getByLabel('Оценка проводится в контексте травматического повреждения мозга (ЧМТ)').check()
   await expect(page.locator('.result-panel')).toContainText('Градация тяжести ЧМТ по GCS')
   await expect(page.locator('.result-panel')).toContainText('диапазон лёгкой ЧМТ')
 
@@ -138,5 +140,6 @@ test('GCS: blank start, full score, NT component and reset', async ({ page }) =>
 
   await page.getByRole('button', { name: 'Сбросить' }).click()
   for (let i = 0; i < 3; i += 1) await expect(selects.nth(i)).toHaveValue('')
+  await expect(page.getByLabel('Оценка проводится в контексте травматического повреждения мозга (ЧМТ)')).not.toBeChecked()
   await expect(page.locator('.result-panel')).toHaveCount(0)
 })
