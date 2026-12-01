@@ -110,7 +110,7 @@ export default function WellsDVTCalculator() {
         <a href={WELLS_DVT_REFERENCE.guidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2025 ↗</a><a href={WELLS_DVT_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Первоисточник Wells 2003 ↗</a><a href={WELLS_DVT_REFERENCE.niceUrl} target="_blank" rel="noreferrer">NICE NG158 ↗</a>
         <small>{WELLS_DVT_REFERENCE.guideline} · Проверено: {WELLS_DVT_REFERENCE.accessed}. {WELLS_DVT_REFERENCE.notes[3]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент для взрослых с подозрением на ТГВ нижней конечности; не применять при беременности, у детей, при рецидиве ТГВ или тромбозе вен верхней конечности. Не предназначен для скрининга или самостоятельной диагностики.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки клинического решения для взрослых с подозрением на ТГВ нижней конечности. Не применять при беременности, у детей, при рецидиве ТГВ или тромбозе вен верхней конечности; не предназначен для скрининга или самостоятельной диагностики.</p>
     </main>
   )
 }
