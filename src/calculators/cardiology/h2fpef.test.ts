@@ -34,11 +34,11 @@ describe('calculateH2FPEF', () => {
     expect(calc({ antihypertensiveCount: 2 }).components[1].points).toBe(1)
   })
 
-  it('assigns three points for paroxysmal, persistent or permanent atrial fibrillation', () => {
+  it('assigns three points only for the AF types specified in Russian CPG 2024', () => {
     expect(calc({ atrialFibrillation: 'none' }).components[2].points).toBe(0)
     expect(calc({ atrialFibrillation: 'paroxysmal' }).components[2].points).toBe(3)
-    expect(calc({ atrialFibrillation: 'persistent' }).components[2].points).toBe(3)
     expect(calc({ atrialFibrillation: 'permanent' }).components[2].points).toBe(3)
+    expect(() => calculateH2FPEF({ ...base, atrialFibrillation: 'persistent' as H2FPEFInput['atrialFibrillation'] })).toThrow()
   })
 
   it('applies the PASP threshold strictly above 35 mmHg', () => {
