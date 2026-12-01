@@ -988,3 +988,35 @@ label:has(select:focus-visible) {
   border-color:var(--mc-accent);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--mc-accent) 22%,transparent);
 }
+
+
+/* PWA update notice: user-controlled activation avoids interrupting an active clinical form */
+.pwa-status {
+  /* Informational toast must never block clinical controls beneath it. */
+  pointer-events:none;
+  position:fixed;
+  z-index:1200;
+  right:16px;
+  bottom:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  width:min(560px,calc(100vw - 32px));
+  padding:16px 18px;
+  color:var(--mc-ink);
+  background:var(--mc-surface);
+  border:1px solid var(--mc-line);
+  border-radius:14px;
+  box-shadow:0 12px 36px rgba(10,25,42,.2);
+}
+.pwa-status strong { display:block; margin-bottom:4px; }
+.pwa-status p { margin:0; color:var(--mc-muted); font-size:13px; line-height:1.45; }
+.pwa-status-actions { display:flex; flex-shrink:0; gap:8px; }
+.pwa-status button { pointer-events:auto; min-height:40px; padding:0 13px; border:1px solid var(--mc-accent); border-radius:9px; color:#062e3b; background:var(--mc-accent); font-weight:700; cursor:pointer; }
+.pwa-status button.pwa-later { color:var(--mc-ink); background:var(--mc-surface-soft); border-color:var(--mc-line); }
+@media(max-width:620px) {
+  .pwa-status { right:10px; bottom:10px; width:calc(100vw - 20px); align-items:flex-start; flex-direction:column; gap:12px; }
+  .pwa-status-actions { width:100%; }
+  .pwa-status-actions button { flex:1; }
+}
