@@ -86,6 +86,8 @@ test('SOFA-1: blank start, complete normal score, platelet threshold and reset',
   await expect(page.locator('.result-panel')).toBeVisible()
   await expect(page.locator('.score-display strong')).toHaveText('0')
   await expect(page.locator('.result-panel')).toContainText('Все компоненты оценены')
+  await expect(page.locator('.result-panel')).toContainText('Как интерпретировать общую сумму')
+  await expect(page.locator('.result-panel')).toContainText('Универсальных категорий')
 
   await numbers.nth(2).fill('149')
   await expect(page.locator('.result-panel')).toHaveCount(0)
@@ -115,6 +117,17 @@ test('GCS: blank start, full score, NT component and reset', async ({ page }) =>
   await expect(page.locator('.result-panel')).toBeVisible()
   await expect(page.locator('.score-display strong')).toHaveText('15')
   await expect(page.locator('.result-panel')).toContainText('E4 V5 M6')
+  await expect(page.locator('.result-panel')).toContainText('Градация тяжести ЧМТ по GCS')
+  await expect(page.locator('.result-panel')).toContainText('диапазон лёгкой ЧМТ')
+
+  // The trauma severity band must be explicit and is not a universal consciousness category.
+  await selects.nth(0).selectOption('2')
+  await selects.nth(1).selectOption('2')
+  await selects.nth(2).selectOption('4')
+  await page.getByRole('button', { name: 'Рассчитать GCS' }).click()
+  await expect(page.locator('.score-display strong')).toHaveText('8')
+  await expect(page.locator('.result-panel')).toContainText('диапазон тяжёлой ЧМТ')
+  await expect(page.locator('.result-panel')).toContainText('не является универсальной категорией')
 
   await selects.nth(1).selectOption('NT')
   await expect(page.locator('.result-panel')).toHaveCount(0)
