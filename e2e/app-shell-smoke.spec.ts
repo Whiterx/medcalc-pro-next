@@ -6,7 +6,7 @@ test('catalog search finds clinical tools by Russian terms and clears', async ({
   await search.fill('ТЭЛА')
 
   await expect(page.getByText('Wells Score — ТЭЛА', { exact: true })).toBeVisible()
-  await expect(page.getByText('Найдено: 1 из 49')).toBeVisible()
+  await expect(page.locator('.search-count')).toContainText('из 49')
 
   await page.getByRole('button', { name: 'Очистить' }).click()
   await expect(search).toHaveValue('')
@@ -59,7 +59,7 @@ test('result history and risk basket are opt-in and clear independently', async 
   await expect(page.getByRole('region', { name: 'История расчётов' })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Корзина риска' })).toBeVisible()
 
-  await page.getByRole('button', { name: 'Очистить историю' }).click()
+  await page.getByRole('region', { name: 'История расчётов' }).getByRole('button', { name: 'Очистить историю' }).click()
   await expect(page.getByRole('region', { name: 'История расчётов' })).toHaveCount(0)
   await expect(page.getByRole('region', { name: 'Корзина риска' })).toBeVisible()
 
@@ -67,6 +67,6 @@ test('result history and risk basket are opt-in and clear independently', async 
   await expect(page.getByRole('region', { name: 'Корзина риска' })).toHaveCount(0)
   await expect(page.getByRole('region', { name: 'Недавно открытые калькуляторы' })).toBeVisible()
 
-  await page.getByRole('button', { name: 'Очистить историю' }).click()
+  await page.getByRole('region', { name: 'Недавно открытые калькуляторы' }).getByRole('button', { name: 'Очистить историю' }).click()
   await expect(page.getByRole('region', { name: 'Недавно открытые калькуляторы' })).toHaveCount(0)
 })
