@@ -67,7 +67,14 @@ test('all catalog routes open directly with empty numeric fields and no stale re
       await expect(numericFields.nth(index)).toHaveValue('')
     }
 
-    await expect(page.locator('.result-panel'), `Unexpected result panel on initial load: ${route}`).toHaveCount(0)
+    if (route === '/calculators/vancomycin') {
+      // Vancomycin is intentionally blocked; its panel is a safety notice, not a calculated result.
+      await expect(page.locator('.clinical-warning')).toBeVisible()
+      await expect(page.getByText('Расчёт временно отключён')).toBeVisible()
+      await expect(page.locator('.score-display, .result-summary')).toHaveCount(0)
+    } else {
+      await expect(page.locator('.result-panel'), `Unexpected result panel on initial load: ${route}`).toHaveCount(0)
+    }
   }
 
   expect(pageErrors).toEqual([])
