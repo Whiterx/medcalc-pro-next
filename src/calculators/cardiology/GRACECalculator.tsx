@@ -167,7 +167,7 @@ export default function GRACECalculator() {
         <a href={GRACE_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a><a href={GRACE_REFERENCE.url} target="_blank" rel="noreferrer">Исходная публикация GRACE ↗</a>
         <small>Публикация: {GRACE_REFERENCE.published}. Проверено: {GRACE_REFERENCE.accessed}. {GRACE_REFERENCE.notes[7]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет клиническую оценку и не предназначен для самостоятельного выбора тактики лечения.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки клинической оценки при подозрении на ОКС. Не заменяет клиническое решение, серийные ЭКГ и биомаркеры, а также действующие рекомендации и локальный протокол.</p>
     </main>
   )
 }

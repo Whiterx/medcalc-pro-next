@@ -165,7 +165,7 @@ export default function HEARTCalculator() {
         <a href={HEART_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Оригинальная публикация 2008 ↗</a><a href={HEART_REFERENCE.url} target="_blank" rel="noreferrer">Проспективная валидация 2013 ↗</a><a href={HEART_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a>
         <small>Проверено: {HEART_REFERENCE.accessed}. {HEART_REFERENCE.notes[4]} {HEART_REFERENCE.notes[6]} {HEART_REFERENCE.notes[7]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет клиническую оценку, повторные ЭКГ и серийные измерения тропонина.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки клинической оценки при подозрении на ОКС. Не заменяет клиническое решение, серийные ЭКГ и биомаркеры, а также действующие рекомендации и локальный протокол.</p>
     </main>
   )
 }
