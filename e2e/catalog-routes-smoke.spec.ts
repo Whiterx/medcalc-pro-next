@@ -67,7 +67,7 @@ test('all catalog routes open directly with empty numeric fields and no stale re
       await expect(numericFields.nth(index)).toHaveValue('')
     }
 
-    await expect(page.locator('.result-panel')).toHaveCount(0)
+    await expect(page.locator('.result-panel'), `Unexpected result panel on initial load: ${route}`).toHaveCount(0)
   }
 
   expect(pageErrors).toEqual([])
