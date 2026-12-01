@@ -113,6 +113,7 @@ export default function MELDNaCalculator() {
         <section className="result-panel" aria-live="polite">
           <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className="risk-tag risk-moderate">Историческая модель MELD-Na</span></div>
           <div className="score-display"><strong>{result.meldNa}</strong><span>итоговый балл MELD-Na · максимум 40</span></div>
+          <div className="care-context"><b>Как интерпретировать MELD-Na</b><p>Это прогностическая модель для оценки 90-дневного риска смерти у взрослых кандидатов на трансплантацию печени; в целом более высокий балл связан с более высоким риском в популяции, на которой модель валидировалась. Калькулятор не переводит балл в индивидуальную вероятность для конкретного пациента.</p><p><b>Важно для Eurotransplant:</b> с 25 марта 2025 года для расчёта labMELD на листе ожидания используется reMELD-Na — переобученная модель, не эквивалентная этому MELD-Na. Не используйте результат данного калькулятора как актуальный балл распределения органов.</p></div>
           <div className="result-summary"><b>Базовый MELD: {result.meld} баллов</b><p>Неокруглённое значение: {result.meldRaw.toFixed(2)}. {result.sodiumAdjusted ? `Натриевая поправка применена: ${result.meldNaRaw.toFixed(2)} до округления.` : 'Натриевая поправка не применялась, так как базовый MELD не превышает 11.'}</p></div>
           <h3>Эффективные значения для формулы</h3>
           <div className="criteria-list">

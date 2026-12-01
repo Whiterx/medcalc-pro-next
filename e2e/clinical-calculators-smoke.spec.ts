@@ -117,6 +117,8 @@ test('GCS: blank start, full score, NT component and reset', async ({ page }) =>
   await expect(page.locator('.result-panel')).toBeVisible()
   await expect(page.locator('.score-display strong')).toHaveText('15')
   await expect(page.locator('.result-panel')).toContainText('E4 V5 M6')
+  await expect(page.locator('.result-panel')).toContainText('Что означает общий балл')
+  await expect(page.locator('.result-panel')).toContainText('15 — максимальный балл')
   await expect(page.locator('.result-panel')).not.toContainText('Градация тяжести ЧМТ по GCS')
   await page.getByLabel('Оценка проводится в контексте травматического повреждения мозга (ЧМТ)').check()
   await expect(page.locator('.result-panel')).toContainText('Градация тяжести ЧМТ по GCS')
