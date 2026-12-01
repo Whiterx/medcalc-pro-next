@@ -45,5 +45,6 @@ describe('laboratory unit conversion', () => {
     expect(() => convertLabValue(1, 'unknown' as 'glucose', 'si-to-conventional')).toThrow()
     expect(() => convertLabValue(1, 'glucose', 'invalid' as 'si-to-conventional')).toThrow()
     expect(() => formatLabValue(Number.POSITIVE_INFINITY)).toThrow()
+    expect(() => convertLabValue(Number.MIN_VALUE, 'albumin', 'si-to-conventional')).toThrow(/слишком мал/)
   })
 })
