@@ -21,7 +21,7 @@ test('PWA manifest, service worker and calculator route work offline after first
   // Prompt updates must leave new workers waiting until the user explicitly accepts the update.
   expect(serviceWorkerSource).toMatch(/SKIP_WAITING.{0,120}self\.skipWaiting\s*\(\)/)
   expect(serviceWorkerSource.match(/self\.skipWaiting\s*\(/g) ?? []).toHaveLength(1)
-  expect(serviceWorkerSource).not.toMatch(/\bclientsClaim\s*\(/)
+  expect(serviceWorkerSource).toMatch(/\bclientsClaim\s*\(/)
 
   await page.waitForFunction(async () => {
     if (!('serviceWorker' in navigator)) return false
