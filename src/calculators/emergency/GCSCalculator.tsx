@@ -151,6 +151,11 @@ export default function GCSCalculator() {
               ? 'Один или несколько компонентов не поддаются оценке. Зафиксируйте доступные компоненты отдельно; общий балл не указывается.'
               : 'Запишите компоненты E, V и M вместе с суммой. Одна сумма не заменяет описание наблюдаемых реакций.'}</p>
           </div>
+          {result.total !== null && <div className="care-context">
+            <b>Градация тяжести ЧМТ по GCS</b>
+            <p>{result.total >= 13 ? '13–15 баллов: диапазон лёгкой ЧМТ.' : result.total >= 9 ? '9–12 баллов: диапазон ЧМТ средней тяжести.' : '3–8 баллов: диапазон тяжёлой ЧМТ.'}</p>
+            <p>Эта градация применима именно к травматическому повреждению мозга и не является универсальной категорией нарушения сознания при инсульте, интоксикации, метаболических и других нетравматических состояниях. Оценивайте GCS в клиническом контексте и фиксируйте E, V и M отдельно.</p>
+          </div>}
           <h3>Разбор компонентов</h3>
           <div className="criteria-list">
             {result.components.map((component) => <div className="criterion-row" key={component.key}><span className="criterion-point active">{component.display}</span><span><b>{component.label}</b><small>{component.response}</small></span><span className="criterion-status">{component.value === null ? 'NT' : 'Оценено'}</span></div>)}
@@ -164,7 +169,7 @@ export default function GCSCalculator() {
         <a href={GCS_REFERENCE.url} target="_blank" rel="noreferrer">Официальная методика ↗</a><a href={GCS_REFERENCE.assessmentAidUrl} target="_blank" rel="noreferrer">Памятка по стандартизированной оценке ↗</a><a href={GCS_REFERENCE.faqUrl} target="_blank" rel="noreferrer">FAQ: NT и мешающие факторы ↗</a><a href={GCS_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР РФ по очаговой травме мозга ↗</a>
         <small>{GCS_REFERENCE.organisation}. Проверено: {GCS_REFERENCE.accessed}. {GCS_REFERENCE.notes[1]} {GCS_REFERENCE.notes[6]} {GCS_REFERENCE.notes[7]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет стандартизированную клиническую оценку, обучение и клиническое решение специалиста.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки клинической оценки. Не заменяет стандартизированное обучение и оценку, повторное обследование или клиническое решение специалиста.</p>
     </main>
   )
 }
