@@ -28,7 +28,7 @@ MediCalc Pro — набор клинических калькуляторов, �
 Базовая версия для начала экспертной проверки: Deploy #879, commit `ffe0ba42eff37d4559101ae8b04455f8868360c1` (01.12.2026). В этой версии CI использует фиксированный `package-lock.json`, `npm ci`, аудит зависимостей и Playwright smoke-тесты CURB-65 для desktop/mobile. Клиническая логика калькуляторов в рамках этого релиза не менялась.
 
 - [Проверяемое веб-приложение](https://whiterx.github.io/medcalc-pro-next/)
-- [GitHub Actions — Deploy #854](https://github.com/Whiterx/medcalc-pro-next/actions/runs/46579283323)
+- [GitHub Actions — Deploy #879](https://github.com/Whiterx/medcalc-pro-next/actions/runs/46579283323)
 
 При проверке фиксируйте фактическую дату, устройство, ОС и браузер. Если после начала проверки вышел новый deploy, запишите его commit SHA и не смешивайте результаты разных версий.
 
