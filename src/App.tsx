@@ -184,7 +184,7 @@ function HomePage() {
           <p className="hero-description">Клинические калькуляторы, шкалы и практические инструменты с прозрачной методикой, интерпретацией результатов и ссылками на источники.</p>
           <div className="hero-actions">
             <a className="primary-button" href="#categories"><Calculator size={17} /> Открыть калькуляторы</a>
-            <span className="local-note"><ShieldCheck size={16} /> Данные остаются на устройстве</span>
+            <span className="local-note"><ShieldCheck size={16} /> Расчёты выполняются в браузере</span>
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">
