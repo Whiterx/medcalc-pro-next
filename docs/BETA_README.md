@@ -25,7 +25,7 @@ MediCalc Pro — набор клинических калькуляторов, �
 
 ## 3. Версия для проверки
 
-Базовая версия, на которой завершён текущий технический этап: Deploy #854, commit `bc5ddc8e4e7903749d11a67c0717f1e114cb4343` (30.11.2026).
+Базовая версия, на которой завершён текущий технический этап: Deploy #861, commit `50261b4f4529e44fc4ab8e17c0400d6651b47448` (01.12.2026).
 
 - [Проверяемое веб-приложение](https://whiterx.github.io/medcalc-pro-next/)
 - [GitHub Actions — Deploy #854](https://github.com/Whiterx/medcalc-pro-next/actions/runs/46536626948)
