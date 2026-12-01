@@ -36,6 +36,7 @@ export const CAPRINI_FACTORS = [
   { key: 'heparinInducedThrombocytopenia', points: 3, label: 'Гепарин-индуцированная тромбоцитопения', detail: 'ГИТ в анамнезе или подтверждённая в текущем эпизоде.' },
   { key: 'anticardiolipinAntibodies', points: 3, label: 'Повышенный уровень антител к кардиолипину', detail: 'Подтверждённые антитела к кардиолипину.' },
   { key: 'lupusAnticoagulant', points: 3, label: 'Волчаночный антикоагулянт', detail: 'Подтверждённое наличие волчаночного антикоагулянта.' },
+  { key: 'otherThrombophilia', points: 3, label: 'Другая врождённая или приобретённая тромбофилия', detail: 'Другая установленная врождённая или приобретённая тромбофилия, не перечисленная отдельным пунктом.' },
 
   { key: 'strokeWithinMonth', points: 5, label: 'Инсульт в течение последнего месяца', detail: 'Инсульт давностью до 1 месяца.' },
   { key: 'multipleTraumaWithinMonth', points: 5, label: 'Множественная травма в течение последнего месяца', detail: 'Тяжёлая множественная травма давностью до 1 месяца.' },
