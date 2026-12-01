@@ -34,11 +34,15 @@ describe('calculateCaprini', () => {
     expect(calculateCaprini(input(18, { [fivePointFactor.key]: true })).score).toBe(5)
   })
 
-  it('classifies all clinical risk thresholds correctly', () => {
+  it('classifies the risk categories in section 2.8.1.2 of the Russian guideline correctly', () => {
     expect(calculateCaprini(input(40, { lowerLimbEdema: true })).risk).toBe('very-low')
     expect(calculateCaprini(input(40, { malignancy: true })).risk).toBe('low')
     expect(calculateCaprini(input(40, { personalVTE: true })).risk).toBe('moderate')
     expect(calculateCaprini(input(40, { personalVTE: true, familyVTE: true })).risk).toBe('high')
+  })
+
+  it('scores the additional thrombophilia factor listed in Appendix G6', () => {
+    expect(calculateCaprini(input(40, { otherThrombophilia: true })).score).toBe(3)
   })
 
   it('rejects missing, fractional, and out-of-range ages', () => {

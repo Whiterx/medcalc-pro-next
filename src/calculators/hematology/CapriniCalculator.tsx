@@ -73,7 +73,7 @@ export default function CapriniCalculator() {
           <div className="panel-heading"><div><span className="panel-kicker">ВОЗРАСТ И ФАКТОРЫ РИСКА</span><h2>Оцените пациента</h2></div><span className="points-label">Баллы 1 / 2 / 3 / 5</span></div>
           <div className="news2-section">
             <label className="calc-field"><b>Возраст, полных лет</b><input type="number" min="18" max="120" step="1" inputMode="numeric" value={values.ageYears ?? ''} onChange={(event) => updateAge(event.target.value)} placeholder="Введите возраст" /></label>
-            <small className="field-hint">Возрастные категории взаимоисключающие: 41–60 лет — 1 балл; 61–74 года — 2; ≥75 лет — 3.</small>
+            <small className="field-hint">Возрастные категории взаимоисключающие: 41–60 лет — 1 балл; 61–74 года — 2; ≥75 лет — 3 (в приложении Г7 КР РФ указано «75 и более лет»).</small>
           </div>
           {groups.map((group) => (
             <section className="news2-section" key={group.points}>
