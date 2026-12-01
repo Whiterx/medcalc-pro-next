@@ -37,6 +37,7 @@ export default function GCSCalculator() {
   const [values, setValues] = useState(initialValues)
   const [result, setResult] = useState<GCSResult | null>(null)
   const [error, setError] = useState('')
+  const [isTraumaticBrainInjury, setIsTraumaticBrainInjury] = useState(false)
 
   function updateField(field: keyof typeof initialValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }))
@@ -48,6 +49,7 @@ export default function GCSCalculator() {
     setValues(initialValues)
     setResult(null)
     setError('')
+    setIsTraumaticBrainInjury(false)
   }
 
   function handleCalculate(event: FormEvent<HTMLFormElement>) {
@@ -114,6 +116,7 @@ export default function GCSCalculator() {
             </div>
           </div>
 
+          <label className="sofa-check"><input type="checkbox" checked={isTraumaticBrainInjury} onChange={(event) => setIsTraumaticBrainInjury(event.target.checked)} /> Оценка проводится в контексте травматического повреждения мозга (ЧМТ)</label>
           {error && <p className="form-error" role="alert">{error}</p>}
           <div className="calculator-actions">
             <button className="primary-button" type="submit">Рассчитать GCS</button>
@@ -151,7 +154,7 @@ export default function GCSCalculator() {
               ? 'Один или несколько компонентов не поддаются оценке. Зафиксируйте доступные компоненты отдельно; общий балл не указывается.'
               : 'Запишите компоненты E, V и M вместе с суммой. Одна сумма не заменяет описание наблюдаемых реакций.'}</p>
           </div>
-          {result.total !== null && <div className="care-context">
+          {result.total !== null && isTraumaticBrainInjury && <div className="care-context">
             <b>Градация тяжести ЧМТ по GCS</b>
             <p>{result.total >= 13 ? '13–15 баллов: диапазон лёгкой ЧМТ.' : result.total >= 9 ? '9–12 баллов: диапазон ЧМТ средней тяжести.' : '3–8 баллов: диапазон тяжёлой ЧМТ.'}</p>
             <p>Эта градация применима именно к травматическому повреждению мозга и не является универсальной категорией нарушения сознания при инсульте, интоксикации, метаболических и других нетравматических состояниях. Оценивайте GCS в клиническом контексте и фиксируйте E, V и M отдельно.</p>
