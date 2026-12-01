@@ -73,8 +73,6 @@ export default defineConfig({
         navigateFallback: appBase + 'index.html',
         navigateFallbackDenylist: [/^\/medcalc-pro-next\/api\//],
         cleanupOutdatedCaches: true,
-        clientsClaim: true,
-        skipWaiting: true,
       },
     }),
   ],
