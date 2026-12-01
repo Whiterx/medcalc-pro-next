@@ -10,6 +10,9 @@ describe('calculateMRS', () => {
       expect(result.description.length).toBeGreaterThan(0)
     }
   })
+  it('clarifies that independent walking at score 3 may include walking aids', () => {
+    expect(calculateMRS(3, 'current').description).toContain('ходунков')
+  })
   it('groups scores 0–2 as independent and 3–5 as dependent', () => {
     expect(calculateMRS(0, 'current').functionalGroup).toContain('0–2')
     expect(calculateMRS(2, 'current').functionalGroup).toContain('0–2')
