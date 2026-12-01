@@ -48,9 +48,9 @@ export function calculateQTC(input: QTCInput): QTCResult {
 
   if (!Number.isFinite(heartRateBpm) || heartRateBpm <= 0 || !Number.isFinite(qtcMs) || qtcMs <= 0) throw new Error('Не удалось рассчитать QTc: проверьте значения QT и RR.')
 
-  // AHA/ACCF/HRS 2009 practical limits: men >=450 ms; women >=460 ms.
+  // AHA/ACCF/HRS 2009 practical limits: men >450 ms; women >=460 ms.
   const prolongedThresholdMs = input.sex === 'male' ? 450 : 460
-  const isProlonged = input.sex === 'male' ? qtcMs >= 450 : qtcMs >= 460
+  const isProlonged = input.sex === 'male' ? qtcMs > 450 : qtcMs >= 460
   const upper99thPercentile = input.sex === 'male' ? 470 : 480
   const above99thPercentile = qtcMs >= upper99thPercentile
   const category: QTCCategory = qtcMs > 500 ? 'markedly-prolonged' : isProlonged ? 'prolonged' : 'normal'
@@ -63,7 +63,7 @@ export function calculateQTC(input: QTCInput): QTCResult {
     : above99thPercentile
       ? 'QTc достигает или превышает ориентировочную верхнюю границу 99-го перцентиля для данного пола (470 мс у мужчин, 480 мс у женщин).'
       : isProlonged
-        ? 'QTc превышает практический клинический порог удлинения (мужчины ≥450 мс, женщины ≥460 мс), но не достигает 99-го перцентиля.'
+        ? 'QTc превышает практический клинический порог удлинения (мужчины >450 мс, женщины ≥460 мс), но не достигает 99-го перцентиля.'
         : 'QTc не превышает практический клинический порог удлинения для указанного пола. Это не означает отсутствия проаритмического риска.'
 
   return {
