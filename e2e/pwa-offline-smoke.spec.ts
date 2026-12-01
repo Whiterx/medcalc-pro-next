@@ -31,6 +31,6 @@ test('PWA manifest, service worker and calculator route work offline after first
   await context.setOffline(true)
   await page.goto('/medcalc-pro-next/calculators/qtc')
   await expect(page.locator('.calculator-shell')).toBeVisible()
-  await expect(page.getByRole('heading', { name: /QTc/i })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'QTc Calculator', exact: true })).toBeVisible()
   await expect(page.locator('.calculator-panel input[type="number"]').first()).toHaveValue('')
 })
