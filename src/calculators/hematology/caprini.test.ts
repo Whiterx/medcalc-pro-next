@@ -8,10 +8,10 @@ const input = (ageYears: number, factors: Partial<CapriniInput['factors']> = {})
 })
 
 describe('calculateCaprini', () => {
-  it('returns very low risk for a patient younger than 41 with no other factors', () => {
+  it('returns low risk for a patient younger than 41 with no other factors', () => {
     const result = calculateCaprini(input(40))
     expect(result.score).toBe(0)
-    expect(result.risk).toBe('very-low')
+    expect(result.risk).toBe('low')
   })
 
   it('applies mutually exclusive age bands at every boundary', () => {
@@ -34,11 +34,11 @@ describe('calculateCaprini', () => {
     expect(calculateCaprini(input(18, { [fivePointFactor.key]: true })).score).toBe(5)
   })
 
-  it('classifies all clinical risk thresholds correctly', () => {
-    expect(calculateCaprini(input(40, { lowerLimbEdema: true })).risk).toBe('very-low')
-    expect(calculateCaprini(input(40, { malignancy: true })).risk).toBe('low')
-    expect(calculateCaprini(input(40, { personalVTE: true })).risk).toBe('moderate')
-    expect(calculateCaprini(input(40, { personalVTE: true, familyVTE: true })).risk).toBe('high')
+  it('classifies the Russian guideline risk categories correctly', () => {
+    expect(calculateCaprini(input(40, { lowerLimbEdema: true })).risk).toBe('low')
+    expect(calculateCaprini(input(40, { malignancy: true })).risk).toBe('moderate')
+    expect(calculateCaprini(input(40, { personalVTE: true })).risk).toBe('high')
+    expect(calculateCaprini(input(40, { personalVTE: true, familyVTE: true })).risk).toBe('very-high')
   })
 
   it('rejects missing, fractional, and out-of-range ages', () => {
