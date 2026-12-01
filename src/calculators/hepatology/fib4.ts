@@ -30,7 +30,9 @@ export function classifyFIB4(
     throw new Error('Выберите систему порогов FIB-4.')
   }
 
-  const lowerRiskCutoff = thresholdProfile === 'russian' ? 1.3 : ageYears > 65 ? 2.0 : 1.3
+  // Both the Russian 2024 guideline and AASLD/EASL specify a lower cutoff
+  // of 2.0 in patients older than 65 years. Their upper cutoffs differ.
+  const lowerRiskCutoff = ageYears > 65 ? 2.0 : 1.3
   const upperRiskCutoff = thresholdProfile === 'russian' ? 3.25 : 2.67
 
   if (ageYears < 35) {
