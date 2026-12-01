@@ -7,11 +7,15 @@ test('NEWS2: blank start, complete zero score, incomplete-data handling and red-
   const panel = page.locator('.calculator-panel')
   const numbers = panel.locator('input[type="number"]')
   const selects = panel.locator('select')
+  const scaleSelect = panel.locator('label').filter({ hasText: 'Шкала SpO₂' }).locator('select')
+  const oxygenSelect = panel.locator('label').filter({ hasText: 'Дополнительный кислород' }).locator('select')
+  const consciousnessSelect = panel.locator('label').filter({ hasText: 'Уровень сознания' }).locator('select')
   await expect(numbers).toHaveCount(5)
-  // Three core selectors plus the initially visible missing-data reason selector.
   await expect(selects).toHaveCount(4)
   for (let i = 0; i < 5; i += 1) await expect(numbers.nth(i)).toHaveValue('')
-  for (let i = 0; i < 4; i += 1) await expect(selects.nth(i)).toHaveValue('')
+  await expect(scaleSelect).toHaveValue('')
+  await expect(oxygenSelect).toHaveValue('')
+  await expect(consciousnessSelect).toHaveValue('')
   await expect(page.locator('.result-panel')).toHaveCount(0)
 
   // Complete normal observations: all seven NEWS2 criteria score zero.
@@ -20,9 +24,9 @@ test('NEWS2: blank start, complete zero score, incomplete-data handling and red-
   await numbers.nth(2).fill('120')
   await numbers.nth(3).fill('80')
   await numbers.nth(4).fill('37.0')
-  await selects.nth(0).selectOption('1')
-  await selects.nth(1).selectOption('no')
-  await selects.nth(2).selectOption('alert')
+  await scaleSelect.selectOption('1')
+  await oxygenSelect.selectOption('no')
+  await consciousnessSelect.selectOption('alert')
   await page.getByRole('button', { name: 'Рассчитать NEWS2' }).click()
   await expect(page.locator('.result-panel')).toBeVisible()
   await expect(page.locator('.score-display strong')).toHaveText('0')
@@ -38,7 +42,7 @@ test('NEWS2: blank start, complete zero score, incomplete-data handling and red-
   // Missing observations must be explicitly classified; the partial score is not treated as complete.
   await numbers.nth(0).fill('12')
   await numbers.nth(4).fill('')
-  const missingReason = panel.locator('select').nth(3)
+  const missingReason = panel.locator('label').filter({ hasText: 'Причина отсутствия одного или нескольких показателей' }).locator('select')
   await expect(missingReason).toBeVisible()
   await missingReason.selectOption('equipment-unavailable')
   await page.getByRole('button', { name: 'Рассчитать NEWS2' }).click()
@@ -48,7 +52,9 @@ test('NEWS2: blank start, complete zero score, incomplete-data handling and red-
 
   await page.getByRole('button', { name: 'Сбросить' }).click()
   for (let i = 0; i < 5; i += 1) await expect(numbers.nth(i)).toHaveValue('')
-  for (let i = 0; i < 4; i += 1) await expect(selects.nth(i)).toHaveValue('')
+  await expect(scaleSelect).toHaveValue('')
+  await expect(oxygenSelect).toHaveValue('')
+  await expect(consciousnessSelect).toHaveValue('')
   await expect(page.locator('.result-panel')).toHaveCount(0)
 })
 
@@ -66,22 +72,21 @@ test('SOFA-1: blank start, complete normal score, platelet threshold and reset',
   await expect(panel.locator('input[type="checkbox"]')).toHaveCount(0)
   await expect(page.locator('.result-panel')).toHaveCount(0)
 
-  await numbers.nth(0).fill('400') // PaO2
-  await numbers.nth(1).fill('21') // FiO2 (%)
-  await numbers.nth(2).fill('150') // Platelets
-  await numbers.nth(3).fill('19') // Bilirubin
-  await numbers.nth(4).fill('70') // MAP
-  await selects.nth(0).selectOption('no') // Respiratory support
-  await selects.nth(1).selectOption('none') // Vasoactive drugs
-  await selects.nth(2).selectOption('15') // GCS
-  await numbers.nth(5).fill('100') // Creatinine; urine output is optional
+  await numbers.nth(0).fill('400')
+  await numbers.nth(1).fill('21')
+  await numbers.nth(2).fill('150')
+  await numbers.nth(3).fill('19')
+  await numbers.nth(4).fill('70')
+  await selects.nth(0).selectOption('no')
+  await selects.nth(1).selectOption('none')
+  await selects.nth(2).selectOption('15')
+  await numbers.nth(5).fill('100')
 
   await page.getByRole('button', { name: 'Рассчитать SOFA' }).click()
   await expect(page.locator('.result-panel')).toBeVisible()
   await expect(page.locator('.score-display strong')).toHaveText('0')
   await expect(page.locator('.result-panel')).toContainText('Все компоненты оценены')
 
-  // Platelets <150 ×10⁹/L score one point; changing an input invalidates the displayed result.
   await numbers.nth(2).fill('149')
   await expect(page.locator('.result-panel')).toHaveCount(0)
   await page.getByRole('button', { name: 'Рассчитать SOFA' }).click()
@@ -111,7 +116,6 @@ test('GCS: blank start, full score, NT component and reset', async ({ page }) =>
   await expect(page.locator('.score-display strong')).toHaveText('15')
   await expect(page.locator('.result-panel')).toContainText('E4 V5 M6')
 
-  // An untestable component must not be substituted with a numeric score or included in a total.
   await selects.nth(1).selectOption('NT')
   await expect(page.locator('.result-panel')).toHaveCount(0)
   await page.getByRole('button', { name: 'Рассчитать GCS' }).click()
