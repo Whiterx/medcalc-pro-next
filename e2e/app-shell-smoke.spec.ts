@@ -34,6 +34,11 @@ test('result history and risk basket are opt-in and clear independently', async 
   await fields.nth(4).fill('58')
   await page.getByRole('button', { name: 'Рассчитать CURB-65' }).click()
   await expect(page.locator('.result-panel')).toBeVisible()
+  const beforeSave = await page.evaluate(() => ({
+    history: localStorage.getItem('medcalc-pro-calculation-history'),
+    basket: localStorage.getItem('medcalc-pro-risk-basket'),
+  }))
+  expect(beforeSave).toEqual({ history: null, basket: null })
 
   await expect(page.getByRole('button', { name: 'В историю (0)' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'В корзину (0)' })).toBeVisible()
