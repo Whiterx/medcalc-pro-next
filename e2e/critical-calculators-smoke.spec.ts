@@ -56,8 +56,12 @@ test('ISTH DIC: version is not preselected; classic score requires eligibility a
   await expect(checks.nth(1)).not.toBeChecked()
   await expect(page.locator('.result-panel')).toHaveCount(0)
 
+  // The version selector is a required native control. The browser blocks form submission
+  // before React's submit handler runs, so verify native constraint validation rather than a custom alert.
   await page.getByRole('button', { name: 'Рассчитать ISTH DIC' }).click()
-  await expect(page.getByRole('alert')).toContainText('Выберите версию критериев ISTH')
+  expect(await selects.first().evaluate((element: HTMLSelectElement) => element.validity.valid)).toBe(false)
+  await expect(selects.first()).toHaveValue('')
+  await expect(page.locator('.result-panel')).toHaveCount(0)
 
   await selects.nth(0).selectOption('classic2001')
   await numbers.nth(0).fill('40')
