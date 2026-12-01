@@ -3,6 +3,8 @@ name: Deploy MediCalc Pro to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -25,9 +27,19 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+      - name: Report dependency audit details
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node -e 'const a=require("/tmp/npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities ?? {})) { const fix=typeof v.fixAvailable === "object" ? `${v.fixAvailable.name ?? name}@${v.fixAvailable.version ?? "?"}` : String(v.fixAvailable); const advisories=(v.via ?? []).map(x => typeof x === "string" ? x : x.title).join(" | "); console.log(`${v.severity.toUpperCase()} ${name}: direct=${v.isDirect}; range=${v.range}; fix=${fix}; advisories=${advisories}`) }'
+      - name: Enforce dependency security audit
+        run: npm audit --audit-level=moderate
       - name: Run calculator tests
         run: npm run test
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Run browser smoke tests
+        run: npm run test:e2e
       - name: Build
         run: npm run build
       - name: Upload Pages artifact
@@ -36,6 +48,7 @@ jobs:
           path: ./dist
 
   deploy:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
