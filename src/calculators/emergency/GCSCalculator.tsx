@@ -149,6 +149,12 @@ export default function GCSCalculator() {
           <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ ОЦЕНКИ</span><span className="risk-tag">{result.hasUntestableComponent ? 'Есть NT-компонент' : 'Все компоненты оценены'}</span></div>
           <div className="score-display"><strong>{result.total ?? 'NT'}</strong><span>{result.total === null ? 'общий балл не рассчитывается' : '/ 15 баллов'}</span></div>
           <div className="care-context">
+            <b>Что означает общий балл</b>
+            <p>{result.total === null
+              ? 'Из-за компонента NT общий балл не рассчитывается: оцените и документируйте доступные реакции E, V и M отдельно.'
+              : <>Общий балл — сумма E + V + M в диапазоне 3–15. {result.total === 15 ? '15 — максимальный балл, все три компонента имеют максимальную оценку.' : result.total === 3 ? '3 — минимальный балл, все три компонента имеют минимальную оценку.' : 'Промежуточная сумма отражает сочетание глазной, речевой и двигательной реакций.'} Одинаковая сумма может складываться из разных сочетаний компонентов.</>}</p>
+          </div>
+          <div className="care-context">
             <b>Компоненты: {result.notation}</b>
             <p>{result.total === null
               ? 'Один или несколько компонентов не поддаются оценке. Зафиксируйте доступные компоненты отдельно; общий балл не указывается.'
