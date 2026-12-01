@@ -5,7 +5,7 @@ import { calculateISTHDIC, type DICResult, type DICVersion, type DimerCategory }
 import { DIC_ISTH_REFERENCE } from './dicISTH.reference'
 
 const initialValues = {
-  version: 'classic2001' as DICVersion,
+  version: '' as '' | DICVersion,
   underlyingDisorderPresent: false,
   plateletCount: '',
   ptProlongationSeconds: '',
@@ -28,6 +28,11 @@ export default function DICISTHCalculator() {
 
   function handleCalculate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (values.version === '') {
+      setError('Выберите версию критериев ISTH.')
+      setResult(null)
+      return
+    }
     if (values.plateletCount === '' || values.ptProlongationSeconds === '' || values.fibrinogenGPerL === '') {
       setError('Введите тромбоциты, удлинение ПВ и фибриноген.')
       setResult(null)
@@ -87,12 +92,13 @@ export default function DICISTHCalculator() {
           </div>
           <label className="calc-field field-full">
             <span>Версия ISTH</span>
-            <select value={values.version} onChange={(event) => updateField('version', event.target.value as DICVersion)}>
+            <select required value={values.version} onChange={(event) => updateField('version', event.target.value as '' | DICVersion)}>
+              <option value="">Выберите версию критериев</option>
               <option value="classic2001">Классические критерии ISTH (2001) — основной вариант</option>
               <option value="updated2025">Обновлённые критерии ISTH SSC 2025 — дополнительный вариант</option>
             </select>
           </label>
-          <p className="field-hint">По умолчанию используется классическая версия ISTH 2001. КР РФ по сепсису 2024 рекомендуют лабораторную оценку ДВС; КР РФ по внематочной беременности приводят ISTH 2001. Обновление ISTH SSC 2025 — дополнительное международное предложение, пока не отражённое в этих российских КР.</p>
+          <p className="field-hint">Классическая версия ISTH 2001 — основной вариант. КР РФ по сепсису 2024 рекомендуют лабораторную оценку ДВС; КР РФ по внематочной беременности приводят ISTH 2001. Обновление ISTH SSC 2025 — дополнительное международное предложение, пока не отражённое в этих российских КР. Выберите версию до ввода лабораторных показателей.</p>
           <label className="check-field">
             <input type="checkbox" checked={values.underlyingDisorderPresent} onChange={(event) => updateField('underlyingDisorderPresent', event.target.checked)} />
             <span>У пациента имеется основное заболевание, ассоциированное с ДВС (обязательное условие применения score)</span>
