@@ -1,6 +1,16 @@
 # MediCalc Pro — manual platform QA checklist
 
-Run this checklist after each release on real devices. GitHub Actions verifies tests, TypeScript compilation and static build; it does not replace browser, iOS or Telegram testing.
+## Что уже проверяется автоматически в CI
+
+Последний успешный production Deploy выполняет:
+- прямое открытие всех 49 маршрутов каталога в desktop Chromium и mobile Chromium; проверяются заголовок, пустые числовые поля, отсутствие устаревшего результата и ошибок страницы;
+- функциональные сценарии для CURB-65, NEWS2, SOFA-1, GCS, HEART, ISTH DIC, NIHSS, Wells DVT, Wells PE и Padua;
+- поиск по русским клиническим терминам, сохранение темы после перезагрузки, добровольное сохранение сводок в History/Risk Basket и их раздельную очистку;
+- unit-тесты, dependency audit, TypeScript/build и загрузку Pages artifact.
+
+Это не клиническая валидация и не проверка реальных iOS/Android/Telegram контейнеров. **Ручной чек-лист ниже предназначен для короткой проверки платформы на реальном устройстве; повторно проходить все 49 калькуляторов вручную не требуется.** Используйте только синтетические или надлежащим образом обезличенные сценарии.
+
+Перед ручной проверкой зафиксируйте SHA последнего успешного production Deploy ветки `main` по [GitHub Actions](https://github.com/Whiterx/medcalc-pro-next/actions/workflows/deploy.yml).
 
 ## 1. Desktop browser
 
