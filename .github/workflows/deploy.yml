@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Report dependency audit details
         run: |
           npm audit --json > /tmp/npm-audit.json || true
@@ -46,22 +46,6 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
-      - name: Commit generated npm lockfile
-        if: github.event_name == 'pull_request'
-        run: |
-          cp package-lock.json "$RUNNER_TEMP/package-lock.json"
-          git fetch origin "$GITHUB_HEAD_REF"
-          git checkout -B "$GITHUB_HEAD_REF" FETCH_HEAD
-          cp "$RUNNER_TEMP/package-lock.json" package-lock.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if git diff --cached --quiet; then
-            echo "package-lock.json is unchanged"
-            exit 0
-          fi
-          git commit -m "build: add npm dependency lockfile"
-          git push origin "HEAD:$GITHUB_HEAD_REF"
 
   deploy:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
