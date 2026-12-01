@@ -228,14 +228,21 @@ export default function SOFACalculator() {
       {result && <section className="result-panel" aria-live="polite">
         <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ ОЦЕНКИ</span><span className={result.hasUntestableComponent ? 'risk-tag risk-high' : 'risk-tag risk-low'}>{result.hasUntestableComponent ? 'Есть NT-компонент' : 'Все компоненты оценены'}</span></div>
         <div className="score-display"><strong>{result.total ?? 'NT'}</strong><span>{result.total === null ? 'общий балл не рассчитывается' : '/ 24 балла'}</span></div>
-        {result.delta !== null && <div className="care-context"><b>ΔSOFA: {result.delta > 0 ? '+' : ''}{result.delta}</b><p>Разница между текущим и указанным исходным баллом. Интерпретируйте только с учётом клинического контекста.</p></div>}
+        <div className="care-context">
+          <b>{result.total === null ? 'Общая сумма не интерпретируется' : 'Как интерпретировать общую сумму'}</b>
+          <p>{result.total === null
+            ? 'Один или несколько компонентов отмечены NT. Не трактуйте неполную сумму как полный SOFA и не сравнивайте её с полной оценкой 0–24.'
+            : 'Оригинальная SOFA-1 суммирует шесть компонентов (0–4 каждый; общий диапазон 0–24). Чем выше полный балл, тем выраженнее учитываемая органная дисфункция. Универсальных категорий «низкий / средний / высокий» для общей суммы и индивидуальной вероятности исхода эта шкала не устанавливает.'}</p>
+          <p>Сравнивайте повторные оценки во времени; для каждого компонента используйте худшее значение за оцениваемые сутки.</p>
+        </div>
+        {result.delta !== null && <div className="care-context"><b>ΔSOFA: {result.delta > 0 ? '+' : ''}{result.delta}</b><p>Изменение относительно указанного исходного балла. При подозреваемой инфекции острое увеличение на ≥2 балла относительно исходного уровня используется в Sepsis-3 как операциональный критерий органной дисфункции. Это не самостоятельный диагноз сепсиса; учитывайте предшествующую острую/хроническую органную дисфункцию и клинический контекст.</p></div>}
         <h3>Разбор компонентов</h3>
         <div className="criteria-list">{result.components.map((item) => <div className="criterion-row" key={item.key}><span className="criterion-point active">{item.points ?? 'NT'}</span><span><b>{item.label}</b><small>{item.detail}</small></span><span className="criterion-status">{item.points === null ? 'NT' : 'балла'}</span></div>)}</div>
         <p className="clinical-warning"><ShieldAlert size={14} /> SOFA описывает степень органной дисфункции и динамику; не является самостоятельным инструментом диагностики или лечения.</p>
       </section>}
 
       <section className="reference-panel"><div><span className="panel-kicker">ИСТОЧНИК И МЕТОДИКА</span><h2>{SOFA_REFERENCE.title}</h2><p>{SOFA_REFERENCE.originalSource}</p></div><a href={SOFA_REFERENCE.originalUrl} target="_blank" rel="noreferrer">Оригинальная публикация ↗</a><small>{SOFA_REFERENCE.organisation}. Проверено: {SOFA_REFERENCE.accessed}. {SOFA_REFERENCE.notes[0]}</small></section>
-      <p className="calculator-disclaimer">Образовательный инструмент для взрослых. Не заменяет клиническую оценку, локальные протоколы и решение специалиста.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки клинической оценки у взрослых. Не заменяет оценку динамики, локальные протоколы и клиническое решение. Это оригинальная SOFA-1; не смешивайте её пороги с отдельной обновлённой SOFA-2.</p>
     </main>
   )
 }
