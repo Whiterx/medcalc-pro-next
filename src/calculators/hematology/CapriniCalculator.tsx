@@ -73,7 +73,7 @@ export default function CapriniCalculator() {
           <div className="panel-heading"><div><span className="panel-kicker">ВОЗРАСТ И ФАКТОРЫ РИСКА</span><h2>Оцените пациента</h2></div><span className="points-label">Баллы 1 / 2 / 3 / 5</span></div>
           <div className="news2-section">
             <label className="calc-field"><b>Возраст, полных лет</b><input type="number" min="18" max="120" step="1" inputMode="numeric" value={values.ageYears ?? ''} onChange={(event) => updateAge(event.target.value)} placeholder="Введите возраст" /></label>
-            <small className="field-hint">Возрастные категории взаимоисключающие: 41–60 лет — 1 балл; 61–74 года — 2; в таблице КР указано «старше 75 лет» — 3. Граница ровно 75 лет требует сверки с первоисточником.</small>
+            <small className="field-hint">Возрастные категории взаимоисключающие: 41–60 лет — 1 балл; 61–74 года — 2; ≥75 лет — 3 (в приложении Г7 КР РФ указано «75 и более лет»).</small>
           </div>
           {groups.map((group) => (
             <section className="news2-section" key={group.points}>
@@ -102,12 +102,12 @@ export default function CapriniCalculator() {
         </form>
         <aside className="calculator-aside">
           <div className="info-panel"><div className="info-icon"><BookOpen size={18} /></div><h3>Для хирургических пациентов</h3><p>КР Минздрава РФ рекомендуют Caprini для стратификации риска ВТЭО у хирургических пациентов. Для госпитализированных нехирургических пациентов применяются Padua или IMPROVE VTE.</p></div>
-          <div className="threshold-panel"><h3>Группы риска по КР РФ</h3><p><b>0–1:</b> низкий риск.</p><p><b>2:</b> умеренный риск.</p><p><b>3–4:</b> высокий риск.</p><p><b>≥5:</b> очень высокий риск.</p><p>Групповые оценки без профилактики: менее 0,5%; около 1,5%; около 3%; от 6% соответственно. Это не индивидуальная вероятность.</p></div>
+          <div className="threshold-panel"><h3>Группы риска по КР РФ</h3><p><b>0–1:</b> очень низкий риск.</p><p><b>2:</b> низкий риск.</p><p><b>3–4:</b> умеренный риск.</p><p><b>≥5:</b> высокий риск.</p><p>Групповые оценки без профилактики: менее 0,5%; около 1,5%; около 3%; от 6% соответственно. Это не индивидуальная вероятность.</p></div>
         </aside>
       </div>
       {result && (
         <section className="result-panel" aria-live="polite">
-          <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className={`risk-tag ${result.risk === 'high' || result.risk === 'very-high' ? 'risk-high' : result.risk === 'moderate' ? 'risk-moderate' : 'risk-low'}`}>Caprini · {result.categoryLabel}</span></div>
+          <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className={`risk-tag ${result.risk === 'high' ? 'risk-high' : result.risk === 'moderate' ? 'risk-moderate' : 'risk-low'}`}>Caprini · {result.categoryLabel}</span></div>
           <div className="score-display"><strong>{result.score}</strong><span>баллов</span></div>
           <div className="result-summary"><b>{result.categoryLabel}</b><small>Ориентировочная групповая частота ВТЭО без профилактики: {result.groupRiskEstimate}.</small></div>
           <h3>Разбор факторов</h3>
