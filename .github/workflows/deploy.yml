@@ -28,10 +28,14 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Apply non-breaking dependency security fixes
+        run: npm audit fix || true
       - name: Report dependency audit details
         run: |
           npm audit --json > /tmp/npm-audit.json || true
           node -e 'const a=require("/tmp/npm-audit.json"); for (const [name,v] of Object.entries(a.vulnerabilities ?? {})) { const fix=typeof v.fixAvailable === "object" ? `${v.fixAvailable.name ?? name}@${v.fixAvailable.version ?? "?"}` : String(v.fixAvailable); const advisories=(v.via ?? []).map(x => typeof x === "string" ? x : x.title).join(" | "); console.log(`${v.severity.toUpperCase()} ${name}: direct=${v.isDirect}; range=${v.range}; fix=${fix}; advisories=${advisories}`) }'
+      - name: Enforce dependency security audit
+        run: npm audit --audit-level=moderate
       - name: Run calculator tests
         run: npm run test
       - name: Install Playwright browser
