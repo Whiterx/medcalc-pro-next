@@ -1,4 +1,4 @@
-export type H2FPEFAF = 'none' | 'paroxysmal' | 'persistent' | 'permanent'
+export type H2FPEFAF = 'none' | 'paroxysmal' | 'permanent'
 
 export interface H2FPEFInput {
   ageYears: number
@@ -40,8 +40,8 @@ export function calculateH2FPEF(input: H2FPEFInput): H2FPEFResult {
   if (!Number.isInteger(input.antihypertensiveCount) || input.antihypertensiveCount < 0) {
     throw new Error('Количество антигипертензивных препаратов должно быть целым числом 0 или больше.')
   }
-  if (input.atrialFibrillation !== 'none' && input.atrialFibrillation !== 'paroxysmal' && input.atrialFibrillation !== 'persistent' && input.atrialFibrillation !== 'permanent') {
-    throw new Error('Укажите тип фибрилляции предсердий.')
+  if (input.atrialFibrillation !== 'none' && input.atrialFibrillation !== 'paroxysmal' && input.atrialFibrillation !== 'permanent') {
+    throw new Error('По выбранной версии КР РФ укажите отсутствие, пароксизмальную или постоянную ФП.')
   }
   if (!Number.isFinite(input.paspMmHg) || input.paspMmHg <= 0) {
     throw new Error('СДЛА по данным ЭхоКГ должна быть конечным числом больше 0 мм рт. ст.')
@@ -53,7 +53,7 @@ export function calculateH2FPEF(input: H2FPEFInput): H2FPEFResult {
   const components: H2FPEFComponent[] = [
     { key: 'bmi', label: 'ИМТ', value: `${input.bmi} кг/м²`, points: input.bmi >= 30 ? 2 : 0, criterion: '≥30 кг/м² (КР РФ 2024)' },
     { key: 'antihypertensives', label: 'Антигипертензивная терапия', value: `${input.antihypertensiveCount} препаратов`, points: input.antihypertensiveCount >= 2 ? 1 : 0, criterion: '≥2 препарата' },
-    { key: 'atrialFibrillation', label: 'Фибрилляция предсердий', value: input.atrialFibrillation === 'none' ? 'Нет' : input.atrialFibrillation === 'paroxysmal' ? 'Пароксизмальная' : input.atrialFibrillation === 'persistent' ? 'Персистирующая' : 'Постоянная', points: input.atrialFibrillation === 'none' ? 0 : 3, criterion: 'Пароксизмальная или постоянная/персистирующая ФП — 3 балла' },
+    { key: 'atrialFibrillation', label: 'Фибрилляция предсердий', value: input.atrialFibrillation === 'none' ? 'Нет' : input.atrialFibrillation === 'paroxysmal' ? 'Пароксизмальная' : 'Постоянная', points: input.atrialFibrillation === 'none' ? 0 : 3, criterion: 'Пароксизмальная или постоянная ФП по КР РФ 2024 — 3 балла' },
     { key: 'pasp', label: 'Систолическое давление в лёгочной артерии (СДЛА)', value: `${input.paspMmHg} мм рт. ст.`, points: input.paspMmHg > 35 ? 1 : 0, criterion: '>35 мм рт. ст. по ЭхоКГ' },
     { key: 'age', label: 'Возраст', value: `${input.ageYears} лет`, points: input.ageYears > 60 ? 1 : 0, criterion: '>60 лет' },
     { key: 'fillingPressure', label: 'Отношение E/e′', value: String(input.eOverEPrime), points: input.eOverEPrime > 9 ? 1 : 0, criterion: '>9 по допплер-ЭхоКГ' },
