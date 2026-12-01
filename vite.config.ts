@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
@@ -6,6 +6,9 @@ const appBase = '/medcalc-pro-next/'
 
 export default defineConfig({
   base: appBase,
+  test: {
+    exclude: ['**/node_modules/**', '**/dist/**', 'e2e/**'],
+  },
   plugins: [
     react(),
     VitePWA({
