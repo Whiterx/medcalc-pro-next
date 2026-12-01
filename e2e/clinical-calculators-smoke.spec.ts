@@ -8,9 +8,10 @@ test('NEWS2: blank start, complete zero score, incomplete-data handling and red-
   const numbers = panel.locator('input[type="number"]')
   const selects = panel.locator('select')
   await expect(numbers).toHaveCount(5)
-  await expect(selects).toHaveCount(3)
+  // Three core selectors plus the initially visible missing-data reason selector.
+  await expect(selects).toHaveCount(4)
   for (let i = 0; i < 5; i += 1) await expect(numbers.nth(i)).toHaveValue('')
-  for (let i = 0; i < 3; i += 1) await expect(selects.nth(i)).toHaveValue('')
+  for (let i = 0; i < 4; i += 1) await expect(selects.nth(i)).toHaveValue('')
   await expect(page.locator('.result-panel')).toHaveCount(0)
 
   // Complete normal observations: all seven NEWS2 criteria score zero.
@@ -47,7 +48,7 @@ test('NEWS2: blank start, complete zero score, incomplete-data handling and red-
 
   await page.getByRole('button', { name: 'Сбросить' }).click()
   for (let i = 0; i < 5; i += 1) await expect(numbers.nth(i)).toHaveValue('')
-  for (let i = 0; i < 3; i += 1) await expect(selects.nth(i)).toHaveValue('')
+  for (let i = 0; i < 4; i += 1) await expect(selects.nth(i)).toHaveValue('')
   await expect(page.locator('.result-panel')).toHaveCount(0)
 })
 
