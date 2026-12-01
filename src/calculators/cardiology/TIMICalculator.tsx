@@ -162,7 +162,7 @@ export default function TIMICalculator() {
         <a href={TIMI_REFERENCE.russianGuidelineUrl} target="_blank" rel="noreferrer">КР Минздрава РФ 2024 ↗</a><a href={TIMI_REFERENCE.url} target="_blank" rel="noreferrer">Исходная публикация Antman 2000 ↗</a>
         <small>Публикация: {TIMI_REFERENCE.published}. Проверено: {TIMI_REFERENCE.accessed}. {TIMI_REFERENCE.notes[7]}</small>
       </section>
-      <p className="calculator-disclaimer">Образовательный инструмент. Не заменяет клиническую оценку и не предназначен для самостоятельного выбора тактики лечения.</p>
+      <p className="calculator-disclaimer">Инструмент поддержки клинической оценки при подозрении на ОКС. Не заменяет клиническое решение, серийные ЭКГ и биомаркеры, а также действующие рекомендации и локальный протокол.</p>
     </main>
   )
 }
