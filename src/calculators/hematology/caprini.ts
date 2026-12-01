@@ -54,7 +54,7 @@ export interface CapriniCriterion {
   interpretation: string
 }
 
-export type CapriniRisk = 'very-low' | 'low' | 'moderate' | 'high'
+export type CapriniRisk = 'low' | 'moderate' | 'high' | 'very-high'
 
 export interface CapriniResult {
   score: number
@@ -95,8 +95,8 @@ export function calculateCaprini(input: CapriniInput): CapriniResult {
   ]
   const score = criteria.reduce((sum, criterion) => sum + criterion.points, 0)
 
-  if (score <= 1) return { score, risk: 'very-low', categoryLabel: 'Очень низкий риск ВТЭО (0–1 балл)', groupRiskEstimate: '<0,5% без профилактики', criteria }
-  if (score === 2) return { score, risk: 'low', categoryLabel: 'Низкий риск ВТЭО (2 балла)', groupRiskEstimate: 'около 1,5% без профилактики', criteria }
-  if (score <= 4) return { score, risk: 'moderate', categoryLabel: 'Умеренный риск ВТЭО (3–4 балла)', groupRiskEstimate: 'около 3% без профилактики', criteria }
-  return { score, risk: 'high', categoryLabel: 'Высокий риск ВТЭО (≥5 баллов)', groupRiskEstimate: 'около 6% и выше без профилактики', criteria }
+  if (score <= 1) return { score, risk: 'low', categoryLabel: 'Низкий риск ВТЭО (0–1 балл)', groupRiskEstimate: '<0,5% без профилактики', criteria }
+  if (score === 2) return { score, risk: 'moderate', categoryLabel: 'Умеренный риск ВТЭО (2 балла)', groupRiskEstimate: 'около 1,5% без профилактики', criteria }
+  if (score <= 4) return { score, risk: 'high', categoryLabel: 'Высокий риск ВТЭО (3–4 балла)', groupRiskEstimate: 'около 3% без профилактики', criteria }
+  return { score, risk: 'very-high', categoryLabel: 'Очень высокий риск ВТЭО (≥5 баллов)', groupRiskEstimate: 'около 6% и выше без профилактики', criteria }
 }
