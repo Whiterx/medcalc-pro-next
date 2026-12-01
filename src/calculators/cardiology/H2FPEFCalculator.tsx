@@ -8,7 +8,7 @@ const initialValues = {
   ageYears: '',
   bmi: '',
   antihypertensiveCount: '',
-  atrialFibrillation: '' as '' | 'none' | 'paroxysmal' | 'persistent' | 'permanent',
+  atrialFibrillation: '' as '' | 'none' | 'paroxysmal' | 'permanent',
   paspMmHg: '',
   eOverEPrime: '',
   lvefAtLeast50: false,
@@ -37,7 +37,7 @@ export default function H2FPEFCalculator() {
         ageYears: Number(values.ageYears),
         bmi: Number(values.bmi),
         antihypertensiveCount: Number(values.antihypertensiveCount),
-        atrialFibrillation: values.atrialFibrillation as 'none' | 'paroxysmal' | 'persistent' | 'permanent',
+        atrialFibrillation: values.atrialFibrillation as 'none' | 'paroxysmal' | 'permanent',
         paspMmHg: Number(values.paspMmHg),
         eOverEPrime: Number(values.eOverEPrime),
         lvefAtLeast50: values.lvefAtLeast50,
@@ -91,12 +91,11 @@ export default function H2FPEFCalculator() {
           </div>
 
           <label className="calc-field field-full">
-            <span>Фибрилляция предсердий <small>3 балла при пароксизмальной, персистирующей или постоянной ФП</small></span>
+            <span>Фибрилляция предсердий <small>3 балла при пароксизмальной или постоянной ФП (КР РФ 2024)</small></span>
             <select value={values.atrialFibrillation} onChange={(event) => updateField('atrialFibrillation', event.target.value as typeof initialValues.atrialFibrillation)}>
               <option value="">Не выбрано</option>
               <option value="none">Нет</option>
               <option value="paroxysmal">Пароксизмальная</option>
-              <option value="persistent">Персистирующая</option>
               <option value="permanent">Постоянная</option>
             </select>
           </label>
