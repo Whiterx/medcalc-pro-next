@@ -39,6 +39,9 @@ Run this checklist after each release on real devices. GitHub Actions verifies t
 
 - Saved calculation history and Risk Basket are opt-in: the user must press the corresponding save button.
 - Only calculator name, displayed result summary, interpretation, route and timestamp are stored in this browser's local storage. Raw form values and patient identifiers are not intentionally saved.
+- External static resources are requested: Google Fonts via CSS `@import`, and Telegram WebApp SDK from `telegram.org` via a global script tag. These requests may expose ordinary network metadata to those providers. This was identified by static source inspection; verify actual requests in browser DevTools for a complete network audit.
+- The PWA Workbox configuration precaches local app assets (JS/CSS/HTML/SVG/webmanifest/woff2). This is app-resource caching, not server-side persistence of calculator form values.
+- A static source review did not find an application code path that sends calculator inputs to a backend, but this is not a substitute for browser network inspection.
 - Recently opened history stores calculator routes only.
 - Clearing History, Risk Basket and recently opened routes is available separately.
 - This client-only application does not authenticate Telegram users or validate Telegram `initData` on a server. Do not treat the Mini App bridge as authentication, authorization or payment infrastructure.
