@@ -89,7 +89,7 @@ export default function CapriniCalculator() {
           ))}
           <div className="news2-section">
             <label className="form-check">
-              <input type="checkbox" className="form-check__input" checked={allFactorsAssessed} onChange={(event) => { setAllFactorsAssessed(event.target.checked); setError('') }} />
+              <input type="checkbox" className="form-check__input" checked={allFactorsAssessed} onChange={(event) => { setAllFactorsAssessed(event.target.checked); setResult(null); setError('') }} />
               <span className="form-check__label"><b>Подтверждаю: все факторы оценены</b><small>Возраст указан, каждый пункт проверен; неотмеченные факторы отсутствуют. При изменении любого значения подтверждение потребуется повторить.</small></span>
             </label>
           </div>
