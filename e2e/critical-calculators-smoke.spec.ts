@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test('HEART: empty start, threshold calculation, invalidation and reset', async ({ page }) => {
   await page.goto('/medcalc-pro-next/calculators/heart')
-  await expect(page.getByRole('heading', { name: 'HEART Score' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'HEART Score', exact: true })).toBeVisible()
 
   const panel = page.locator('.calculator-panel')
   const selects = panel.locator('select')
