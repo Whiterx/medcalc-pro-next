@@ -50,6 +50,7 @@ export function convertLabValue(
     ? value * definition.siToConventionalMultiplier
     : value / definition.siToConventionalMultiplier
   if (!Number.isFinite(converted)) throw new Error('Результат преобразования выходит за допустимый диапазон.')
+  if (value !== 0 && converted === 0) throw new Error('Результат преобразования слишком мал для точного представления числом.')
   return converted
 }
 
