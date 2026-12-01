@@ -18,8 +18,11 @@ test('PWA manifest, service worker and calculator route work offline after first
   await page.waitForFunction(async () => {
     if (!('serviceWorker' in navigator)) return false
     const registration = await navigator.serviceWorker.getRegistration('/medcalc-pro-next/')
-    return registration?.active?.state === 'activated' && Boolean(navigator.serviceWorker.controller)
+    return registration?.active?.state === 'activated'
   }, { timeout: 15_000 })
+  // In prompt mode the first active worker does not claim the initial page; the next navigation is controlled.
+  await page.reload()
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), { timeout: 10_000 })
 
   await page.goto('/medcalc-pro-next/calculators/qtc')
   await expect(page.locator('.calculator-shell')).toBeVisible()
