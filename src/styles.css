@@ -968,57 +968,59 @@ label:has(select:focus-visible) {
   .pwa-status-actions button { flex:1; }
 }
 
-/* Home hero: compact layout while preserving the existing illustration */
+/* Home hero: noticeably more compact while preserving the existing illustration */
 .hero {
   min-height: 0;
-  padding: 38px 44px;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 28px;
+  padding: 24px 36px;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 18px;
 }
 .hero h1 {
-  margin: 13px 0 11px;
-  font-size: clamp(30px, 3.6vw, 44px);
-  line-height: 1.12;
+  margin: 9px 0 9px;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.08;
 }
 .hero-description {
-  max-width: 500px;
-  font-size: 14px;
-  line-height: 1.65;
+  max-width: 480px;
+  font-size: 13px;
+  line-height: 1.55;
 }
-.hero-actions { margin-top: 19px; gap: 15px; }
+.hero-actions { margin-top: 14px; gap: 13px; }
 .hero-visual {
-  min-height: 250px;
-  transform: scale(.82);
+  min-height: 200px;
+  transform: scale(.70);
   transform-origin: center;
 }
 .visual-card {
-  width: 220px;
-  height: 206px;
-  padding: 17px;
+  width: 205px;
+  height: 190px;
+  padding: 16px;
 }
-.visual-number { margin-top: 22px; font-size: 68px; }
-.visual-number span { font-size: 38px; }
-.chip-top { top: 20px; right: 4px; }
-.chip-bottom { bottom: 20px; left: 4px; }
+.visual-number { margin-top: 19px; font-size: 60px; }
+.visual-number span { font-size: 36px; }
+.chip-top { top: 14px; right: 5px; }
+.chip-bottom { bottom: 14px; left: 5px; }
 
 @media (max-width: 850px) {
-  .hero { padding: 32px 30px; gap: 12px; }
-  .hero h1 { font-size: clamp(28px, 4vw, 38px); }
-  .hero-visual { min-height: 225px; transform: scale(.74); }
+  .hero { padding: 22px 26px; gap: 8px; }
+  .hero h1 { font-size: clamp(27px, 3.8vw, 35px); }
+  .hero-visual { min-height: 185px; transform: scale(.64); }
 }
 
 @media (max-width: 620px) {
   .hero {
-    padding: 30px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px 18px 14px;
     gap: 0;
   }
-  .hero h1 { margin: 12px 0 10px; font-size: clamp(29px, 8vw, 36px); }
-  .hero-description { font-size: 14px; line-height: 1.6; }
-  .hero-actions { margin-top: 17px; gap: 11px; }
+  .hero h1 { margin: 9px 0 8px; font-size: clamp(27px, 7.5vw, 33px); }
+  .hero-description { font-size: 13px; line-height: 1.5; }
+  .hero-actions { margin-top: 13px; gap: 10px; }
   .hero-visual {
-    min-height: 205px;
+    min-height: 175px;
     margin-top: 0;
-    transform: scale(.68);
+    transform: scale(.60);
   }
 }
-
