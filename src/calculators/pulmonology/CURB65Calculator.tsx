@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowLeft, BookOpen, RotateCcw, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import ThemeToggle from '../../components/ThemeToggle'
 import { calculateCURB65, type CURB65Input, type CURB65Result } from './curb65'
 import { CURB65_REFERENCE } from './curb65.reference'
 
@@ -71,7 +70,7 @@ export default function CURB65Calculator() {
     <main className="app-shell calculator-shell">
       <div className="calculator-topline">
         <Link className="back-link" to="/"><ArrowLeft size={16} /> Каталог инструментов</Link>
-        <div className="topbar-actions"><span className="version-label">ПУЛЬМОНОЛОГИЯ · CURB-65</span><ThemeToggle /></div>
+        <span className="version-label">ПУЛЬМОНОЛОГИЯ · CURB-65</span>
       </div>
 
       <section className="calculator-heading">
