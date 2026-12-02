@@ -97,9 +97,13 @@ test('calculator theme toggle stays anchored to the viewport on desktop and mobi
       const initial = await toggle.boundingBox()
       expect(initial).not.toBeNull()
 
-      for (const scrollY of [350, 700]) {
-        await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), scrollY)
-        await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(scrollY)
+      const maxScrollY = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
+      expect(maxScrollY).toBeGreaterThan(0)
+
+      for (const requestedScrollY of [350, 700]) {
+        const targetScrollY = Math.min(requestedScrollY, maxScrollY)
+        await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), targetScrollY)
+        await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(targetScrollY)
         const current = await toggle.boundingBox()
         expect(current).not.toBeNull()
         expect(Math.abs((current?.y ?? 0) - (initial?.y ?? 0))).toBeLessThanOrEqual(1)
