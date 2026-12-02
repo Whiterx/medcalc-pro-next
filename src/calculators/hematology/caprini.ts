@@ -56,11 +56,14 @@ export interface CapriniCriterion {
 }
 
 export type CapriniRisk = 'very-low' | 'low' | 'moderate' | 'high'
+export type CapriniAppendixRisk = 'low' | 'moderate' | 'high' | 'very-high' | 'extremely-high'
 
 export interface CapriniResult {
   score: number
   risk: CapriniRisk
   categoryLabel: string
+  appendixRisk: CapriniAppendixRisk
+  appendixCategoryLabel: string
   groupRiskEstimate: string
   criteria: CapriniCriterion[]
 }
@@ -96,8 +99,30 @@ export function calculateCaprini(input: CapriniInput): CapriniResult {
   ]
   const score = criteria.reduce((sum, criterion) => sum + criterion.points, 0)
 
-  if (score <= 1) return { score, risk: 'very-low', categoryLabel: 'Очень низкий риск ВТЭО (0–1 балл)', groupRiskEstimate: '<0,5% без профилактики', criteria }
-  if (score === 2) return { score, risk: 'low', categoryLabel: 'Низкий риск ВТЭО (2 балла)', groupRiskEstimate: 'около 1,5% без профилактики', criteria }
-  if (score <= 4) return { score, risk: 'moderate', categoryLabel: 'Умеренный риск ВТЭО (3–4 балла)', groupRiskEstimate: 'около 3% без профилактики', criteria }
-  return { score, risk: 'high', categoryLabel: 'Высокий риск ВТЭО (≥5 баллов)', groupRiskEstimate: 'около 6% и выше без профилактики', criteria }
+  const mainTextRisk: Pick<CapriniResult, 'risk' | 'categoryLabel' | 'groupRiskEstimate'> =
+    score <= 1
+      ? { risk: 'very-low', categoryLabel: 'Очень низкий риск ВТЭО (0–1 балл)', groupRiskEstimate: '<0,5% без профилактики' }
+      : score === 2
+        ? { risk: 'low', categoryLabel: 'Низкий риск ВТЭО (2 балла)', groupRiskEstimate: 'около 1,5% без профилактики' }
+        : score <= 4
+          ? { risk: 'moderate', categoryLabel: 'Умеренный риск ВТЭО (3–4 балла)', groupRiskEstimate: 'около 3% без профилактики' }
+          : { risk: 'high', categoryLabel: 'Высокий риск ВТЭО (≥5 баллов)', groupRiskEstimate: 'около 6% и выше без профилактики' }
+
+  const appendixRisk: CapriniAppendixRisk =
+    score <= 2 ? 'low' : score <= 4 ? 'moderate' : score <= 8 ? 'high' : score <= 10 ? 'very-high' : 'extremely-high'
+  const appendixLabels: Record<CapriniAppendixRisk, string> = {
+    low: 'Низкий риск (0–2 балла) — приложение Г6',
+    moderate: 'Умеренный риск (3–4 балла) — приложение Г6',
+    high: 'Высокий риск (5–8 баллов) — приложение Г6',
+    'very-high': 'Очень высокий риск (9–10 баллов) — приложение Г6',
+    'extremely-high': 'Чрезвычайно высокий риск (≥11 баллов) — приложение Г6',
+  }
+
+  return {
+    score,
+    ...mainTextRisk,
+    appendixRisk,
+    appendixCategoryLabel: appendixLabels[appendixRisk],
+    criteria,
+  }
 }
