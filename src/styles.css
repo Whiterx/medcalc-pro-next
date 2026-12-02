@@ -701,8 +701,6 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
 @media print {  }
 
 /* Clinical Pro dark theme: calculator-specific controls and semantic states */
-
-.global-theme-toggle .theme-toggle { box-shadow:0 5px 18px rgba(10,25,42,.12); }
 :root[data-theme="dark"] .calc-field,
 :root[data-theme="dark"] .calc-field > b,
 :root[data-theme="dark"] .sofa-section h3,
@@ -968,38 +966,4 @@ label:has(select:focus-visible) {
   .pwa-status { right:10px; bottom:10px; width:calc(100vw - 20px); align-items:flex-start; flex-direction:column; gap:12px; }
   .pwa-status-actions { width:100%; }
   .pwa-status-actions button { flex:1; }
-}
-
-/* Regression fix: keep the calculator theme control anchored to the viewport root. */
-
-
-
-/* Single source of truth: keep the theme control in the top safe strip,
-   clear of calculator content and the route label. */
-.calculator-topline .version-label {
-  margin-right: 138px;
-}
-.global-theme-toggle {
-  position: fixed !important;
-  z-index: 1000;
-  top: 12px !important;
-  right: max(14px, calc((100vw - 1180px) / 2)) !important;
-  bottom: auto !important;
-  left: auto !important;
-  transform: none !important;
-}
-.global-theme-toggle .theme-toggle {
-  box-shadow: 0 5px 18px rgba(10,25,42,.12);
-}
-@media (max-width: 700px) {
-  .calculator-topline .version-label {
-    display: none;
-  }
-  .global-theme-toggle {
-    top: max(12px, env(safe-area-inset-top, 0px)) !important;
-    right: max(12px, env(safe-area-inset-right, 12px)) !important;
-  }
-}
-@media print {
-  .global-theme-toggle { display: none !important; }
 }
