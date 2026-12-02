@@ -90,7 +90,7 @@ test('calculator theme toggle stays anchored to the viewport on desktop and mobi
 
       const toggle = page.locator('.global-theme-toggle')
       await expect(toggle).toHaveCount(1)
-    await expect(toggle).toBeVisible()
+      await expect(toggle).toBeVisible()
       await expect(toggle).toHaveCSS('position', 'fixed')
       expect(await toggle.evaluate((element) => element.parentElement === document.body)).toBe(true)
 
