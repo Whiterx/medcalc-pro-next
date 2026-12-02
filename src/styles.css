@@ -1024,3 +1024,19 @@ label:has(select:focus-visible) {
     transform: scale(.60);
   }
 }
+
+/* Checkbox criteria: separate factor names from explanatory text */
+.form-check__label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  line-height: 1.5;
+}
+.form-check__label b {
+  display: block;
+  line-height: 1.4;
+}
+.form-check__label small {
+  display: block;
+  line-height: 1.55;
+}
