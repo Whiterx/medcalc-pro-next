@@ -8,10 +8,8 @@ Run this checklist after each release on real devices. GitHub Actions verifies t
 - [ ] Search by calculator name, abbreviation and Russian clinical term (for example, `NEWS2`, `ТЭЛА`, `почки`).
 - [ ] Open a calculator from search results and return to the catalog.
 - [ ] Confirm the recently opened list contains calculator names only.
-- [ ] Calculate a test result, then explicitly save it to History and/or Risk Basket.
-- [ ] Return to the home page and confirm the saved summary is present after refresh.
-- [ ] Confirm no entered input fields, patient name, date of birth or other identifier appears in saved entries.
-- [ ] Use the clear controls and confirm History and Risk Basket clear independently.
+- [ ] Calculate a test result, then reload the page; confirm no clinical result or entered value is restored.
+- [ ] Confirm recently opened calculator routes may persist, but no score, interpretation or clinical input is stored.
 - [ ] Open the laboratory converter and verify at least: creatinine 88.4 µmol/L = 1 mg/dL; glucose 5.5 mmol/L = 99 mg/dL; urea 10 mmol/L = 60 mg/dL; BUN 10 mmol/L = 28 mg/dL.
 - [ ] Calculate a result and open Print Preview. Only the calculator title, result, warnings and reference should print; input forms and action controls should be hidden.
 
@@ -37,12 +35,11 @@ Run this checklist after each release on real devices. GitHub Actions verifies t
 
 ## 4. Privacy and limitations
 
-- Saved calculation history and Risk Basket are opt-in: the user must press the corresponding save button.
-- Only calculator name, displayed result summary, interpretation, route and timestamp are stored in this browser's local storage. Raw form values and patient identifiers are not intentionally saved.
+- No calculation results, interpretations or clinical input values are persisted in local storage, history or a risk basket.
+- Local storage is limited to recently opened calculator routes and the theme preference.
 - External static resources are requested: Google Fonts via CSS `@import`, and Telegram WebApp SDK from `telegram.org` via a global script tag. These requests may expose ordinary network metadata to those providers. This was identified by static source inspection; verify actual requests in browser DevTools for a complete network audit.
 - The PWA Workbox configuration precaches local app assets (JS/CSS/HTML/SVG/webmanifest/woff2). This is app-resource caching, not server-side persistence of calculator form values.
 - A static source review did not find an application code path that sends calculator inputs to a backend, but this is not a substitute for browser network inspection.
 - Recently opened history stores calculator routes only.
-- Clearing History, Risk Basket and recently opened routes is available separately.
 - This client-only application does not authenticate Telegram users or validate Telegram `initData` on a server. Do not treat the Mini App bridge as authentication, authorization or payment infrastructure.
 - Do not enter identifiable patient information. Local browser storage is not an encrypted medical-record system.
