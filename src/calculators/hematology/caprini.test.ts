@@ -43,12 +43,14 @@ describe('calculateCaprini', () => {
   })
 
   it('preserves the more granular Appendix G6 classification at every boundary', () => {
-    const withScore = (score: number) => calculateCaprini(input(40, { lowerLimbEdema: true, ...(score >= 2 ? { malignancy: true } : {}) }))
-    expect(calculateCaprini(input(40)).appendixRisk).toBe('low') // 0
-    expect(calculateCaprini(input(40, { lowerLimbEdema: true, malignancy: true })).appendixRisk).toBe('moderate') // 3
-    expect(calculateCaprini(input(40, { personalVTE: true, familyVTE: true, factorVLeiden: true })).appendixRisk).toBe('high') // 9? 3+3+3
-    expect(calculateCaprini(input(40, { personalVTE: true, familyVTE: true, factorVLeiden: true, prothrombinMutation: true })).appendixRisk).toBe('very-high') // 12? 
-    expect(withScore(1).appendixRisk).toBe('low')
+    expect(calculateCaprini(input(40, { malignancy: true })).appendixRisk).toBe('low') // 2
+    expect(calculateCaprini(input(40, { personalVTE: true })).appendixRisk).toBe('moderate') // 3
+    expect(calculateCaprini(input(40, { personalVTE: true, lowerLimbEdema: true })).appendixRisk).toBe('moderate') // 4
+    expect(calculateCaprini(input(40, { personalVTE: true, malignancy: true })).appendixRisk).toBe('high') // 5
+    expect(calculateCaprini(input(40, { personalVTE: true, malignancy: true, factorVLeiden: true })).appendixRisk).toBe('high') // 8
+    expect(calculateCaprini(input(40, { personalVTE: true, familyVTE: true, factorVLeiden: true })).appendixRisk).toBe('very-high') // 9
+    expect(calculateCaprini(input(40, { personalVTE: true, familyVTE: true, factorVLeiden: true, lowerLimbEdema: true })).appendixRisk).toBe('very-high') // 10
+    expect(calculateCaprini(input(40, { personalVTE: true, familyVTE: true, factorVLeiden: true, lowerLimbEdema: true, varicoseVeins: true })).appendixRisk).toBe('extremely-high') // 11
   })
 
   it('scores the additional thrombophilia factor listed in Appendix G6', () => {
