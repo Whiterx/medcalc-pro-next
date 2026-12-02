@@ -74,7 +74,6 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/medcalc-pro-next\/api\//],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
-        skipWaiting: true,
       },
     }),
   ],
