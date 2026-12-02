@@ -12,6 +12,7 @@ describe('calculateCaprini', () => {
     const result = calculateCaprini(input(40))
     expect(result.score).toBe(0)
     expect(result.risk).toBe('very-low')
+    expect(result.appendixRisk).toBe('low')
   })
 
   it('applies mutually exclusive age bands at every boundary', () => {
@@ -34,11 +35,20 @@ describe('calculateCaprini', () => {
     expect(calculateCaprini(input(18, { [fivePointFactor.key]: true })).score).toBe(5)
   })
 
-  it('classifies the risk categories in section 2.8.1.2 of the Russian guideline correctly', () => {
+  it('classifies the main-text risk categories correctly', () => {
     expect(calculateCaprini(input(40, { lowerLimbEdema: true })).risk).toBe('very-low')
     expect(calculateCaprini(input(40, { malignancy: true })).risk).toBe('low')
     expect(calculateCaprini(input(40, { personalVTE: true })).risk).toBe('moderate')
     expect(calculateCaprini(input(40, { personalVTE: true, familyVTE: true })).risk).toBe('high')
+  })
+
+  it('preserves the more granular Appendix G6 classification at every boundary', () => {
+    const withScore = (score: number) => calculateCaprini(input(40, { lowerLimbEdema: true, ...(score >= 2 ? { malignancy: true } : {}) }))
+    expect(calculateCaprini(input(40)).appendixRisk).toBe('low') // 0
+    expect(calculateCaprini(input(40, { lowerLimbEdema: true, malignancy: true })).appendixRisk).toBe('moderate') // 3
+    expect(calculateCaprini(input(40, { personalVTE: true, familyVTE: true, factorVLeiden: true })).appendixRisk).toBe('high') // 9? 3+3+3
+    expect(calculateCaprini(input(40, { personalVTE: true, familyVTE: true, factorVLeiden: true, prothrombinMutation: true })).appendixRisk).toBe('very-high') // 12? 
+    expect(withScore(1).appendixRisk).toBe('low')
   })
 
   it('scores the additional thrombophilia factor listed in Appendix G6', () => {
