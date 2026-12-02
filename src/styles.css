@@ -967,18 +967,3 @@ label:has(select:focus-visible) {
   .pwa-status-actions { width:100%; }
   .pwa-status-actions button { flex:1; }
 }
-
-/* Calculator theme control uses the same normal document flow as the home-page control. */
-.calculator-theme-row {
-  display:flex;
-  justify-content:flex-end;
-  padding-top:12px;
-}
-.calculator-theme-row + .calculator-shell {
-  padding-top:8px;
-}
-@media(max-width:700px) {
-  .calculator-theme-row {
-    padding-top:10px;
-  }
-}
