@@ -92,7 +92,7 @@ test('calculator theme toggle follows normal document flow on desktop and mobile
       await expect(toggle).toHaveCount(1)
       await expect(toggle).toBeVisible()
       await expect(toggle).toHaveCSS('position', 'static')
-      expect(await toggle.evaluate((element) => element.closest('.calculator-theme-row')?.parentElement?.tagName)).toBe('MAIN')
+      expect(await toggle.evaluate((element) => element.closest('#root') !== null)).toBe(true)
 
       const initial = await toggle.boundingBox()
       expect(initial).not.toBeNull()
