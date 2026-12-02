@@ -79,3 +79,21 @@ test('all catalog routes open directly with empty numeric fields and no stale re
 
   expect(pageErrors).toEqual([])
 })
+
+
+test('calculator theme toggle stays anchored while the page scrolls', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto('/medcalc-pro-next/calculators/news2')
+
+  const toggle = page.locator('.global-theme-toggle')
+  await expect(toggle).toBeVisible()
+  await expect(toggle).toHaveCSS('position', 'fixed')
+  const before = await toggle.boundingBox()
+  expect(before).not.toBeNull()
+
+  await page.evaluate(() => window.scrollTo(0, 600))
+  await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  const after = await toggle.boundingBox()
+  expect(after).not.toBeNull()
+  expect(Math.abs((after?.y ?? 0) - (before?.y ?? 0))).toBeLessThanOrEqual(1)
+})
