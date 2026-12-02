@@ -172,7 +172,6 @@ h3 { margin: 21px 0 8px; color: #253650; font: 700 15px Manrope; }
 .clinical-warning { display:flex; align-items:flex-start; gap:8px; }
 .clinical-warning svg { flex:0 0 auto; margin-top:1px; }
 
-
 /* NEWS2 calculator */
 .calc-field select { width:100%; min-height:45px; padding:0 12px; border:1px solid #dfe7f1; border-radius:9px; outline:none; background:#fbfcfe; color:#172338; font:500 12px 'DM Sans',sans-serif; }
 .calc-field select:focus { border-color:#2876e8; box-shadow:0 0 0 3px #2876e817; }
@@ -188,12 +187,10 @@ h3 { margin: 21px 0 8px; color: #253650; font: 700 15px Manrope; }
 .sofa-check input { width:16px; height:16px; accent-color:#2876e8; }
 @media(max-width:620px) { .sofa-section .field-grid { grid-template-columns:1fr; } }
 
-
 /* SOFA-2 calculator */
 .sofa2-section { display:grid; gap:15px; margin-top:26px; padding-top:22px; border-top:1px solid #edf1f6; }
 .sofa2-section h3 { margin:0; color:#34465f; font-size:14px; }
 @media(max-width:620px) { .result-columns { grid-template-columns:1fr; } .sofa2-section .field-grid { grid-template-columns:1fr; } }
-
 
 /* Searchable calculator catalog */
 .catalog-search {
@@ -281,7 +278,6 @@ h3 { margin: 21px 0 8px; color: #253650; font: 700 15px Manrope; }
   .search-result-card { min-height:68px; }
 }
 
-
 /* Recently opened calculators — paths only, no patient inputs */
 .recent-section { padding:0 0 8px; }
 .recent-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:14px; }
@@ -318,7 +314,6 @@ h3 { margin: 21px 0 8px; color: #253650; font: 700 15px Manrope; }
   .recent-grid { grid-template-columns:1fr; }
   .recent-card { min-height:62px; }
 }
-
 
 /* Explicitly saved calculation summaries and risk basket */
 .saved-results-section { padding:0 0 28px; }
@@ -405,7 +400,6 @@ h3 { margin: 21px 0 8px; color: #253650; font: 700 15px Manrope; }
 }
 @media print { .result-actions-dock { display:none !important; } }
 
-
 /* Laboratory unit converter */
 .converter-panel {
   padding:22px;
@@ -487,7 +481,6 @@ h3 { margin: 21px 0 8px; color: #253650; font: 700 15px Manrope; }
   .converter-error { grid-column:1/-1; }
 }
 
-
 /* Print-ready calculator result: no input forms or patient identifiers */
 @media print {
   @page { margin:14mm; }
@@ -538,7 +531,6 @@ h3 { margin: 21px 0 8px; color: #253650; font: 700 15px Manrope; }
   .result-actions-dock > .result-print-button { grid-column:1/-1; }
 }
 
-
 /* Telegram Mini App viewport and safe-area adaptation */
 .telegram-mini-app .app-shell {
   padding-left:max(19px,var(--tg-content-safe-area-inset-left,0px));
@@ -548,7 +540,6 @@ h3 { margin: 21px 0 8px; color: #253650; font: 700 15px Manrope; }
 .telegram-mini-app .result-actions-dock {
   bottom:calc(10px + var(--tg-content-safe-area-inset-bottom,0px));
 }
-
 
 /* Clinical Pro visual refresh: shared theme tokens and focused screen polish */
 :root {
@@ -635,14 +626,8 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
 :root[data-theme="dark"] .confusion-option:has(input:checked) { background:#183d48; border-color:#2a8e8a; }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; scroll-behavior:auto !important; } }
 
-
 /* Clinical Pro: theme access and dark surfaces across the full calculator catalog */
-.global-theme-toggle {
-  position:fixed;
-  z-index:80;
-  top:76px;
-  right:max(18px,calc((100vw - 1180px)/2 + 48px));
-}
+
 :root[data-theme="dark"] .calculator-panel,
 :root[data-theme="dark"] .info-panel,
 :root[data-theme="dark"] .threshold-panel,
@@ -712,17 +697,11 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
 }
 :root[data-theme="dark"] .result-actions-dock > div b { color:var(--mc-ink); }
 :root[data-theme="dark"] .result-actions-dock > div span { color:var(--mc-muted); }
-@media(max-width:700px) {
-  .global-theme-toggle {
-    top:74px;
-    right:max(14px,var(--tg-content-safe-area-inset-right,14px));
-  }
-}
-@media print { .global-theme-toggle { display:none !important; } }
 
+@media print {  }
 
 /* Clinical Pro dark theme: calculator-specific controls and semantic states */
-.global-theme-toggle { top:18px; right:max(18px,calc((100vw - 1180px)/2)); }
+
 .global-theme-toggle .theme-toggle { box-shadow:0 5px 18px rgba(10,25,42,.12); }
 :root[data-theme="dark"] .calc-field,
 :root[data-theme="dark"] .calc-field > b,
@@ -772,13 +751,9 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
 :root[data-theme="dark"] .converter-row:nth-child(even) { background:var(--mc-surface-soft); }
 :root[data-theme="dark"] .converter-footnote { color:#b8d3e6; background:#193149; }
 :root[data-theme="dark"] .converter-note { color:var(--mc-ink); background:var(--mc-surface); border-color:var(--mc-line); }
-@media(max-width:700px) {
-  .global-theme-toggle { top:12px; right:max(12px,var(--tg-content-safe-area-inset-right,12px)); }
-}
-
 
 /* Follow-up: keep the global theme control clear of calculator navigation */
-.global-theme-toggle { top:84px; right:max(18px,calc((100vw - 1180px)/2 + 48px)); }
+
 :root[data-theme="dark"] .nihss-item {
   color:var(--mc-ink);
   background:var(--mc-surface-soft);
@@ -799,30 +774,8 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
   background:#183847;
   border-color:#287e83;
 }
-@media(max-width:700px) {
-  .global-theme-toggle {
-    top:74px;
-    right:max(14px,var(--tg-content-safe-area-inset-right,14px));
-  }
-}
-
 
 /* Keep the calculator theme control anchored to the viewport on mobile browsers */
-.global-theme-toggle {
-  position:fixed !important;
-  z-index:1000;
-  top:84px !important;
-  right:max(18px,calc((100vw - 1180px)/2 + 48px)) !important;
-  bottom:auto !important;
-  transform:none !important;
-}
-@media(max-width:700px) {
-  .global-theme-toggle {
-    top:74px !important;
-    right:max(14px,env(safe-area-inset-right,14px)) !important;
-  }
-}
-
 
 /* Clinical Pro typography refinement: improve readability without loosening the layout */
 .hero-description { font-size:16px; }
@@ -898,7 +851,6 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
   .score-display strong { font-size:60px; }
 }
 
-
 /* Clinical Pro: readable supporting text, saved summaries and converter details */
 .search-count { font-size:13px; }
 .search-result-card span { font-size:11px; }
@@ -939,7 +891,6 @@ body { background:var(--mc-bg); color:var(--mc-ink); transition:background .2s e
   .converter-cell span { font-size:12px; }
 }
 
-
 /* Clinical Pro: final supporting-label readability pass */
 .eyebrow { font-size:11px; }
 .panel-kicker { font-size:11px; }
@@ -976,7 +927,6 @@ textarea:focus-visible {
   }
 }
 
-
 /* Clinical Pro accessibility: expose focus on custom controls with visually hidden inputs */
 label:has(input:focus-visible),
 label:has(select:focus-visible) {
@@ -988,7 +938,6 @@ label:has(select:focus-visible) {
   border-color:var(--mc-accent);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--mc-accent) 22%,transparent);
 }
-
 
 /* PWA update notice: user-controlled activation avoids interrupting an active clinical form */
 .pwa-status {
@@ -1021,20 +970,36 @@ label:has(select:focus-visible) {
   .pwa-status-actions button { flex:1; }
 }
 
-
 /* Regression fix: keep the calculator theme control anchored to the viewport root. */
+
+
+
+/* Single source of truth: keep the theme control in the top safe strip,
+   clear of calculator content and the route label. */
+.calculator-topline .version-label {
+  margin-right: 138px;
+}
 .global-theme-toggle {
   position: fixed !important;
   z-index: 1000;
-  top: 84px !important;
-  right: max(18px, calc((100vw - 1180px) / 2 + 48px)) !important;
+  top: 12px !important;
+  right: max(14px, calc((100vw - 1180px) / 2)) !important;
   bottom: auto !important;
   left: auto !important;
   transform: none !important;
 }
+.global-theme-toggle .theme-toggle {
+  box-shadow: 0 5px 18px rgba(10,25,42,.12);
+}
 @media (max-width: 700px) {
-  .global-theme-toggle {
-    top: max(74px, env(safe-area-inset-top, 0px) + 12px) !important;
-    right: max(14px, env(safe-area-inset-right, 14px)) !important;
+  .calculator-topline .version-label {
+    display: none;
   }
+  .global-theme-toggle {
+    top: max(12px, env(safe-area-inset-top, 0px)) !important;
+    right: max(12px, env(safe-area-inset-right, 12px)) !important;
+  }
+}
+@media print {
+  .global-theme-toggle { display: none !important; }
 }

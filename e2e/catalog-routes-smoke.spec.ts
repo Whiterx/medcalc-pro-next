@@ -96,6 +96,15 @@ test('calculator theme toggle stays anchored to the viewport on desktop and mobi
 
       const initial = await toggle.boundingBox()
       expect(initial).not.toBeNull()
+      expect(initial!.y).toBeLessThanOrEqual(16)
+      expect(initial!.x + initial!.width).toBeLessThanOrEqual(viewport.width)
+
+      const routeLabel = page.locator('.calculator-topline .version-label')
+      if (await routeLabel.isVisible()) {
+        const labelBox = await routeLabel.boundingBox()
+        expect(labelBox).not.toBeNull()
+        expect(initial!.x >= labelBox!.x + labelBox!.width || initial!.x + initial!.width <= labelBox!.x).toBe(true)
+      }
 
       const maxScrollY = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
       expect(maxScrollY).toBeGreaterThan(0)
