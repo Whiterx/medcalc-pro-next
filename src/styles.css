@@ -970,36 +970,17 @@ label:has(select:focus-visible) {
   .pwa-status-actions button { flex:1; }
 }
 
-/* Regression fix: keep the calculator theme control anchored to the viewport root. */
-
-
-
-/* Single source of truth: keep the theme control in the top safe strip,
-   clear of calculator content and the route label. */
-.calculator-topline .version-label {
-  margin-right: 138px;
+/* Calculator theme control uses the same normal document flow as the home-page control. */
+.calculator-theme-row {
+  display:flex;
+  justify-content:flex-end;
+  padding-top:12px;
 }
-.global-theme-toggle {
-  position: fixed !important;
-  z-index: 1000;
-  top: 12px !important;
-  right: max(14px, calc((100vw - 1180px) / 2)) !important;
-  bottom: auto !important;
-  left: auto !important;
-  transform: none !important;
+.calculator-theme-row + .calculator-shell {
+  padding-top:8px;
 }
-.global-theme-toggle .theme-toggle {
-  box-shadow: 0 5px 18px rgba(10,25,42,.12);
-}
-@media (max-width: 700px) {
-  .calculator-topline .version-label {
-    display: none;
+@media(max-width:700px) {
+  .calculator-theme-row {
+    padding-top:10px;
   }
-  .global-theme-toggle {
-    top: max(12px, env(safe-area-inset-top, 0px)) !important;
-    right: max(12px, env(safe-area-inset-right, 12px)) !important;
-  }
-}
-@media print {
-  .global-theme-toggle { display: none !important; }
 }
