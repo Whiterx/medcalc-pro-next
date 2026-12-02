@@ -124,7 +124,6 @@ const calculatorCatalog = [
 ]
 
 const catalogPaths = calculatorCatalog.map((item) => item.path)
-const calculatorPaths = catalogPaths.filter((path) => path.startsWith('/calculators/'))
 
 function getRecentStorage(): StorageLike | null {
   try {
