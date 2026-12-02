@@ -102,14 +102,14 @@ export default function CapriniCalculator() {
         </form>
         <aside className="calculator-aside">
           <div className="info-panel"><div className="info-icon"><BookOpen size={18} /></div><h3>Для хирургических пациентов</h3><p>КР Минздрава РФ рекомендуют Caprini для стратификации риска ВТЭО у хирургических пациентов. Для госпитализированных нехирургических пациентов применяются Padua или IMPROVE VTE.</p></div>
-          <div className="threshold-panel"><h3>Группы риска по КР РФ</h3><p><b>0–1:</b> очень низкий риск.</p><p><b>2:</b> низкий риск.</p><p><b>3–4:</b> умеренный риск.</p><p><b>≥5:</b> высокий риск.</p><p>Групповые оценки без профилактики: менее 0,5%; около 1,5%; около 3%; от 6% соответственно. Это не индивидуальная вероятность.</p></div>
+          <div className="threshold-panel"><h3>Группы риска по КР РФ</h3><p><b>Основной текст, раздел 2.8.1.2:</b></p><p><b>0–1:</b> очень низкий риск; <b>2:</b> низкий; <b>3–4:</b> умеренный; <b>≥5:</b> высокий.</p><p><b>Дополнительная детализация приложения Г6:</b></p><p><b>0–2:</b> низкий; <b>3–4:</b> умеренный; <b>5–8:</b> высокий; <b>9–10:</b> очень высокий; <b>≥11:</b> чрезвычайно высокий.</p><p>Это два уровня детализации одной шкалы: основной текст объединяет 0–2 и ≥5, приложение Г6 подробнее разделяет эти диапазоны. Групповые оценки без профилактики из основного текста: менее 0,5%; около 1,5%; около 3%; от 6% соответственно. Это не индивидуальная вероятность.</p></div>
         </aside>
       </div>
       {result && (
         <section className="result-panel" aria-live="polite">
           <div className="result-topline"><span className="panel-kicker">РЕЗУЛЬТАТ РАСЧЁТА</span><span className={`risk-tag ${result.risk === 'high' ? 'risk-high' : result.risk === 'moderate' ? 'risk-moderate' : 'risk-low'}`}>Caprini · {result.categoryLabel}</span></div>
           <div className="score-display"><strong>{result.score}</strong><span>баллов</span></div>
-          <div className="result-summary"><b>{result.categoryLabel}</b><small>Ориентировочная групповая частота ВТЭО без профилактики: {result.groupRiskEstimate}.</small></div>
+          <div className="result-summary"><b>{result.categoryLabel}</b><small>Детализация приложения Г6: {result.appendixCategoryLabel}.</small><small>Ориентировочная групповая частота ВТЭО без профилактики по основному тексту КР: {result.groupRiskEstimate}. Это не индивидуальный прогноз.</small></div>
           <h3>Разбор факторов</h3>
           <div className="criteria-list">{result.criteria.map((item) => (
             <div className="criterion-row" key={item.key}><span className="criterion-point">{item.points}</span><span><b>{item.label}</b><small>{item.present ? item.interpretation : 'Фактор не отмечен'}</small></span><span className="criterion-status">{item.points} б.</span></div>
