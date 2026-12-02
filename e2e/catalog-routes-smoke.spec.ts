@@ -81,30 +81,23 @@ test('all catalog routes open directly with empty numeric fields and no stale re
 })
 
 
-test('calculator theme toggle stays anchored to the viewport on desktop and mobile', async ({ page }) => {
+test('calculator theme toggle follows normal document flow on desktop and mobile', async ({ page }) => {
   for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport)
     for (const route of ['/calculators/curb-65', '/calculators/news2']) {
       await page.goto(`/medcalc-pro-next${route}`)
       await page.addStyleTag({ content: 'html { scroll-behavior: auto !important; }' })
 
-      const toggle = page.locator('.global-theme-toggle')
+      const toggle = page.locator('.calculator-theme-row .theme-toggle')
       await expect(toggle).toHaveCount(1)
       await expect(toggle).toBeVisible()
-      await expect(toggle).toHaveCSS('position', 'fixed')
-      expect(await toggle.evaluate((element) => element.parentElement === document.body)).toBe(true)
+      await expect(toggle).toHaveCSS('position', 'static')
+      expect(await toggle.evaluate((element) => element.closest('.calculator-theme-row')?.parentElement?.tagName)).toBe('MAIN')
 
       const initial = await toggle.boundingBox()
       expect(initial).not.toBeNull()
-      expect(initial!.y).toBeLessThanOrEqual(16)
+      expect(initial!.y).toBeGreaterThan(0)
       expect(initial!.x + initial!.width).toBeLessThanOrEqual(viewport.width)
-
-      const routeLabel = page.locator('.calculator-topline .version-label')
-      if (await routeLabel.isVisible()) {
-        const labelBox = await routeLabel.boundingBox()
-        expect(labelBox).not.toBeNull()
-        expect(initial!.x >= labelBox!.x + labelBox!.width || initial!.x + initial!.width <= labelBox!.x).toBe(true)
-      }
 
       const maxScrollY = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)
       expect(maxScrollY).toBeGreaterThan(0)
@@ -115,7 +108,7 @@ test('calculator theme toggle stays anchored to the viewport on desktop and mobi
         await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(targetScrollY)
         const current = await toggle.boundingBox()
         expect(current).not.toBeNull()
-        expect(Math.abs((current?.y ?? 0) - (initial?.y ?? 0))).toBeLessThanOrEqual(1)
+        expect(Math.abs((current?.y ?? 0) - ((initial?.y ?? 0) - targetScrollY))).toBeLessThanOrEqual(2)
       }
     }
   }
