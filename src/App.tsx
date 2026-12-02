@@ -267,7 +267,7 @@ function GlobalCalculatorThemeToggle() {
   const location = useLocation()
   const isCalculatorPage = location.pathname.startsWith('/calculators/') || location.pathname.startsWith('/tools/')
   if (!isCalculatorPage || location.pathname === '/calculators/curb-65') return null
-  return createPortal(<div className="global-theme-toggle"><ThemeToggle /></div>, document.body)
+  return createPortal(<div className="global-theme-toggle"><ThemeToggle /></div>, document.documentElement)
 }
 
 function App() {
